@@ -1,0 +1,1430 @@
+{
+  "generated_at": "2026-11-30T23:14:48Z",
+  "source": "USGS Water Data OGC API",
+  "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&bbox=-71.6,42.1,-70.8,42.6&parameter_code=00060,00065,00010&limit=5000&skipGeometry=true&properties=time_series_id,monitoring_location_id,parameter_code,statistic_id,time,value,unit_of_measure",
+  "criteria": {
+    "bbox": [
+      -71.6,
+      42.1,
+      -70.8,
+      42.6
+    ],
+    "parameter_codes": {
+      "00060": {
+        "key": "discharge",
+        "label": "Discharge",
+        "unit": "ft³/s"
+      },
+      "00065": {
+        "key": "gage_height",
+        "label": "Gage height",
+        "unit": "ft"
+      },
+      "00010": {
+        "key": "water_temp",
+        "label": "Water temperature",
+        "unit": "°C"
+      }
+    },
+    "live_hours": 48,
+    "watersheds_huc10": {
+      "0109000105": "Mystic River",
+      "0109000106": "Charles River",
+      "0109000107": "Charles River",
+      "0109000108": "Neponset River",
+      "0109000109": "Weymouth and Weir rivers (Boston Harbor south)"
+    },
+    "site_types": [
+      "ST",
+      "ST-TS",
+      "ST-CA",
+      "ST-DCH",
+      "ES"
+    ]
+  },
+  "seeds": {
+    "USGS-01104500": {
+      "name": "Charles at Waltham",
+      "live": true
+    },
+    "USGS-01102500": {
+      "name": "Aberjona at Winchester",
+      "live": true
+    },
+    "USGS-01105556": {
+      "name": "Neponset at Hyde Park",
+      "live": false
+    },
+    "USGS-01105000": {
+      "name": "Neponset at Norwood",
+      "live": true
+    },
+    "USGS-011055566": {
+      "name": "Neponset at Milton Village",
+      "live": true
+    },
+    "USGS-01105554": {
+      "name": "Neponset near Canton",
+      "live": true
+    }
+  },
+  "stations": [
+    {
+      "id": "USGS-01102500",
+      "name": "ABERJONA RIVER AT WINCHESTER, MA",
+      "seed": true,
+      "site_type": "ST",
+      "huc": "010900010501",
+      "watershed": "Mystic River",
+      "lat": 42.4474567984868,
+      "lon": -71.1380815588903,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01102500/",
+      "series": [
+        {
+          "time_series_id": "48861eb1d71741139aa48adebc84bb04",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        },
+        {
+          "time_series_id": "c83ecd98b7bb456f86db6acc204cf457",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01103025",
+      "name": "ALEWIFE BROOK NEAR ARLINGTON, MA",
+      "seed": false,
+      "site_type": "ST-TS",
+      "huc": "010900010502",
+      "watershed": "Mystic River",
+      "lat": 42.406916873716625,
+      "lon": -71.13390793657926,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01103025/",
+      "series": [
+        {
+          "time_series_id": "612a9b6fe442496e85875ddc66427cb4",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T16:15:00Z"
+        },
+        {
+          "time_series_id": "2047111245a341c78bbfdcc7193792f1",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:45:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01103050",
+      "name": "MYSTIC R AT AMELIA EARHART DAM NR SOMERVILLE, MA",
+      "seed": false,
+      "site_type": "ST-TS",
+      "huc": "010900010502",
+      "watershed": "Mystic River",
+      "lat": 42.39552779758564,
+      "lon": -71.07501722269384,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01103050/",
+      "series": [
+        {
+          "time_series_id": "0995f9aa4864418fb41c36851203ab1b",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:30:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01103280",
+      "name": "CHARLES RIVER AT MEDWAY, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010602",
+      "watershed": "Charles River",
+      "lat": 42.1398197254962,
+      "lon": -71.3895031541128,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01103280/",
+      "series": [
+        {
+          "time_series_id": "eea272b367ca47c49b7f483982aa69ed",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:45:00Z"
+        },
+        {
+          "time_series_id": "92e2f26b1bbc49219f87983e41affcdd",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:45:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01103455",
+      "name": "TROUT BROOK AT DOVER, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010701",
+      "watershed": "Charles River",
+      "lat": 42.2539864499561,
+      "lon": -71.2933901749876,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01103455/",
+      "series": [
+        {
+          "time_series_id": "70d8e79fe22d468aa4eb6216edd02496",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        },
+        {
+          "time_series_id": "e4b4547ca74146d494017fb32ae9be69",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01103500",
+      "name": "CHARLES RIVER AT DOVER, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010701",
+      "watershed": "Charles River",
+      "lat": 42.2562090156003,
+      "lon": -71.2600558001863,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01103500/",
+      "series": [
+        {
+          "time_series_id": "1144999d02a44f1f994321d46fe23045",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:45:00Z"
+        },
+        {
+          "time_series_id": "ff2dd103b01e48c3a6b62e62a1acc8ba",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:45:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104000",
+      "name": "MOTHER BROOK AT DEDHAM, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010803",
+      "watershed": "Neponset River",
+      "lat": 42.255098497079,
+      "lon": -71.1642196488306,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104000/",
+      "series": [
+        {
+          "time_series_id": "44b26bee6e0b404090d4be7409a724aa",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:15:00Z"
+        },
+        {
+          "time_series_id": "afeaabf6b1434043a7491f54dff64f9c",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:15:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104200",
+      "name": "CHARLES RIVER AT WELLESLEY, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010703",
+      "watershed": "Charles River",
+      "lat": 42.3164861147319,
+      "lon": -71.227832955412,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104200/",
+      "series": [
+        {
+          "time_series_id": "271250f5fa2b4c6eb2727f4f4518e5b1",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:35:00Z"
+        },
+        {
+          "time_series_id": "7b0186db2ee44617a2ccc97da881a520",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:35:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104370",
+      "name": "STONY BROOK AT VILES STREET, NEAR WESTON, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.3855555555556,
+      "lon": -71.2894444444444,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104370/",
+      "series": [
+        {
+          "time_series_id": "dae19f34efbe4a999ebf31e51fa2233b",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "7654a7926e7742a98c65babe8104cae3",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "88fb8044782843bebde622395e3fdac2",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104405",
+      "name": "HOBBS BROOK AT MILL ST NR LINCOLN, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.436361721912036,
+      "lon": -71.26946767032906,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104405/",
+      "series": [
+        {
+          "time_series_id": "e56c3819853e45ec82e103bf1f1cef7f",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "2af2a20068274c94a55f4550bc4df9ba",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": [
+        {
+          "time_series_id": "1d82a7d96d064498939e98b51d2e547e",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2015-10-09T03:50:00Z"
+        }
+      ]
+    },
+    {
+      "id": "USGS-01104410",
+      "name": "CAMBRIDGE RES., UNNAMED TRIB 1, NR LEXINGTON, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.4364840565651,
+      "lon": -71.2642235006022,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104410/",
+      "series": [
+        {
+          "time_series_id": "f04380a5b5384720abe3153ce5028d7a",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "eb26e649cba94faa883ba06cdae065a6",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": [
+        {
+          "time_series_id": "a951a485dee84261be197244530451bf",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2015-10-07T03:50:00Z"
+        }
+      ]
+    },
+    {
+      "id": "USGS-01104415",
+      "name": "CAMBRIDGE RES., UNNAMED TRIB 2, NR LEXINGTON, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.4359285464029,
+      "lon": -71.260056701641,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104415/",
+      "series": [
+        {
+          "time_series_id": "aec893b7928047dcb40723497442a47f",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "e168cc694da348be8b5108d9b08e485d",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "e1ca6277a02942cd8003c017bf293c40",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104420",
+      "name": "CAMBRIDGE RES., UNNAMED TRIB 3, NR LEXINGTON, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.4198176993558,
+      "lon": -71.2575565430124,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104420/",
+      "series": [
+        {
+          "time_series_id": "77f4ce6de1074e56a5194db2743ab4fe",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": "25ft Downstream of pier",
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "f0d80b51a81d4599a6955a145da7f69e",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "c5f60b8eec184c85acfc1b5ae6a6b601",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104430",
+      "name": "HOBBS BK BELOW CAMBRIDGE RES NR KENDALL GREEN, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.3981512089974,
+      "lon": -71.2733902613038,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104430/",
+      "series": [
+        {
+          "time_series_id": "17c907a848d147c4bc9e73b25c179dfa",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": "GATE HOUSE",
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "a4c772f26398472883b4a50023d925d2",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": "RESERVOIR OUTLET",
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        },
+        {
+          "time_series_id": "b20239c85ad54b91a43c07d2494e40f8",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        },
+        {
+          "time_series_id": "530e5a9f6b0e44899ae25e2d0891e045",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104453",
+      "name": "STONY BROOK UNNAMED TRIB 2 NR WESTON STATION",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.3713888888889,
+      "lon": -71.2752777777778,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104453/",
+      "series": [
+        {
+          "time_series_id": "462dbff0df244c66bc05190654ea5e36",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": [
+        {
+          "time_series_id": "7e095931eaf24ba69e5979fd1b5e3ef2",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2015-10-08T04:50:00Z"
+        },
+        {
+          "time_series_id": "9a40df6f1a4f4199bbd728f49debcd31",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2015-10-08T04:50:00Z"
+        }
+      ]
+    },
+    {
+      "id": "USGS-01104455",
+      "name": "STONY BROOK, UNNAMED TRIBUTARY 1, NEAR WALTHAM, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.3725960614185,
+      "lon": -71.2703344829895,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104455/",
+      "series": [
+        {
+          "time_series_id": "f9d2e12a1cb648ca87a587f906c5a0ea",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "33204da7195b414ebc9e37d8d4259d25",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "e7f8b52b3e954597834d4808c0a5be7f",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104460",
+      "name": "STONY BROOK AT RT 20 AT WALTHAM, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.3689850011781,
+      "lon": -71.2706122514405,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104460/",
+      "series": [
+        {
+          "time_series_id": "a04be6cd1bcc4ebda60eb150fef98445",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "94d7fd6cf41d478c80603c4d4d3ca09b",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "cbc1545890104c4086c4faebe7321223",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": [
+        {
+          "time_series_id": "cabe8d28afc74215bccf14280d4f3182",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": false,
+          "last_observed_at": null
+        }
+      ]
+    },
+    {
+      "id": "USGS-01104475",
+      "name": "STONY BROOK RES., UNNAMED TRIB 1, NEAR WESTON, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.3545407959798,
+      "lon": -71.2681121011424,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104475/",
+      "series": [
+        {
+          "time_series_id": "ad715a3347af428ba95598511f7e3c13",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "4b9e1676dfe344b3a0fd498536fa5f81",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "eea5ae717fec42f898a02163fb5f77f2",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104480",
+      "name": "STONY BROOK RESERVOIR AT DAM NEAR WALTHAM, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010702",
+      "watershed": "Charles River",
+      "lat": 42.3556519210094,
+      "lon": -71.2650564554911,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104480/",
+      "series": [
+        {
+          "time_series_id": "a8c5e5a0104b467886e5a0a3c2b67f56",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": "Sensor at Reservoir Elev 73 ft (CWD datum)",
+          "description": "Elevation 73 feet",
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "548ca12b471344f49ddc14a67200ad0d",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        },
+        {
+          "time_series_id": "d6254ae5ddbe4470afb0b204e0b4bbf8",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:40:00Z"
+        }
+      ],
+      "dropped_series": [
+        {
+          "time_series_id": "d28b7f21c5784882a041c54a6ae767f4",
+          "parameter_code": "00010",
+          "parameter_name": "Temperature, water",
+          "unit": "degC",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2016-10-19T04:45:00Z"
+        }
+      ]
+    },
+    {
+      "id": "USGS-01104500",
+      "name": "CHARLES RIVER AT WALTHAM, MA",
+      "seed": true,
+      "site_type": "ST",
+      "huc": "010900010703",
+      "watershed": "Charles River",
+      "lat": 42.3723185718895,
+      "lon": -71.2336667544231,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104500/",
+      "series": [
+        {
+          "time_series_id": "bf2475c9e8dd4292929b3902141876bd",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:30:00Z"
+        },
+        {
+          "time_series_id": "2d1776aa1cac461e95c01f3c39d07bbd",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:30:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104501",
+      "name": "BEAVER BROOK, LINDEN STREET, AT WALTHAM, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010703",
+      "watershed": "Charles River",
+      "lat": 42.3786972222222,
+      "lon": -71.2223722222222,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104501/",
+      "series": [
+        {
+          "time_series_id": "856264cb357f43a2a1c76dabea53fc4c",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        },
+        {
+          "time_series_id": "692f535617c3490586a6ff483d8f97b8",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104683",
+      "name": "MUDDY RIVER AT BROOKLINE, MA",
+      "seed": false,
+      "site_type": "ST-TS",
+      "huc": "010900010704",
+      "watershed": "Charles River",
+      "lat": 42.337195092533726,
+      "lon": -71.11113000905215,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104683/",
+      "series": [
+        {
+          "time_series_id": "3fa016d3338a45e3a6c0a6b88eac5e6f",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:30:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104705",
+      "name": "CHARLES RIVER AT FIRST ST AT CAMBRIDGE, MA",
+      "seed": false,
+      "site_type": "ST-TS",
+      "huc": "010900010704",
+      "watershed": "Charles River",
+      "lat": 42.36222222222222,
+      "lon": -71.0786111111111,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104705/",
+      "series": [
+        {
+          "time_series_id": "06006c52ed3f46a9ad7b69bd2a7ac2ba",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:05:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01104715",
+      "name": "CHARLES RIVER, NEW CHARLES RIVER DAM AT BOSTON, MA",
+      "seed": false,
+      "site_type": "ST-TS",
+      "huc": "010900010704",
+      "watershed": "Charles River",
+      "lat": 42.36888888888889,
+      "lon": -71.06166666666667,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01104715/",
+      "series": [
+        {
+          "time_series_id": "150b884f68304d058f6ecd395a177d82",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105000",
+      "name": "NEPONSET RIVER AT NORWOOD, MA",
+      "seed": true,
+      "site_type": "ST",
+      "huc": "010900010801",
+      "watershed": "Neponset River",
+      "lat": 42.1775987124175,
+      "lon": -71.2008863408755,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105000/",
+      "series": [
+        {
+          "time_series_id": "39049a6845ae4c3aa7c83e9633b457e5",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:00:00Z"
+        },
+        {
+          "time_series_id": "9788a47a267e4160a07bcdb27dc70fc1",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105500",
+      "name": "EAST BRANCH NEPONSET RIVER AT CANTON, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010802",
+      "watershed": "Neponset River",
+      "lat": 42.1545435648349,
+      "lon": -71.1458842462145,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105500/",
+      "series": [
+        {
+          "time_series_id": "5da23dcc98904b35b542cd26ded2034c",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:10:00Z"
+        },
+        {
+          "time_series_id": "9d9908a96cce4c5b953c1b69cc11f026",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:10:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105554",
+      "name": "NEPONSET RIVER AT GREENLODGE ST NEAR CANTON, MA",
+      "seed": true,
+      "site_type": "ST",
+      "huc": "010900010803",
+      "watershed": "Neponset River",
+      "lat": 42.2092655302076,
+      "lon": -71.1458851034268,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105554/",
+      "series": [
+        {
+          "time_series_id": "39fb68a3230c4b04b6d008b87139940b",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:30:00Z"
+        },
+        {
+          "time_series_id": "bb7307a864cb4badabc4e82af9e140c5",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:30:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-011055566",
+      "name": "NEPONSET RIVER AT MILTON VILLAGE, MA",
+      "seed": true,
+      "site_type": "ES",
+      "huc": "010900010803",
+      "watershed": "Neponset River",
+      "lat": 42.27080653379286,
+      "lon": -71.06835140147376,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-011055566/",
+      "series": [
+        {
+          "time_series_id": "522ef04524a746068b2e0fbfc4104cb2",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:00:00Z"
+        },
+        {
+          "time_series_id": "9493c678e49e40729053a1412978aea0",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:45:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105583",
+      "name": "MONATIQUOT RIVER AT EAST BRAINTREE, MA",
+      "seed": false,
+      "site_type": "ST-TS",
+      "huc": "010900010901",
+      "watershed": "Weymouth and Weir rivers (Boston Harbor south)",
+      "lat": 42.22080651527004,
+      "lon": -70.97807111080115,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105583/",
+      "series": [
+        {
+          "time_series_id": "760ef1fc428e42ad8aaf3e6364ca0fed",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:00:00Z"
+        },
+        {
+          "time_series_id": "15e3bb52707c466bb7fe2466ae0ae205",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105584",
+      "name": "TOWN BROOK AT DIVERSION TUNNEL AT QUINCY, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010901",
+      "watershed": "Weymouth and Weir rivers (Boston Harbor south)",
+      "lat": 42.2444444444444,
+      "lon": -71.0044444444444,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105584/",
+      "series": [
+        {
+          "time_series_id": "55f7639febbd4ec28f558334f90edf09",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105585",
+      "name": "TOWN BROOK AT QUINCY, MA",
+      "seed": false,
+      "site_type": "ST-TS",
+      "huc": "010900010901",
+      "watershed": "Weymouth and Weir rivers (Boston Harbor south)",
+      "lat": 42.24775083069016,
+      "lon": -70.99723817146058,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105585/",
+      "series": [
+        {
+          "time_series_id": "09b47e25da374442bd136f655a67f21d",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:06:00Z"
+        },
+        {
+          "time_series_id": "96bc059a8a0a4a49a209ef23e65a1b8f",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:06:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105600",
+      "name": "OLD SWAMP RIVER NEAR SOUTH WEYMOUTH, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010902",
+      "watershed": "Weymouth and Weir rivers (Boston Harbor south)",
+      "lat": 42.1903779140786,
+      "lon": -70.9447679058935,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105600/",
+      "series": [
+        {
+          "time_series_id": "f0bde94794884d06bfdbf343533d4279",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:00:00Z"
+        },
+        {
+          "time_series_id": "40c17b01e40248fca52801c0e2c3e97b",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105606",
+      "name": "WHITMANS POND, WHITMANS POND DAM AT E. WEYMOUTH,MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010902",
+      "watershed": "Weymouth and Weir rivers (Boston Harbor south)",
+      "lat": 42.2108333333333,
+      "lon": -70.9294444444444,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105606/",
+      "series": [
+        {
+          "time_series_id": "ebe9fde940ba4ce3bc11ea342bdaba00",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:15:00Z"
+        },
+        {
+          "time_series_id": "c2bf44ce72bb413b868b99a0f5405bee",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:15:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105607",
+      "name": "WHITMANS POND FLOOD BY-PASS AT EAST WEYMOUTH, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010902",
+      "watershed": "Weymouth and Weir rivers (Boston Harbor south)",
+      "lat": 42.2127777777778,
+      "lon": -70.9275,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105607/",
+      "series": [
+        {
+          "time_series_id": "488306986fa74b43a8f4fade7fdcc632",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105608",
+      "name": "WHITMANS POND FISH LADDER AT EAST WEYMOUTH, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010902",
+      "watershed": "Weymouth and Weir rivers (Boston Harbor south)",
+      "lat": 42.2130555555556,
+      "lon": -70.9263888888889,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105608/",
+      "series": [
+        {
+          "time_series_id": "b50458f56cc04f3f9805916a055ff9d6",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:45:00Z"
+        },
+        {
+          "time_series_id": "9fcfd233188d4076975381ed9dd20762",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:45:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-01105638",
+      "name": "WEIR RIVER AT LEAVITT STREET AT HINGHAM, MA",
+      "seed": false,
+      "site_type": "ST",
+      "huc": "010900010903",
+      "watershed": "Weymouth and Weir rivers (Boston Harbor south)",
+      "lat": 42.2348226202888,
+      "lon": -70.8719892448886,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-01105638/",
+      "series": [
+        {
+          "time_series_id": "ef2475eb5f6248adba1c0adb95da819a",
+          "parameter_code": "00060",
+          "parameter_name": "Discharge",
+          "unit": "ft^3/s",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:30:00Z"
+        },
+        {
+          "time_series_id": "2afdf37828e442eeb5934110a4b36339",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": true,
+          "last_observed_at": "2026-11-30T22:30:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-422206071033901",
+      "name": "CHARLES R DS OF NEW CHARLES R DAM AT BOSTON, MA",
+      "seed": false,
+      "site_type": "ES",
+      "huc": "010900010704",
+      "watershed": "Charles River",
+      "lat": 42.36833333333333,
+      "lon": -71.06069722222222,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-422206071033901/",
+      "series": [
+        {
+          "time_series_id": "fd26193faf614f70a96f37ea7c7948aa",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": false,
+          "last_observed_at": "2026-11-30T23:00:00Z"
+        }
+      ],
+      "dropped_series": []
+    },
+    {
+      "id": "USGS-422340071043201",
+      "name": "MYSTIC R DS OF AMELIA EARHART DAM, SOMMERVILLE, MA",
+      "seed": false,
+      "site_type": "ES",
+      "huc": "010900010502",
+      "watershed": "Mystic River",
+      "lat": 42.394305555555555,
+      "lon": -71.07556666666666,
+      "page_url": "https://waterdata.usgs.gov/monitoring-location/USGS-422340071043201/",
+      "series": [
+        {
+          "time_series_id": "9fba757e3b5d4d33a1313f93d2ae4946",
+          "parameter_code": "00065",
+          "parameter_name": "Gage height",
+          "unit": "ft",
+          "sublocation": null,
+          "description": null,
+          "primary": false,
+          "last_observed_at": "2026-11-30T22:45:00Z"
+        }
+      ],
+      "dropped_series": []
+    }
+  ]
+}

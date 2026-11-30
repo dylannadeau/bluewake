@@ -1,0 +1,30 @@
+{
+  "gaps": [
+    {
+      "owner": "discover_usgs",
+      "id": "usgs:USGS-011055525",
+      "layer": "rivers",
+      "area": "PONKAPOAG BRK UPSTREAM RT 138,NR CANTON, MA (Neponset River)",
+      "missing": "River gauge readings (discharge, gage height, water temperature)",
+      "reason": "no live USGS series found (no observation in the last 48 hours)",
+      "last_observed_at": "2026-11-12T17:30:00Z",
+      "source": "USGS Water Data OGC API",
+      "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&id=USGS-011055525",
+      "lat": 42.190278,
+      "lon": -71.114444
+    },
+    {
+      "owner": "discover_usgs",
+      "id": "usgs:USGS-01105556",
+      "layer": "rivers",
+      "area": "NEPONSET RIVER AT HYDE PARK, MA (Neponset River)",
+      "missing": "River gauge readings (discharge, gage height, water temperature)",
+      "reason": "no continuous discharge, gage height or water temperature series found",
+      "last_observed_at": "1988-06-28T00:00:00Z",
+      "source": "USGS Water Data OGC API",
+      "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&id=USGS-01105556",
+      "lat": 42.2612098072719,
+      "lon": -71.10949589007
+    }
+  ]
+}
