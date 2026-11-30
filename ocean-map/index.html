@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boston Water Conditions</title>
+<meta name="description" content="Live map of public river, tide and buoy readings around Boston, from USGS and NOAA.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f4f5f7;
+    --text: #191919;
+    --text-2: #555b63;
+    --border: #d4d7dc;
+    --accent: #1b64be;
+    --stale-bg: #fff1c2;
+    --stale-text: #5c4200;
+    --chg-fall2: #1b64be;
+    --chg-fall1: #6aabf1;
+    --chg-flat: #d0d0d0;
+    --chg-rise1: #a99cf2;
+    --chg-rise2: #5a3cd2;
+    --chg-none: #ffffff;
+    --marker-ring: #222222;
+    --gap: #8a8f98;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface: #191919; --surface-2: #232528; --text: #efefef; --text-2: #a9aeb5;
+      --border: #3a3d42; --accent: #6aabf1; --stale-bg: #4a3800; --stale-text: #ffe49a;
+      --marker-ring: #111111; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --surface: #191919; --surface-2: #232528; --text: #efefef; --text-2: #a9aeb5;
+    --border: #3a3d42; --accent: #6aabf1; --stale-bg: #4a3800; --stale-text: #ffe49a;
+    --marker-ring: #111111; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--surface); color: var(--text);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column;
+  }
+  a { color: var(--accent); }
+  header {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+    padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface);
+  }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  header .meta { color: var(--text-2); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  header button {
+    margin-left: auto; font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+  }
+  main { flex: 1; display: flex; min-height: 0; position: relative; }
+  #map { flex: 1; min-height: 300px; background: var(--surface-2); }
+  #gaps {
+    width: 340px; max-width: 100%; overflow-y: auto; border-left: 1px solid var(--border);
+    background: var(--surface); padding: 12px 16px;
+  }
+  #gaps[hidden] { display: none; }
+  #gaps h2 { font-size: 15px; margin: 0 0 4px; }
+  #gaps .intro { color: var(--text-2); font-size: 13px; margin: 0 0 10px; }
+  #gaps ul { list-style: none; margin: 0; padding: 0; }
+  #gaps li { border-top: 1px solid var(--border); padding: 8px 0; font-size: 13px; }
+  #gaps li b { display: block; font-size: 14px; }
+  #gaps .tag {
+    display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--text-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; margin-right: 4px;
+  }
+  @media (max-width: 700px) {
+    main { flex-direction: column; }
+    #gaps { width: 100%; max-height: 45vh; border-left: 0; border-top: 1px solid var(--border); }
+  }
+
+  /* Markers: circles for rivers, squares for tides and buoys. */
+  .mk {
+    width: 22px; height: 22px; border: 2px solid var(--marker-ring); border-radius: 50%;
+    display: grid; place-items: center; font-size: 11px; line-height: 1; color: #111; font-weight: 700;
+    box-shadow: 0 0 0 2px rgba(255,255,255,.85);
+  }
+  .mk.sq { border-radius: 3px; background: #ffffff; }
+  .mk.sq.tide { background: #e9f3fe; }
+  .mk.sq.buoy { background: #fff6e5; }
+  .mk.on-dark { color: #fff; }
+  .mk.stale { border-style: dashed; opacity: .75; }
+  .mk.gap { width: 18px; height: 18px; border-radius: 50%; border: 2px dashed var(--gap); background: rgba(255,255,255,.8); color: #444; }
+  .leaflet-marker-icon:focus-visible .mk, .leaflet-marker-icon:focus .mk { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Popups */
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+  .leaflet-popup-content { margin: 12px 14px; font-size: 13px; min-width: 230px; }
+  .pop h3 { font-size: 15px; margin: 0 0 2px; }
+  .pop .sub { color: var(--text-2); margin-bottom: 8px; }
+  .pop .row { border-top: 1px solid var(--border); padding: 6px 0; }
+  .pop .val { font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .pop .when { color: var(--text-2); }
+  .pop .chg { color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .pop svg { display: block; margin-top: 4px; overflow: visible; }
+  .pop .src { font-size: 12px; margin-top: 6px; color: var(--text-2); }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
+    background: var(--stale-bg); color: var(--stale-text); margin-left: 6px; vertical-align: 1px;
+  }
+
+  /* Legend */
+  .legend {
+    background: var(--surface); color: var(--text); padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--border); font-size: 12px; max-width: 220px;
+  }
+  .legend summary { cursor: pointer; }
+  .legend summary b { display: inline; }
+  .legend details[open] summary { margin-bottom: 4px; }
+  .legend .sw { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+  .legend .sw .mk { width: 16px; height: 16px; font-size: 9px; box-shadow: none; }
+  .legend p { margin: 6px 0 0; color: var(--text-2); }
+  .leaflet-control-layers { background: var(--surface); color: var(--text); }
+  .leaflet-control-attribution { font-size: 11px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Boston water conditions</h1>
+  <div class="meta" aria-live="polite">
+    <span id="updated">Updated: loading…</span>
+    <span id="sources"></span>
+  </div>
+  <button id="gaps-toggle" type="button" aria-controls="gaps" aria-expanded="true">Data gaps</button>
+</header>
+<main>
+  <div id="map" role="application" aria-label="Map of river, tide and buoy stations. Tab to a station marker and press Enter to open its readings."></div>
+  <aside id="gaps" aria-labelledby="gaps-title">
+    <h2 id="gaps-title">Data gaps</h2>
+    <p class="intro">Places and readings we looked for but could not get, as of the last check.</p>
+    <ul id="gaps-list"><li>Loading…</li></ul>
+  </aside>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+'use strict';
+// Reads only files in data/ (relative paths, so the page works under any base path).
+const STALE_HOURS = 3;
+const HOUR = 3600e3;
+
+const UNIT_LABELS = { 'ft^3/s': 'ft³/s', 'degC': '°C', 'deg C': '°C', 'm': 'm', 'ft': 'ft', 'PSU': 'PSU', 'm/s': 'm/s', 's': 's', 'hPa': 'hPa' };
+const unitLabel = (u) => UNIT_LABELS[u] ?? u ?? '';
+
+async function getJson(path) {
+  try {
+    const res = await fetch(path, { cache: 'no-cache' });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch { return null; }
+}
+
+function ago(iso) {
+  if (!iso) return 'time unknown';
+  const mins = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins} min ago`;
+  const h = Math.round(mins / 60);
+  if (h < 48) return `${h} h ago`;
+  return `${Math.round(h / 24)} days ago`;
+}
+const isStale = (iso) => !iso || Date.now() - Date.parse(iso) > STALE_HOURS * HOUR;
+const localTime = (iso) => iso ? new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Only http(s) links from data files are rendered.
+const safeUrl = (u) => (/^https?:\/\//i.test(u ?? '') ? u : null);
+
+function fmt(v) {
+  if (v === null || v === undefined || !Number.isFinite(v)) return '–';
+  const a = Math.abs(v);
+  const d = a >= 100 ? 0 : a >= 10 ? 1 : 2;
+  return v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: 0 });
+}
+
+// ---- 7-day sparkline (inline SVG). Gaps in the hourly series break the line. ----
+function sparkline(hourly, unit, label) {
+  const vals = hourly?.values ?? [];
+  const nums = vals.filter((v) => v !== null && Number.isFinite(v));
+  if (nums.length < 2) return '<div class="when">No 7-day series available.</div>';
+  const W = 220, H = 40, P = 3;
+  const min = Math.min(...nums), max = Math.max(...nums);
+  const span = max - min || 1;
+  const x = (i) => P + (i / (vals.length - 1)) * (W - 2 * P);
+  const y = (v) => H - P - ((v - min) / span) * (H - 2 * P);
+  let d = '', pen = false, lastI = -1;
+  vals.forEach((v, i) => {
+    if (v === null || !Number.isFinite(v)) { pen = false; return; }
+    d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+    pen = true; lastI = i;
+  });
+  const u = unitLabel(unit);
+  const start = hourly.start ? new Date(hourly.start).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
+  return `<svg width="${W}" height="${H + 14}" viewBox="0 0 ${W} ${H + 14}" role="img"
+      aria-label="${esc(label)}, last 7 days: low ${fmt(min)} ${esc(u)}, high ${fmt(max)} ${esc(u)}">
+    <line x1="${P}" x2="${W - P}" y1="${H - P}" y2="${H - P}" stroke="var(--border)" stroke-width="1"/>
+    <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(lastI).toFixed(1)}" cy="${y(vals[lastI]).toFixed(1)}" r="3" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+    <text x="${P}" y="${H + 12}" font-size="10" fill="var(--text-2)">${esc(start)}</text>
+    <text x="${W - P}" y="${H + 12}" font-size="10" fill="var(--text-2)" text-anchor="end">7-day range ${fmt(min)}–${fmt(max)} ${esc(u)}</text>
+  </svg>`;
+}
+
+// ---- River colour: 24-hour change. Blue = falling, violet = rising, grey = little change.
+// Direction only; it says nothing about whether conditions are good or bad.
+const CHANGE_CLASSES = [
+  { key: 'fall2', label: 'Falling fast', glyph: '▼', dark: true },
+  { key: 'fall1', label: 'Falling', glyph: '▾' },
+  { key: 'flat', label: 'Little change', glyph: '•' },
+  { key: 'rise1', label: 'Rising', glyph: '▴' },
+  { key: 'rise2', label: 'Rising fast', glyph: '▲', dark: true },
+];
+function changeClass(basis) {
+  if (!basis || basis.change_24h === null || basis.change_24h === undefined) return null;
+  // Gage height: absolute feet (its datum is arbitrary, so % is meaningless).
+  // Discharge: percent change.
+  const [small, big, v] = basis.parameter_code === '00065'
+    ? [0.05, 0.5, basis.change_24h]
+    : [10, 50, basis.pct_change_24h ?? 0];
+  if (v <= -big) return CHANGE_CLASSES[0];
+  if (v <= -small) return CHANGE_CLASSES[1];
+  if (v < small) return CHANGE_CLASSES[2];
+  if (v < big) return CHANGE_CLASSES[3];
+  return CHANGE_CLASSES[4];
+}
+
+function riverIcon(cls, stale) {
+  const bg = cls ? `var(--chg-${cls.key})` : 'var(--chg-none)';
+  return L.divIcon({
+    className: '', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12],
+    html: `<div class="mk${cls?.dark ? ' on-dark' : ''}${stale ? ' stale' : ''}" style="background:${bg}" aria-hidden="true">${cls ? cls.glyph : '?'}</div>`,
+  });
+}
+function squareIcon(kind, stale) {
+  return L.divIcon({
+    className: '', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12],
+    html: `<div class="mk sq ${kind}${stale ? ' stale' : ''}" aria-hidden="true">${kind === 'tide' ? '≈' : '◆'}</div>`,
+  });
+}
+const gapIcon = L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10], html: '<div class="mk gap" aria-hidden="true">!</div>' });
+
+// ---- Popups ----
+function seriesRow(s) {
+  const stale = isStale(s.observed_at);
+  const u = unitLabel(s.unit);
+  const label = s.parameter_name + (s.sublocation ? ` (${s.sublocation})` : '');
+  const chg = s.change_24h === null || s.change_24h === undefined ? ''
+    : `<span class="chg"> · ${s.change_24h > 0 ? '+' : s.change_24h < 0 ? '−' : '±'}${fmt(Math.abs(s.change_24h))} ${esc(u)} in 24 h</span>`;
+  const src = safeUrl(s.source_url);
+  return `<div class="row">
+    <div>${esc(label)}</div>
+    <div><span class="val">${fmt(s.value)} ${esc(u)}</span>${stale ? `<span class="badge" title="Observed more than ${STALE_HOURS} hours ago">Stale</span>` : ''}${chg}</div>
+    <div class="when"><time datetime="${esc(s.observed_at)}" title="${esc(localTime(s.observed_at))}">${esc(ago(s.observed_at))}</time>${s.approval_status ? ` · ${esc(s.approval_status)}` : ''}${s.qualifier ? ` · qualifier: ${esc([].concat(s.qualifier).join(', '))}` : ''}</div>
+    ${sparkline(s.hourly, s.unit, label)}
+    <div class="src">Source: ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(s.source)}</a>` : esc(s.source)} · fetched ${esc(ago(s.fetched_at))}</div>
+  </div>`;
+}
+
+function stationPopup(st) {
+  const page = safeUrl(st.page_url);
+  const notices = (st.notices ?? []).map((n) => `<div class="row"><b>Notice from ${esc(n.source)}:</b> “${esc(n.text)}” ${safeUrl(n.source_url) ? `<a href="${esc(n.source_url)}" target="_blank" rel="noopener">source</a>` : ''}</div>`).join('');
+  return `<div class="pop">
+    <h3>${esc(st.name)}</h3>
+    <div class="sub">${esc(st.subtitle ?? '')}${page ? ` · <a href="${esc(page)}" target="_blank" rel="noopener">station page</a>` : ''}</div>
+    ${notices}
+    ${(st.series ?? []).map(seriesRow).join('')}
+  </div>`;
+}
+
+function addStation(layer, st, icon, extraLabel) {
+  const latest = (st.series ?? []).map((s) => s.observed_at).filter(Boolean).sort().at(-1);
+  const stale = isStale(latest);
+  const m = L.marker([st.lat, st.lon], {
+    icon: icon(stale), keyboard: true,
+    title: `${st.name}${extraLabel ? `, ${extraLabel}` : ''}${stale ? ', stale' : ''}`,
+    alt: st.name,
+  }).bindPopup(() => stationPopup(st), { maxWidth: 280, autoPanPadding: [16, 16] });
+  m.addTo(layer);
+  return m;
+}
+
+// ---- Load and render ----
+const map = L.map('map', { zoomControl: true, keyboard: true }).setView([42.33, -71.08], 10);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 18,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Data: USGS, NOAA',
+}).addTo(map);
+
+const layers = {
+  rivers: L.layerGroup(),
+  tides: L.layerGroup(),
+  buoys: L.layerGroup(),
+  gaps: L.layerGroup(),
+};
+
+function renderRivers(geo) {
+  for (const f of geo?.features ?? []) {
+    const p = f.properties;
+    const [lon, lat] = f.geometry.coordinates;
+    const cls = changeClass(p.color_basis);
+    addStation(layers.rivers, {
+      name: p.name, lat, lon, page_url: p.page_url,
+      subtitle: `${p.watershed ?? ''} · ${p.id}`,
+      series: p.series,
+    }, (stale) => riverIcon(cls, stale), cls ? cls.label.toLowerCase() : 'no 24-hour change');
+  }
+}
+
+// tides.json and buoys.json: { stations: [{ id, name, lat, lon, page_url, series: [...], notices: [...] }] }
+function renderPointStations(doc, layer, kind) {
+  for (const st of doc?.stations ?? []) {
+    addStation(layer, { ...st, subtitle: st.subtitle ?? st.id }, (stale) => squareIcon(kind, stale), kind);
+  }
+}
+
+function renderGaps(doc) {
+  const list = document.getElementById('gaps-list');
+  const gaps = doc?.gaps ?? [];
+  document.getElementById('gaps-toggle').textContent = `Data gaps (${gaps.length})`;
+  if (!doc) { list.innerHTML = '<li>Gap list not available.</li>'; return; }
+  if (!gaps.length) { list.innerHTML = '<li>No gaps recorded.</li>'; return; }
+  list.innerHTML = gaps.map((g) => {
+    const src = safeUrl(g.source_url);
+    return `<li><span class="tag">${esc(g.layer)}</span><b>${esc(g.area)}</b>
+      <div>Missing: ${esc(g.missing)}</div>
+      <div>Why: ${esc(g.reason)}</div>
+      ${g.last_observed_at ? `<div class="when">Last observation: ${esc(new Date(g.last_observed_at).toLocaleDateString())}</div>` : ''}
+      ${src ? `<div><a href="${esc(src)}" target="_blank" rel="noopener">${esc(g.source ?? 'source')}</a></div>` : ''}</li>`;
+  }).join('');
+  for (const g of gaps) {
+    if (!Number.isFinite(g.lat) || !Number.isFinite(g.lon)) continue;
+    L.marker([g.lat, g.lon], { icon: gapIcon, keyboard: true, title: `Data gap: ${g.area}`, alt: `Data gap: ${g.area}` })
+      .bindPopup(`<div class="pop"><h3>${esc(g.area)}</h3><div class="sub">Data gap · ${esc(g.layer)}</div>
+        <div class="row">Missing: ${esc(g.missing)}<br>Why: ${esc(g.reason)}${g.last_observed_at ? `<br>Last observation: ${esc(new Date(g.last_observed_at).toLocaleDateString())}` : ''}</div>
+        ${safeUrl(g.source_url) ? `<div class="src"><a href="${esc(g.source_url)}" target="_blank" rel="noopener">${esc(g.source ?? 'source')}</a></div>` : ''}</div>`)
+      .addTo(layers.gaps);
+  }
+}
+
+function renderStatus(status) {
+  const up = document.getElementById('updated');
+  const src = document.getElementById('sources');
+  if (!status) { up.textContent = 'Updated: unknown (status.json missing)'; return; }
+  up.innerHTML = status.updated_at
+    ? `Updated <time datetime="${esc(status.updated_at)}" title="${esc(localTime(status.updated_at))}">${esc(ago(status.updated_at))}</time>`
+    : 'Updated: never';
+  const all = Object.values(status.sources ?? {});
+  const live = all.filter((s) => s.state === 'ok' || s.state === 'partial');
+  const down = all.filter((s) => s.state !== 'ok' && s.state !== 'partial');
+  src.textContent = `${live.length} source${live.length === 1 ? '' : 's'} live · ${down.length} unavailable`;
+  src.title = all.map((s) => `${s.label}: ${s.state}${s.error ? ` (${s.error})` : ''}`).join('\n');
+}
+
+function addLegend() {
+  const legend = L.control({ position: 'bottomleft' });
+  legend.onAdd = () => {
+    const div = L.DomUtil.create('div', 'legend');
+    div.innerHTML = `<details${window.innerWidth < 700 ? '' : ' open'}><summary><b>River gauges: 24-hour change</b></summary>
+      ${CHANGE_CLASSES.map((c) => `<div class="sw"><span class="mk${c.dark ? ' on-dark' : ''}" style="background:var(--chg-${c.key})">${c.glyph}</span>${c.label}</div>`).join('')}
+      <div class="sw"><span class="mk" style="background:var(--chg-none)">?</span>No 24-hour comparison</div>
+      <div class="sw"><span class="mk sq tide">≈</span>Tide station</div>
+      <div class="sw"><span class="mk sq buoy">◆</span>Buoy</div>
+      <div class="sw"><span class="mk gap">!</span>Data gap</div>
+      <p>Gage height (or discharge where there is no gage) compared with 24 h earlier. Colour shows direction only. Dashed outline: newest reading is over ${STALE_HOURS} h old.</p></details>`;
+    L.DomEvent.disableClickPropagation(div);
+    return div;
+  };
+  legend.addTo(map);
+}
+
+(async function init() {
+  const [status, rivers, tides, buoys, gaps] = await Promise.all([
+    getJson('data/status.json'),
+    getJson('data/rivers.geojson'),
+    getJson('data/tides.json'),
+    getJson('data/buoys.json'),
+    getJson('data/gaps.json'),
+  ]);
+  renderStatus(status);
+  renderRivers(rivers);
+  renderPointStations(tides, layers.tides, 'tide');
+  renderPointStations(buoys, layers.buoys, 'buoy');
+  renderGaps(gaps);
+
+  const n = (g) => g.getLayers().length;
+  const overlays = {
+    [`Rivers (${n(layers.rivers)})`]: layers.rivers,
+    [`Tides (${tides ? n(layers.tides) : 'not yet available'})`]: layers.tides,
+    [`Buoys (${buoys ? n(layers.buoys) : 'not yet available'})`]: layers.buoys,
+    [`Data gaps (${n(layers.gaps)})`]: layers.gaps,
+  };
+  for (const g of Object.values(layers)) g.addTo(map);
+  L.control.layers(null, overlays, { collapsed: window.innerWidth < 700 }).addTo(map);
+  addLegend();
+
+  const pts = Object.values(layers).flatMap((g) => g.getLayers().map((m) => m.getLatLng()));
+  if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.05));
+})();
+
+// Data-gaps panel toggle
+const toggle = document.getElementById('gaps-toggle');
+const panel = document.getElementById('gaps');
+if (window.innerWidth < 700) { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
+toggle.addEventListener('click', () => {
+  panel.hidden = !panel.hidden;
+  toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  setTimeout(() => map.invalidateSize(), 0);
+});
+</script>
+</body>
+</html>
