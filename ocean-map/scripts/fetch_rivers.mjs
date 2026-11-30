@@ -29,7 +29,9 @@ async function main() {
 
   const features = [];
   const errors = [];
-  for (const group of chunk(stations, SITES_PER_REQUEST)) {
+  const groups = chunk(stations, SITES_PER_REQUEST);
+  let failedRequests = 0;
+  for (const group of groups) {
     let rows, url;
     try {
       ({ features: rows, url } = await usgsItems('continuous', {
@@ -41,7 +43,8 @@ async function main() {
         properties: 'time_series_id,monitoring_location_id,parameter_code,time,value,unit_of_measure,approval_status,qualifier',
       }));
     } catch (err) {
-      errors.push(`${group.map((s) => s.id).join(',')}: ${errorMessage(err)}`);
+      failedRequests++;
+      errors.push(`request for ${group.length} sites (${group[0].id}…) failed: ${errorMessage(err).replace(/ for https?:\/\/\S+/, '')}`);
       // Keep the last good feature for these sites rather than dropping them.
       for (const s of group) if (prevById.has(s.id)) features.push(prevById.get(s.id));
       continue;
@@ -108,7 +111,9 @@ async function main() {
     }
   }
 
-  if (!features.length) throw new Error(`no river data fetched: ${errors.join(' | ')}`);
+  if (failedRequests === groups.length || !features.length) {
+    throw new Error(`all ${groups.length} USGS requests failed; kept the previous rivers.geojson. First error: ${errors[0] ?? 'no data'}`);
+  }
 
   features.sort((a, b) => a.properties.id.localeCompare(b.properties.id));
   const geojson = {

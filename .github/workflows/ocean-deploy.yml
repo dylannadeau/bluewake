@@ -1,0 +1,48 @@
+# Publishes ONLY ocean-map/ to GitHub Pages (served at /bluewake/ocean-map/).
+# Called by the ocean-* fetch workflows after they commit new data (commits made
+# with GITHUB_TOKEN do not trigger other workflows), and run on pushes that
+# change ocean-map/ or by hand.
+name: ocean-deploy
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to deploy
+        type: string
+        required: false
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ocean-map/**', '.github/workflows/ocean-deploy.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ocean-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}ocean-map/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: Stage ocean-map only
+        run: |
+          mkdir -p _site
+          cp -r ocean-map _site/ocean-map
+          ls -R _site | head -40
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
