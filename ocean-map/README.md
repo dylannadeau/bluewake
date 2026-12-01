@@ -13,7 +13,7 @@ No framework, no build step, no dependencies: Node 20+ with built-in `fetch`.
 | `scripts/discover_usgs.mjs` | `data/stations.json`, `docs/DATA_GAPS.md`, `data/gaps.json` | Run by hand and weekly. Finds live USGS river gauges. |
 | `scripts/fetch_rivers.mjs` | `data/rivers.geojson` | Last 7 days of discharge, gage height and water temperature. |
 | `scripts/fetch_tides.mjs` | `data/tides.json` | NOAA CO-OPS 8443970: water level and predictions (MLLW, m); 48 h per pull, merged up to 7 days. |
-| `scripts/fetch_buoys.mjs` | `data/buoys.json` | NDBC 44013 (text file; NERACOOS ERDDAP fallback) and NERACOOS A01 when recent. |
+| `scripts/fetch_buoys.mjs` | `data/buoys.json` | NDBC 44013 (text file; NERACOOS ERDDAP fallback), NERACOOS A01 and the seasonal EPA Charles River buoy (EPA CSV feed), each plotted only when recent. |
 | `scripts/commit_data.sh` | git commit | Used by the workflows: commits `data/` and `docs/` only when they changed. |
 
 Workflows (`.github/workflows/`, cron in UTC): `ocean-rivers.yml` (:07/:37),

@@ -43,6 +43,79 @@ const A01 = {
   page: 'https://oceandata.umeoce.maine.edu/buoy/A01',
 };
 
+// EPA Region 1 Charles River buoy. The live-data page loads this CSV by XHR
+// (found by inspecting its network requests); it is a feed, not a scraped page.
+// Columns are named in the header with units in parentheses; times are labelled
+// "time edt". EPA publishes no coordinates, only "outside Boston's Museum of
+// Science", so the marker position is approximate.
+const CHARLES = {
+  id: 'EPA-CHARLES',
+  csv: 'https://www3.epa.gov/region1/buoys/charles/crbuoy.csv',
+  page: 'https://www.epa.gov/charlesriver/live-water-quality-data-lower-charles-river',
+  lat: 42.3678, lon: -71.0712, // approximate: river beside the Museum of Science
+};
+const CHARLES_VARS = [
+  { col: 'temp c', name: 'Water temperature (1 m)', unit: 'degC' },
+  { col: 'do (mg/l)', name: 'Dissolved oxygen', unit: 'mg/L' },
+  { col: 'do (%)', name: 'Dissolved oxygen saturation', unit: '%' },
+  { col: 'ph', name: 'pH', unit: 'pH' },
+  { col: 'spcond (ms/cm)', name: 'Specific conductance', unit: 'mS/cm' },
+  { col: 'turbidity (fnu)', name: 'Turbidity', unit: 'FNU' },
+  { col: 'chlorophyll (rfu)', name: 'Chlorophyll (relative fluorescence)', unit: 'RFU' },
+  { col: 'phycocyanin (rfu)', name: 'Phycocyanin (relative fluorescence)', unit: 'RFU' },
+  { col: 'est. cyano (cells/ml)', name: 'Estimated cyanobacteria (EPA estimate)', unit: 'cells/mL' },
+  { col: 'est.chl a (ug/l)', name: 'Estimated chlorophyll a (EPA estimate)', unit: 'µg/L' },
+];
+// EPA's own caveat, quoted as worded on the live-data page (checked 2026-12-01).
+const CHARLES_NOTICE = 'The data presented on this website is considered preliminary data and may be subject to future revision or qualifiers. The data from this site is transmitted directly from the instrument with no or little review. Inaccuracies may be presented due to instrument malfunction or physical changes at the monitoring site.';
+
+async function charlesBuoy(fetchedAt) {
+  const text = await fetchWithRetry(CHARLES.csv, { as: 'text' });
+  const [head, ...lines] = text.trim().split(/\r?\n/);
+  const cols = head.split(',').map((c) => c.trim().toLowerCase());
+  const di = cols.indexOf('date');
+  const ti = cols.indexOf('time edt');
+  if (di < 0 || ti < 0) throw new Error(`EPA CSV header changed: ${head}`);
+  const missing = CHARLES_VARS.filter((v) => !cols.includes(v.col)).map((v) => v.col);
+  const vars = CHARLES_VARS.filter((v) => cols.includes(v.col));
+  const rows = [];
+  for (const l of lines) {
+    const c = l.split(',');
+    const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(c[di]?.trim() ?? '');
+    const hm = /^(\d{1,2}):(\d{2})$/.exec(c[ti]?.trim() ?? '');
+    if (!m || !hm) continue;
+    // "time edt": EDT is UTC-4.
+    const t = Date.UTC(+m[3], +m[1] - 1, +m[2], +hm[1] + 4, +hm[2]);
+    const rec = { t };
+    for (const v of vars) rec[v.col] = parseNum(c[cols.indexOf(v.col)]);
+    rows.push(rec);
+  }
+  rows.sort((a, b) => a.t - b.t);
+  const newest = rows.at(-1)?.t ?? null;
+  if (!newest || Date.now() - newest > RECENT_HOURS * HOUR) {
+    return {
+      gap: {
+        id: 'epa:charles-buoy', layer: 'buoys', area: 'EPA Charles River buoy (Museum of Science)',
+        missing: 'Charles River water quality (temperature, dissolved oxygen, pH, conductance, turbidity, chlorophyll, phycocyanin)',
+        reason: `no recent readings in EPA's feed: newest ${newest ? toIso(newest) : 'none'}. ` +
+          'The buoy is seasonal; EPA\'s live-data page reported "The Buoy is currently off-line for the season." when checked on 2026-12-01.',
+        last_observed_at: newest ? toIso(newest) : null,
+        source: 'US EPA Region 1', source_url: CHARLES.page, lat: CHARLES.lat, lon: CHARLES.lon,
+      },
+    };
+  }
+  const src = { source: 'US EPA Region 1 Charles River buoy (preliminary)', source_url: CHARLES.csv };
+  return {
+    station: {
+      id: CHARLES.id, name: 'Charles River buoy (EPA)', subtitle: 'Outside the Museum of Science · sensors 1 m deep · position approximate',
+      lat: CHARLES.lat, lon: CHARLES.lon, page_url: CHARLES.page,
+      notices: [{ source: 'US EPA', text: CHARLES_NOTICE, source_url: CHARLES.page }],
+      missing_columns: missing.length ? missing : undefined,
+      series: seriesFrom(rows, vars, src, fetchedAt),
+    },
+  };
+}
+
 const since = () => toIso(Date.now() - (DAYS + 1) * 24 * HOUR); // one spare day; hourlySeries trims
 
 // ---------- NDBC realtime2 text ----------
@@ -200,6 +273,16 @@ async function main() {
   } catch (err) {
     errors.push(`A01: ${errorMessage(err)}`);
     if (prevById.has(A01.id)) stations.push(prevById.get(A01.id));
+  }
+
+  // EPA Charles River buoy (seasonal, roughly June to October).
+  try {
+    const r = await charlesBuoy(fetchedAt);
+    if (r.station) stations.push(r.station);
+    if (r.gap) gaps.push(r.gap);
+  } catch (err) {
+    errors.push(`EPA Charles buoy: ${errorMessage(err)}`);
+    if (prevById.has(CHARLES.id)) stations.push(prevById.get(CHARLES.id));
   }
 
   if (!stations.length && errors.length) throw new Error(errors.join(' | '));
