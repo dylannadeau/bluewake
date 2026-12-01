@@ -15,11 +15,12 @@ No framework, no build step, no dependencies: Node 20+ with built-in `fetch`.
 | `scripts/fetch_tides.mjs` | `data/tides.json` | NOAA CO-OPS 8443970: water level and predictions (MLLW, m); 48 h per pull, merged up to 7 days. |
 | `scripts/fetch_buoys.mjs` | `data/buoys.json` | NDBC 44013 (text file; NERACOOS ERDDAP fallback), NERACOOS A01 and the seasonal EPA Charles River buoy (EPA CSV feed), each plotted only when recent. |
 | `scripts/fetch_cso.mjs` | `data/cso.json` | MWRA and Cambridge sewage overflow notices, scraped from HTML (no feed exists); source text kept beside every parsed field. |
+| `scripts/fetch_satellite.mjs` | `data/sst.geojson`, `data/chlorophyll.geojson` | EXPERIMENTAL: CoastWatch ERDDAP daily SST (Geo-polar Blended) and chlorophyll (Sentinel-3A OLCI) as GeoJSON grid cells over Massachusetts Bay; SST compared with NDBC 44013. |
 | `scripts/commit_data.sh` | git commit | Used by the workflows: commits `data/` and `docs/` only when they changed. |
 
 Workflows (`.github/workflows/`, cron in UTC): `ocean-rivers.yml` (:07/:37),
 `ocean-tides.yml` (:12/:42), `ocean-buoys.yml` (hourly :30),
-`ocean-cso.yml` (hourly :47), `ocean-discovery.yml` (Mondays 09:17), and `ocean-deploy.yml`, which publishes
+`ocean-cso.yml` (hourly :47), `ocean-satellite.yml` (14:23 and 22:23), `ocean-discovery.yml` (Mondays 09:17), and `ocean-deploy.yml`, which publishes
 only `ocean-map/` to GitHub Pages and is called by each fetch workflow after a
 data commit.
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T03:30:46Z",
+  "updated_at": "2026-12-01T12:34:33Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -46,6 +46,28 @@
       "events_in_window": 5,
       "latest_observed_at": "2026-11-27T08:47:00Z",
       "last_changed_at": "2026-12-01T03:30:46Z"
+    },
+    "satellite_chlorophyll": {
+      "layer": "satellite",
+      "label": "Chlorophyll a (satellite, experimental)",
+      "source": "NOAA CoastWatch ERDDAP noaacwS3AOLCIchlaDaily",
+      "source_url": "https://coastwatch.noaa.gov/erddap/info/noaacwS3AOLCIchlaDaily/index.html",
+      "state": "ok",
+      "error": null,
+      "cells": 324,
+      "latest_observed_at": "2026-11-28T12:00:00Z",
+      "last_changed_at": "2026-12-01T12:34:33Z"
+    },
+    "satellite_sst": {
+      "layer": "satellite",
+      "label": "Sea surface temperature (satellite, experimental)",
+      "source": "NOAA CoastWatch ERDDAP noaacwBLENDEDsstDNDaily",
+      "source_url": "https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDsstDNDaily/index.html",
+      "state": "ok",
+      "error": null,
+      "cells": 207,
+      "latest_observed_at": "2026-11-29T12:00:00Z",
+      "last_changed_at": "2026-12-01T12:34:33Z"
     },
     "usgs_discovery": {
       "layer": "rivers",

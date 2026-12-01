@@ -311,7 +311,7 @@ function addStation(layer, st, icon, extraLabel) {
 const map = L.map('map', { zoomControl: true, keyboard: true }).setView([42.33, -71.08], 10);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 18,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Data: USGS, NOAA',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Data: USGS, NOAA, NERACOOS, US EPA, MWRA, City of Cambridge · Contains modified Copernicus Sentinel data',
 }).addTo(map);
 
 const layers = {
@@ -429,6 +429,48 @@ function renderStatus(status) {
   src.title = all.map((s) => `${s.label}: ${s.state}${s.error ? ` (${s.error})` : ''}`).join('\n');
 }
 
+// ---- Satellite grid cells (EXPERIMENTAL). Off by default; one-hue ramps, magnitude only. ----
+const SST_RAMP = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+const CHL_RAMP = ['#e3f4e8', '#b9e3c6', '#86cb9c', '#52ad72', '#2f8f55', '#18703f', '#0b502b'];
+const satLayers = { sst: null, chlorophyll: null };
+const satRanges = {};
+map.createPane('satellite');
+map.getPane('satellite').style.zIndex = 350; // under markers and popups
+function rampColor(ramp, t) { return ramp[Math.max(0, Math.min(ramp.length - 1, Math.floor(t * ramp.length)))]; }
+function satPopup(doc, p) {
+  const u = unitLabel(p.unit === 'degree_C' ? 'degC' : p.unit === 'mg m^-3' ? 'mg/m³' : p.unit);
+  const cmp = doc.buoy_comparison && doc.buoy_comparison.satellite_cell_value !== undefined ? doc.buoy_comparison : null;
+  const stale = isStale(p.observed_at);
+  return `<div class="pop"><h3>${esc(doc.label)}</h3>
+    <div class="sub"><span class="badge">Experimental</span> Grid cell centred ${esc(p.cell_center?.[1])}, ${esc(p.cell_center?.[0])}</div>
+    <div class="row"><span class="val">${fmt(p.value)} ${esc(u)}</span>${stale ? `<span class="badge" title="Daily satellite product; observed more than ${STALE_HOURS} hours ago">Stale</span>` : ''}
+      <div class="when">Satellite day ${esc(p.observed_at.slice(0, 10))} (${esc(ago(p.observed_at))})</div></div>
+    ${cmp ? `<div class="row">Same day at buoy NDBC 44013: buoy daily mean ${cmp.buoy_daily_mean.toFixed(2)} °C, satellite cell ${cmp.satellite_cell_value.toFixed(2)} °C (difference ${cmp.satellite_minus_buoy > 0 ? '+' : ''}${cmp.satellite_minus_buoy.toFixed(2)} °C). ${esc(cmp.note)}</div>` : ''}
+    <div class="row">${esc(doc.notes)}</div>
+    <div class="src">Source: ${safeUrl(doc.dataset_info) ? `<a href="${esc(doc.dataset_info)}" target="_blank" rel="noopener">${esc(p.source)}</a>` : esc(p.source)} · fetched ${esc(ago(p.fetched_at))}</div></div>`;
+}
+function renderSatellite(key, doc) {
+  if (!doc?.features?.length) return null;
+  const vals = doc.features.map((f) => f.properties.value);
+  const isChl = key === 'chlorophyll';
+  // SST: linear over the day's range. Chlorophyll: log10 scale from 0.1 to 100 mg/m³.
+  const lo = isChl ? -1 : Math.min(...vals), hi = isChl ? 2 : Math.max(...vals);
+  satRanges[key] = { lo: isChl ? 0.1 : lo, hi: isChl ? 100 : hi, date: doc.observed_at.slice(0, 10) };
+  const t = (v) => (isChl ? (Math.log10(Math.max(v, 0.1)) - lo) : (v - lo)) / ((hi - lo) || 1);
+  return L.geoJSON(doc, {
+    pane: 'satellite',
+    style: (f) => ({ stroke: false, fillOpacity: 0.65, fillColor: rampColor(isChl ? CHL_RAMP : SST_RAMP, t(f.properties.value)) }),
+    onEachFeature: (f, lyr) => lyr.bindPopup(() => satPopup(doc, f.properties), { maxWidth: 300 }),
+  });
+}
+function satLegendHtml() {
+  const bar = (ramp) => `<span style="display:inline-flex;vertical-align:middle">${ramp.map((c) => `<i style="width:14px;height:10px;background:${c};display:inline-block"></i>`).join('')}</span>`;
+  const r = satRanges;
+  return `${r.sst ? `<div class="sw">SST ${r.sst.date}: ${fmt(r.sst.lo)} ${bar(SST_RAMP)} ${fmt(r.sst.hi)} °C</div>` : ''}
+    ${r.chlorophyll ? `<div class="sw">Chl ${r.chlorophyll.date}: 0.1 ${bar(CHL_RAMP)} 100 mg/m³ (log)</div>` : ''}
+    ${r.sst || r.chlorophyll ? '<p>Satellite layers are experimental and off by default. Chlorophyll: contains modified Copernicus Sentinel data.</p>' : ''}`;
+}
+
 function addLegend() {
   const legend = L.control({ position: 'bottomleft' });
   legend.onAdd = () => {
@@ -440,7 +482,8 @@ function addLegend() {
       <div class="sw"><span class="mk sq buoy">◆</span>Buoy</div>
       <div class="sw"><span class="mk cso"></span>Sewage overflow notice (outfall)</div>
       <div class="sw"><span class="mk gap">!</span>Data gap</div>
-      <p>Gage height (or discharge where there is no gage) compared with 24 h earlier. Colour shows direction only. Dashed outline: newest reading is over ${STALE_HOURS} h old.</p></details>`;
+      <p>Gage height (or discharge where there is no gage) compared with 24 h earlier. Colour shows direction only. Dashed outline: newest reading is over ${STALE_HOURS} h old.</p>
+      ${satLegendHtml()}</details>`;
     L.DomEvent.disableClickPropagation(div);
     return div;
   };
@@ -448,14 +491,18 @@ function addLegend() {
 }
 
 (async function init() {
-  const [status, rivers, tides, buoys, gaps, cso] = await Promise.all([
+  const [status, rivers, tides, buoys, gaps, cso, sst, chl] = await Promise.all([
     getJson('data/status.json'),
     getJson('data/rivers.geojson'),
     getJson('data/tides.json'),
     getJson('data/buoys.json'),
     getJson('data/gaps.json'),
     getJson('data/cso.json'),
+    getJson('data/sst.geojson'),
+    getJson('data/chlorophyll.geojson'),
   ]);
+  satLayers.sst = renderSatellite('sst', sst);
+  satLayers.chlorophyll = renderSatellite('chlorophyll', chl);
   renderStatus(status);
   renderRivers(rivers);
   renderPointStations(tides, layers.tides, 'tide');
@@ -471,6 +518,9 @@ function addLegend() {
     [`Sewage overflow notices (${cso ? n(layers.cso) : 'not yet available'})`]: layers.cso,
     [`Data gaps (${n(layers.gaps)})`]: layers.gaps,
   };
+  // Satellite layers: listed but not switched on.
+  if (satLayers.sst) overlays[`Satellite SST, experimental (${sst.observed_at.slice(0, 10)})`] = satLayers.sst;
+  if (satLayers.chlorophyll) overlays[`Satellite chlorophyll, experimental (${chl.observed_at.slice(0, 10)})`] = satLayers.chlorophyll;
   for (const g of Object.values(layers)) g.addTo(map);
   L.control.layers(null, overlays, { collapsed: window.innerWidth < 700 }).addTo(map);
   addLegend();

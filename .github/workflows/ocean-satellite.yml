@@ -1,0 +1,53 @@
+# EXPERIMENTAL satellite SST and chlorophyll grid cells (NOAA CoastWatch ERDDAP), daily products.
+name: ocean-satellite
+
+on:
+  schedule:
+    - cron: '23 14,22 * * *' # twice daily (UTC); daily products appear at varying times
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ocean-data          # shared by every ocean-* fetch workflow: one push at a time
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Fetch satellite grids
+        id: run
+        continue-on-error: true   # a failure is written to status.json and committed below
+        working-directory: ocean-map
+        run: node scripts/fetch_satellite.mjs
+      - name: Commit data if it changed
+        id: commit
+        run: bash ocean-map/scripts/commit_data.sh "satellite"
+      - name: Report fetch failure
+        if: steps.run.outcome == 'failure'
+        run: |
+          echo "::error::fetch_satellite.mjs failed; see the log above and data/status.json"
+          exit 1
+
+  deploy:
+    needs: fetch
+    if: always() && needs.fetch.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/ocean-deploy.yml
+    with:
+      ref: ${{ needs.fetch.outputs.sha }}

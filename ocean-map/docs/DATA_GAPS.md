@@ -116,3 +116,19 @@ the source text of every field and parses only unambiguous values. Cambridge's
 older rows (2025 and earlier) put a second value in parentheses without saying
 what it is; those values are kept as text and not parsed.
 <!-- END fetch_cso -->
+
+<!-- BEGIN fetch_satellite (generated) -->
+## Satellite (fetch_satellite.mjs), experimental
+
+_Checked: 2026-12-01T12:34:33Z_
+
+Searched https://coastwatch.noaa.gov/erddap/ for daily SST and chlorophyll over
+Massachusetts Bay. Chosen: noaacwBLENDEDsstDNDaily (SST) and noaacwS3AOLCIchlaDaily
+(chlorophyll). Not used: noaacwN21ACSPOSSTL3GCDaily (newest day 2026-01-12),
+S-NPP VIIRS chlorophyll datasets (mission ended 2026-11-02), NOAA-20/21 NIR-SWIR
+chlorophyll (750 m, newest day 2026-11-25 when checked). Both layers stay labelled
+experimental until compared with in-water measurements.
+
+- **Sea surface temperature (satellite, experimental)** (https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDsstDNDaily/index.html): days checked 2026-11-29 207/207, 2026-11-28 207/207, 2026-11-27 207/207, 2026-11-26 207/207, 2026-11-25 207/207, 2026-11-24 207/207, 2026-11-23 207/207, 2026-11-22 207/207.
+- **Chlorophyll a (satellite, experimental)** (https://coastwatch.noaa.gov/erddap/info/noaacwS3AOLCIchlaDaily/index.html): days checked 2026-11-28 324/418, 2026-11-27 112/418, 2026-11-26 0/418, 2026-11-25 150/418, 2026-11-24 0/418, 2026-11-23 0/418, 2026-11-22 0/418, 2026-11-21 330/418.
+<!-- END fetch_satellite -->
