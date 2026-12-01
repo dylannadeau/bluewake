@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T03:25:40Z",
+  "updated_at": "2026-12-01T03:30:46Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -24,6 +24,28 @@
       "gaps": 1,
       "latest_observed_at": "2026-12-01T02:54:00Z",
       "last_changed_at": "2026-12-01T02:54:01Z"
+    },
+    "cso_cambridge": {
+      "layer": "sewage overflows",
+      "label": "City of Cambridge CSO reporting (scraped HTML)",
+      "source": "City of Cambridge CSO reporting",
+      "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
+      "state": "ok",
+      "error": null,
+      "events_in_window": 3,
+      "latest_observed_at": "2026-11-27T05:45:00Z",
+      "last_changed_at": "2026-12-01T03:30:46Z"
+    },
+    "cso_mwra": {
+      "layer": "sewage overflows",
+      "label": "MWRA CSO notifications (scraped HTML)",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "state": "ok",
+      "error": null,
+      "events_in_window": 5,
+      "latest_observed_at": "2026-11-27T08:47:00Z",
+      "last_changed_at": "2026-12-01T03:30:46Z"
     },
     "usgs_discovery": {
       "layer": "rivers",

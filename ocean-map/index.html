@@ -68,6 +68,14 @@
   #gaps ul { list-style: none; margin: 0; padding: 0; }
   #gaps li { border-top: 1px solid var(--border); padding: 8px 0; font-size: 13px; }
   #gaps li b { display: block; font-size: 14px; }
+  .mk.cso { width: 18px; height: 18px; border-radius: 2px; transform: rotate(45deg); background: #8d7b68; color: #fff; font-size: 0; }
+  .pop table.fields { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 4px; }
+  .pop table.fields th, .pop table.fields td { text-align: left; vertical-align: top; padding: 2px 4px; border-top: 1px solid var(--border); }
+  .pop table.fields th { font-weight: 600; width: 34%; }
+  .pop .parsed { color: var(--text-2); font-size: 11px; }
+  .pop q, #cso-list q { font-style: italic; }
+  #cso-list li { font-size: 13px; }
+  #gaps h2.sub { margin-top: 16px; }
   #gaps .tag {
     display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
     color: var(--text-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; margin-right: 4px;
@@ -138,6 +146,10 @@
     <h2 id="gaps-title">Data gaps</h2>
     <p class="intro">Places and readings we looked for but could not get, as of the last check.</p>
     <ul id="gaps-list"><li>Loading…</li></ul>
+    <h2 class="sub" id="cso-title">Sewage overflow notices (last 7 days)</h2>
+    <p class="intro">Copied from MWRA and City of Cambridge notice pages, which publish HTML only. Source wording is shown beside every parsed value.</p>
+    <div id="cso-notices"></div>
+    <ul id="cso-list"><li>Loading…</li></ul>
   </aside>
 </main>
 
@@ -306,6 +318,7 @@ const layers = {
   rivers: L.layerGroup(),
   tides: L.layerGroup(),
   buoys: L.layerGroup(),
+  cso: L.layerGroup(),
   gaps: L.layerGroup(),
 };
 
@@ -326,6 +339,55 @@ function renderRivers(geo) {
 function renderPointStations(doc, layer, kind) {
   for (const st of doc?.stations ?? []) {
     addStation(layer, { ...st, subtitle: st.subtitle ?? st.id }, (stale) => squareIcon(kind, stale), kind);
+  }
+}
+
+// ---- Sewage overflow (CSO) notices: scraped HTML, so every field shows its source text. ----
+const csoIcon = L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10], html: '<div class="mk cso" aria-hidden="true"></div>' });
+// Notice times are shown in Boston time, matching the source pages' wording.
+const fmtTime = (iso) => iso ? new Date(iso).toLocaleString([], { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET' : '–';
+function csoNoticesHtml(doc) {
+  return (doc?.notices ?? []).map((n) => `<p class="intro">${esc(n.source)} says: <q>${esc(n.text)}</q>
+    ${safeUrl(n.source_url) ? `<a href="${esc(n.source_url)}" target="_blank" rel="noopener">source</a>` : ''}</p>`).join('');
+}
+function csoEventHtml(e) {
+  const rows = (e.fields ?? []).map((f) => {
+    const parsed = f.parsed === null || f.parsed === undefined || String(f.parsed) === f.source_text ? ''
+      : `<div class="parsed">read as: ${esc(/^\d{4}-\d\d-\d\dT/.test(f.parsed) ? fmtTime(f.parsed) : f.parsed)}</div>`;
+    return `<tr><th scope="row">${esc(f.label)}</th><td>“${esc(f.source_text)}”${parsed}</td></tr>`;
+  }).join('');
+  const src = safeUrl(e.source_url);
+  return `<div class="row"><div><b>${esc(e.operator)}</b> · ${esc(fmtTime(e.start))} to ${esc(fmtTime(e.stop))}
+    <span class="when">(ended ${esc(ago(e.observed_at))})</span></div>
+    ${e.date_note ? `<div>Source note: <q>${esc(e.date_note)}</q></div>` : ''}
+    <table class="fields">${rows}</table>
+    <div class="src">Source: ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(e.source)}</a>` : esc(e.source)} · fetched ${esc(ago(e.fetched_at))}${e.position_source ? ` · position from ${esc(e.position_source)}` : ''}</div></div>`;
+}
+function renderCso(doc) {
+  const list = document.getElementById('cso-list');
+  document.getElementById('cso-notices').innerHTML = csoNoticesHtml(doc);
+  if (!doc) { list.innerHTML = '<li>Not yet available.</li>'; return; }
+  const events = doc.events ?? [];
+  list.innerHTML = events.length ? events.map((e) => `<li><span class="tag">${esc(e.operator)}</span><b>${esc(e.outfall_name)}</b>
+      <div>${esc(fmtTime(e.start))} to ${esc(fmtTime(e.stop))} · as written: “${esc((e.fields.find((f) => /^volume \(/i.test(f.label)) ?? {}).source_text ?? '')}”</div>
+      ${e.date_note ? `<div>Source note: <q>${esc(e.date_note)}</q></div>` : ''}
+      ${safeUrl(e.source_url) ? `<a href="${esc(e.source_url)}" target="_blank" rel="noopener">${esc(e.source)}</a>` : ''}</li>`).join('')
+    : '<li>No notices in the last 7 days.</li>';
+  const byOutfall = new Map();
+  for (const e of events) {
+    if (!Number.isFinite(e.lat) || !Number.isFinite(e.lon)) continue;
+    const k = e.outfall_id ?? e.outfall_name;
+    if (!byOutfall.has(k)) byOutfall.set(k, []);
+    byOutfall.get(k).push(e);
+  }
+  for (const evs of byOutfall.values()) {
+    const e0 = evs[0];
+    L.marker([e0.lat, e0.lon], { icon: csoIcon, keyboard: true, title: `Sewage overflow notice: ${e0.outfall_name}`, alt: e0.outfall_name })
+      .bindPopup(() => `<div class="pop"><h3>${esc(e0.outfall_name)}</h3>
+        <div class="sub">${evs.length} notice${evs.length === 1 ? '' : 's'} in the last 7 days</div>
+        ${csoNoticesHtml({ notices: (doc.notices ?? []).filter((n) => n.source === e0.source) })}
+        ${evs.map(csoEventHtml).join('')}</div>`, { maxWidth: 320, maxHeight: Math.min(420, Math.round(window.innerHeight * 0.6)), autoPanPadding: [16, 16] })
+      .addTo(layers.cso);
   }
 }
 
@@ -376,6 +438,7 @@ function addLegend() {
       <div class="sw"><span class="mk" style="background:var(--chg-none)">?</span>No 24-hour comparison</div>
       <div class="sw"><span class="mk sq tide">≈</span>Tide station</div>
       <div class="sw"><span class="mk sq buoy">◆</span>Buoy</div>
+      <div class="sw"><span class="mk cso"></span>Sewage overflow notice (outfall)</div>
       <div class="sw"><span class="mk gap">!</span>Data gap</div>
       <p>Gage height (or discharge where there is no gage) compared with 24 h earlier. Colour shows direction only. Dashed outline: newest reading is over ${STALE_HOURS} h old.</p></details>`;
     L.DomEvent.disableClickPropagation(div);
@@ -385,24 +448,27 @@ function addLegend() {
 }
 
 (async function init() {
-  const [status, rivers, tides, buoys, gaps] = await Promise.all([
+  const [status, rivers, tides, buoys, gaps, cso] = await Promise.all([
     getJson('data/status.json'),
     getJson('data/rivers.geojson'),
     getJson('data/tides.json'),
     getJson('data/buoys.json'),
     getJson('data/gaps.json'),
+    getJson('data/cso.json'),
   ]);
   renderStatus(status);
   renderRivers(rivers);
   renderPointStations(tides, layers.tides, 'tide');
   renderPointStations(buoys, layers.buoys, 'buoy');
   renderGaps(gaps);
+  renderCso(cso);
 
   const n = (g) => g.getLayers().length;
   const overlays = {
     [`Rivers (${n(layers.rivers)})`]: layers.rivers,
     [`Tides (${tides ? n(layers.tides) : 'not yet available'})`]: layers.tides,
     [`Buoys (${buoys ? n(layers.buoys) : 'not yet available'})`]: layers.buoys,
+    [`Sewage overflow notices (${cso ? n(layers.cso) : 'not yet available'})`]: layers.cso,
     [`Data gaps (${n(layers.gaps)})`]: layers.gaps,
   };
   for (const g of Object.values(layers)) g.addTo(map);

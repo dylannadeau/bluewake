@@ -1,0 +1,574 @@
+{
+  "generated_at": "2026-12-01T03:30:46Z",
+  "window_days": 7,
+  "note": "Scraped from HTML notice pages. Every field keeps the exact source text; parsed values are filled only when unambiguous. Positions from MWRA's CSO map.",
+  "notices": [
+    {
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "text": "Public health officials recommend avoiding contact with water bodies during rainstorms and for 48 hours afterwards, as there may be increased health risks due to bacteria or other pollutants associated with urban stormwater runoff and CSO discharges."
+    },
+    {
+      "source": "City of Cambridge CSO reporting",
+      "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
+      "text": "Public health officials recommend avoiding contact with water bodies during rainstorms and for 48 hours afterwards, as there may be increased health risks due to bacteria or other pollutants associated with urban stormwater runoff and CSO discharges."
+    }
+  ],
+  "events": [
+    {
+      "id": "cam:CAM401B:2026-11-27T04:50:00Z",
+      "operator": "City of Cambridge",
+      "source": "City of Cambridge CSO reporting",
+      "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
+      "outfall_id": "CAM401B",
+      "outfall_name": "CAM401B: Alewife Brook",
+      "lat": 42.400886,
+      "lon": -71.136369,
+      "position_source": "MWRA CSO map",
+      "start": "2026-11-27T04:50:00Z",
+      "stop": "2026-11-27T05:25:00Z",
+      "observed_at": "2026-11-27T05:25:00Z",
+      "fetched_at": "2026-12-01T03:30:46Z",
+      "value": null,
+      "unit": "million gallons",
+      "date_note": null,
+      "fields": [
+        {
+          "label": "Event Date",
+          "source_text": "11.26.2026",
+          "parsed": "2026-11-26"
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "CAM401B",
+          "parsed": "CAM401B"
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Alewife Brook",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Upstream of the Massachusetts Ave Bridge",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "11:50PM",
+          "parsed": "2026-11-27T04:50:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "12:25AM",
+          "parsed": "2026-11-27T05:25:00Z"
+        },
+        {
+          "label": "Duration",
+          "source_text": "35 minutes",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "0.19 MG (Estimated average of last three years)",
+          "parsed": null
+        },
+        {
+          "label": "Volume, estimated average of last three years (million gallons)",
+          "source_text": "0.19 MG (Estimated average of last three years)",
+          "parsed": 0.19
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "TBD",
+          "parsed": null
+        }
+      ]
+    },
+    {
+      "id": "mwra:MWR201:2026-11-27T04:42:00Z",
+      "operator": "MWRA",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "outfall_id": "MWR201",
+      "outfall_name": "MWR201: Cottage Farm CSO Storage and Treatment Facility Outfall",
+      "lat": 42.352784,
+      "lon": -71.111117,
+      "position_source": "MWRA CSO map",
+      "start": "2026-11-27T04:42:00Z",
+      "stop": "2026-11-27T07:00:00Z",
+      "observed_at": "2026-11-27T07:00:00Z",
+      "fetched_at": "2026-12-01T03:30:46Z",
+      "value": 9.97,
+      "unit": "million gallons",
+      "fields": [
+        {
+          "label": "Map ID",
+          "source_text": "L",
+          "parsed": null
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "MWR201: Cottage Farm CSO Storage and Treatment Facility Outfall",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "11/26/2026 11:42 PM",
+          "parsed": "2026-11-27T04:42:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "11/27/2026 02:00 AM",
+          "parsed": "2026-11-27T07:00:00Z"
+        },
+        {
+          "label": "Duration",
+          "source_text": "2 h 18 m",
+          "parsed": null
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Between Magazine Park and BU Bridge",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Boston/Cambridge-Charles River from just upstream of the Boston University Bridge to Mass. Ave. Bridge",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "9.97 Treated",
+          "parsed": 9.97
+        },
+        {
+          "label": "Volume 3-Year Average (million gallons)",
+          "source_text": "7.185 Treated",
+          "parsed": null
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "1.65",
+          "parsed": null
+        }
+      ]
+    },
+    {
+      "id": "cam:CAM005:2026-11-27T03:50:00Z",
+      "operator": "City of Cambridge",
+      "source": "City of Cambridge CSO reporting",
+      "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
+      "outfall_id": "CAM005",
+      "outfall_name": "CAM005: Charles River",
+      "lat": 42.373601,
+      "lon": -71.132743,
+      "position_source": "MWRA CSO map",
+      "start": "2026-11-27T03:50:00Z",
+      "stop": "2026-11-27T04:40:00Z",
+      "observed_at": "2026-11-27T04:40:00Z",
+      "fetched_at": "2026-12-01T03:30:46Z",
+      "value": null,
+      "unit": "million gallons",
+      "date_note": null,
+      "fields": [
+        {
+          "label": "Event Date",
+          "source_text": "11.26.2026",
+          "parsed": "2026-11-26"
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "CAM005",
+          "parsed": "CAM005"
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Charles River",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Downstream of the Elliot Bridge across from Mount Auburn Hospital",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "10:50PM",
+          "parsed": "2026-11-27T03:50:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "11:40PM",
+          "parsed": "2026-11-27T04:40:00Z"
+        },
+        {
+          "label": "Duration",
+          "source_text": "50 minutes",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "0.22 MG (Estimated Average of Last Three Years)",
+          "parsed": null
+        },
+        {
+          "label": "Volume, estimated average of last three years (million gallons)",
+          "source_text": "0.22 MG (Estimated Average of Last Three Years)",
+          "parsed": 0.22
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "TBD",
+          "parsed": null
+        }
+      ]
+    },
+    {
+      "id": "mwra:MWR215:2026-11-27T03:33:00Z",
+      "operator": "MWRA",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "outfall_id": "MWR215",
+      "outfall_name": "MWR215: Union Park CSO Storage and Treatment Facility Outfall",
+      "lat": 42.342859,
+      "lon": -71.060976,
+      "position_source": "MWRA CSO map",
+      "start": "2026-11-27T03:33:00Z",
+      "stop": "2026-11-27T08:22:00Z",
+      "observed_at": "2026-11-27T08:22:00Z",
+      "fetched_at": "2026-12-01T03:30:46Z",
+      "value": 8.51,
+      "unit": "million gallons",
+      "fields": [
+        {
+          "label": "Map ID",
+          "source_text": "E",
+          "parsed": null
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "MWR215: Union Park CSO Storage and Treatment Facility Outfall",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "11/26/2026 10:33 PM",
+          "parsed": "2026-11-27T03:33:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "11/27/2026 03:22 AM",
+          "parsed": "2026-11-27T08:22:00Z"
+        },
+        {
+          "label": "Duration",
+          "source_text": "4 h 49 m",
+          "parsed": null
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Head of Fort Point Channel, discharges through BOS070. (Public notifications are sent by BWSC)",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Boston-Fort Point Channel",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "8.51 Treated",
+          "parsed": 8.51
+        },
+        {
+          "label": "Volume 3-Year Average (million gallons)",
+          "source_text": "2.28 Treated",
+          "parsed": null
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "1.65",
+          "parsed": null
+        }
+      ]
+    },
+    {
+      "id": "mwra:MWR203:2026-11-27T03:30:00Z",
+      "operator": "MWRA",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "outfall_id": "MWR203",
+      "outfall_name": "MWR203: Prison Point CSO Storage and Treatment Facility Outfall",
+      "lat": 42.368951,
+      "lon": -71.060903,
+      "position_source": "MWRA CSO map",
+      "start": "2026-11-27T03:30:00Z",
+      "stop": "2026-11-27T08:32:00Z",
+      "observed_at": "2026-11-27T08:32:00Z",
+      "fetched_at": "2026-12-01T03:30:46Z",
+      "value": 36.38,
+      "unit": "million gallons",
+      "fields": [
+        {
+          "label": "Map ID",
+          "source_text": "D",
+          "parsed": null
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "MWR203: Prison Point CSO Storage and Treatment Facility Outfall",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "11/26/2026 10:30 PM",
+          "parsed": "2026-11-27T03:30:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "11/27/2026 03:32 AM",
+          "parsed": "2026-11-27T08:32:00Z"
+        },
+        {
+          "label": "Duration",
+          "source_text": "5 h 2 m",
+          "parsed": null
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Upper Inner Harbor, upstream of N. Washington St. bridge",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Boston-Boston Inner Harbor",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "36.38 Treated",
+          "parsed": 36.38
+        },
+        {
+          "label": "Volume 3-Year Average (million gallons)",
+          "source_text": "15.27 Treated",
+          "parsed": null
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "1.65",
+          "parsed": null
+        }
+      ]
+    },
+    {
+      "id": "mwra:MWR205A:2026-11-27T03:30:00Z",
+      "operator": "MWRA",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "outfall_id": "MWR205A",
+      "outfall_name": "MWR205A: Somerville Marginal CSO Treatment Facility Outfall (freshwater discharge)",
+      "lat": 42.398244,
+      "lon": -71.083419,
+      "position_source": "MWRA CSO map",
+      "start": "2026-11-27T03:30:00Z",
+      "stop": "2026-11-27T07:30:00Z",
+      "observed_at": "2026-11-27T07:30:00Z",
+      "fetched_at": "2026-12-01T03:30:46Z",
+      "value": 5.75,
+      "unit": "million gallons",
+      "fields": [
+        {
+          "label": "Map ID",
+          "source_text": "A",
+          "parsed": null
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "MWR205A: Somerville Marginal CSO Treatment Facility Outfall (freshwater discharge)",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "11/26/2026 10:30 PM",
+          "parsed": "2026-11-27T03:30:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "11/27/2026 02:30 AM",
+          "parsed": "2026-11-27T07:30:00Z"
+        },
+        {
+          "label": "Duration",
+          "source_text": "4 h 0 m",
+          "parsed": null
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Baxter Park/Assembly Row , just downstream of Rte. 28 Bridge",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Everett/Medford/Somerville-Mystic River",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "5.75 Treated",
+          "parsed": 5.75
+        },
+        {
+          "label": "Volume 3-Year Average (million gallons)",
+          "source_text": "1.54 Treated",
+          "parsed": null
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "1.65",
+          "parsed": null
+        }
+      ]
+    },
+    {
+      "id": "cam:CAM401A:2026-11-27T02:30:00Z",
+      "operator": "City of Cambridge",
+      "source": "City of Cambridge CSO reporting",
+      "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
+      "outfall_id": "CAM401A",
+      "outfall_name": "CAM401A: Alewife Brook",
+      "lat": 42.395648,
+      "lon": -71.143971,
+      "position_source": "MWRA CSO map",
+      "start": "2026-11-27T02:30:00Z",
+      "stop": "2026-11-27T05:45:00Z",
+      "observed_at": "2026-11-27T05:45:00Z",
+      "fetched_at": "2026-12-01T03:30:46Z",
+      "value": null,
+      "unit": "million gallons",
+      "date_note": null,
+      "fields": [
+        {
+          "label": "Event Date",
+          "source_text": "11.26.2026",
+          "parsed": "2026-11-26"
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "CAM401A",
+          "parsed": "CAM401A"
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Alewife Brook",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Upstream of the confluence with Little River and upstream of Rt. 2 Bridge",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "9:30PM",
+          "parsed": "2026-11-27T02:30:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "12:45AM",
+          "parsed": "2026-11-27T05:45:00Z"
+        },
+        {
+          "label": "Duration",
+          "source_text": "3 hr 15 min",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "0.81 MG (Estimated Average of Last Three Years)",
+          "parsed": null
+        },
+        {
+          "label": "Volume, estimated average of last three years (million gallons)",
+          "source_text": "0.81 MG (Estimated Average of Last Three Years)",
+          "parsed": 0.81
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "TBD",
+          "parsed": null
+        }
+      ]
+    },
+    {
+      "id": "mwra:MWR205:2026-11-27T02:20:00Z",
+      "operator": "MWRA",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "outfall_id": "MWR205",
+      "outfall_name": "MWR205: Somerville Marginal CSO Treatment Facility Outfall (marine discharge)",
+      "lat": 42.394053,
+      "lon": -71.076057,
+      "position_source": "MWRA CSO map",
+      "start": "2026-11-27T02:20:00Z",
+      "stop": "2026-11-27T08:47:00Z",
+      "observed_at": "2026-11-27T08:47:00Z",
+      "fetched_at": "2026-12-01T03:30:46Z",
+      "value": 10.1,
+      "unit": "million gallons",
+      "fields": [
+        {
+          "label": "Map ID",
+          "source_text": "B",
+          "parsed": null
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "MWR205: Somerville Marginal CSO Treatment Facility Outfall (marine discharge)",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "11/26/2026 09:20 PM",
+          "parsed": "2026-11-27T02:20:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "11/27/2026 03:47 AM",
+          "parsed": "2026-11-27T08:47:00Z"
+        },
+        {
+          "label": "Duration",
+          "source_text": "6 h 27 m",
+          "parsed": null
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Draw Seven Park",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Everett/Somerville-Lower Mystic River (marine)",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "10.1 Treated",
+          "parsed": 10.1
+        },
+        {
+          "label": "Volume 3-Year Average (million gallons)",
+          "source_text": "0.965 Treated",
+          "parsed": null
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "1.65",
+          "parsed": null
+        }
+      ]
+    }
+  ]
+}

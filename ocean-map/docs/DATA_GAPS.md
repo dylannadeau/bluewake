@@ -104,3 +104,15 @@ valid reading is under 48 hours old.
 - **Mass Bay buoy A01 (NERACOOS), 10 m**: Water temperature and salinity at 10 m. no recent readings: newest valid value 2026-10-04; rows through 2026-12-01 are empty (NaN). Dataset metadata says buoy A0147 was recovered 2024-08-16, which conflicts with values after that date. Check: https://data.neracoos.org/erddap/tabledap/A01_ocean_010m.csv?time,temperature,salinity&temperature!=NaN&orderByMax("time")
 - **EPA Charles River buoy (Museum of Science)**: Charles River water quality (temperature, dissolved oxygen, pH, conductance, turbidity, chlorophyll, phycocyanin). no recent readings in EPA's feed: newest 2026-10-19T16:15:00Z. The buoy is seasonal; EPA's live-data page reported "The Buoy is currently off-line for the season." when checked on 2026-12-01. Check: https://www.epa.gov/charlesriver/live-water-quality-data-lower-charles-river
 <!-- END fetch_buoys -->
+
+<!-- BEGIN fetch_cso (generated) -->
+## Sewage overflow notices (fetch_cso.mjs)
+
+_Checked: 2026-12-01T03:30:26Z_
+
+MWRA (https://www.mwra.com/node/1127, map iframe https://www.mwra.com/harbor/html/cso_reporting.htm) and Cambridge (https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting) publish
+CSO notices as HTML only; there is no machine-readable feed. The scraper keeps
+the source text of every field and parses only unambiguous values. Cambridge's
+older rows (2025 and earlier) put a second value in parentheses without saying
+what it is; those values are kept as text and not parsed.
+<!-- END fetch_cso -->
