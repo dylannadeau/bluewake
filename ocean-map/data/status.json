@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T02:54:33Z",
+  "updated_at": "2026-12-01T03:25:40Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -9,9 +9,9 @@
       "state": "ok",
       "error": null,
       "stations": 1,
-      "gaps": 1,
-      "latest_observed_at": "2026-12-01T02:10:00Z",
-      "last_changed_at": "2026-12-01T02:54:33Z"
+      "gaps": 2,
+      "latest_observed_at": "2026-12-01T02:50:00Z",
+      "last_changed_at": "2026-12-01T03:25:40Z"
     },
     "coops_tides": {
       "layer": "tides",

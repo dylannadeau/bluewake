@@ -2,6 +2,19 @@
   "gaps": [
     {
       "owner": "fetch_buoys",
+      "id": "epa:charles-buoy",
+      "layer": "buoys",
+      "area": "EPA Charles River buoy (Museum of Science)",
+      "missing": "Charles River water quality (temperature, dissolved oxygen, pH, conductance, turbidity, chlorophyll, phycocyanin)",
+      "reason": "no recent readings in EPA's feed: newest 2026-10-19T16:15:00Z. The buoy is seasonal; EPA's live-data page reported \"The Buoy is currently off-line for the season.\" when checked on 2026-12-01.",
+      "last_observed_at": "2026-10-19T16:15:00Z",
+      "source": "US EPA Region 1",
+      "source_url": "https://www.epa.gov/charlesriver/live-water-quality-data-lower-charles-river",
+      "lat": 42.3678,
+      "lon": -71.0712
+    },
+    {
+      "owner": "fetch_buoys",
       "id": "neracoos:A01",
       "layer": "buoys",
       "area": "Mass Bay buoy A01 (NERACOOS), 10 m",
