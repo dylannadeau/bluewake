@@ -1,6 +1,19 @@
 {
   "gaps": [
     {
+      "owner": "fetch_buoys",
+      "id": "neracoos:A01",
+      "layer": "buoys",
+      "area": "Mass Bay buoy A01 (NERACOOS), 10 m",
+      "missing": "Water temperature and salinity at 10 m",
+      "reason": "no recent readings: newest valid value 2026-10-04; rows through 2026-12-01 are empty (NaN). Dataset metadata says buoy A0147 was recovered 2024-08-16, which conflicts with values after that date.",
+      "last_observed_at": "2026-10-04T16:00:00Z",
+      "source": "NERACOOS ERDDAP",
+      "source_url": "https://data.neracoos.org/erddap/tabledap/A01_ocean_010m.csv?time,temperature,salinity&temperature!=NaN&orderByMax(\"time\")",
+      "lat": 42.52433,
+      "lon": -70.56555
+    },
+    {
       "owner": "discover_usgs",
       "id": "usgs:USGS-011055525",
       "layer": "rivers",
@@ -25,6 +38,18 @@
       "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&id=USGS-01105556",
       "lat": 42.2612098072719,
       "lon": -71.10949589007
+    },
+    {
+      "owner": "fetch_tides",
+      "id": "coops:8443970:water_temperature",
+      "layer": "tides",
+      "area": "Boston tide station 8443970",
+      "missing": "Water temperature",
+      "reason": "NOAA CO-OPS said: \"No data was found. This product may not be offered at this station at the requested time.\"",
+      "source": "NOAA CO-OPS Tides & Currents",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&application=boston-ocean-dashboard&station=8443970&begin_date=20261129+02%3A53&end_date=20261201+02%3A53&units=metric&time_zone=gmt&format=json",
+      "lat": 42.3539,
+      "lon": -71.0503
     }
   ]
 }

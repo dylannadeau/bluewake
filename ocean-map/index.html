@@ -148,7 +148,10 @@
 const STALE_HOURS = 3;
 const HOUR = 3600e3;
 
-const UNIT_LABELS = { 'ft^3/s': 'ft³/s', 'degC': '°C', 'deg C': '°C', 'm': 'm', 'ft': 'ft', 'PSU': 'PSU', 'm/s': 'm/s', 's': 's', 'hPa': 'hPa' };
+const UNIT_LABELS = {
+  'ft^3/s': 'ft³/s', 'degC': '°C', 'deg C': '°C', 'celsius': '°C', 'degree_Celsius': '°C',
+  'sec': 's', '0.001': 'PSU', // ERDDAP's CF unit for practical salinity
+};
 const unitLabel = (u) => UNIT_LABELS[u] ?? u ?? '';
 
 async function getJson(path) {
@@ -186,12 +189,17 @@ function fmt(v) {
 function sparkline(hourly, unit, label) {
   const vals = hourly?.values ?? [];
   const nums = vals.filter((v) => v !== null && Number.isFinite(v));
-  if (nums.length < 2) return '<div class="when">No 7-day series available.</div>';
+  if (nums.length < 2) return '<div class="when">No recent series available.</div>';
   const W = 220, H = 40, P = 3;
   const min = Math.min(...nums), max = Math.max(...nums);
   const span = max - min || 1;
-  const x = (i) => P + (i / (vals.length - 1)) * (W - 2 * P);
   const y = (v) => H - P - ((v - min) / span) * (H - 2 * P);
+  // Span actually covered (a series may hold fewer than 7 days, e.g. tides building up history).
+  const firstI = vals.findIndex((v) => v !== null && Number.isFinite(v));
+  const firstT = Date.parse(hourly.start) + firstI * (hourly.step_minutes ?? 60) * 60000;
+  const spanDays = Math.max(1, Math.round(((vals.length - 1 - firstI) * (hourly.step_minutes ?? 60)) / 1440));
+  const start = new Date(firstT).toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const x = (i) => P + ((i - firstI) / Math.max(1, vals.length - 1 - firstI)) * (W - 2 * P);
   let d = '', pen = false, lastI = -1;
   vals.forEach((v, i) => {
     if (v === null || !Number.isFinite(v)) { pen = false; return; }
@@ -199,14 +207,13 @@ function sparkline(hourly, unit, label) {
     pen = true; lastI = i;
   });
   const u = unitLabel(unit);
-  const start = hourly.start ? new Date(hourly.start).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
   return `<svg width="${W}" height="${H + 14}" viewBox="0 0 ${W} ${H + 14}" role="img"
-      aria-label="${esc(label)}, last 7 days: low ${fmt(min)} ${esc(u)}, high ${fmt(max)} ${esc(u)}">
+      aria-label="${esc(label)}, last ${spanDays} days: low ${fmt(min)} ${esc(u)}, high ${fmt(max)} ${esc(u)}">
     <line x1="${P}" x2="${W - P}" y1="${H - P}" y2="${H - P}" stroke="var(--border)" stroke-width="1"/>
     <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${x(lastI).toFixed(1)}" cy="${y(vals[lastI]).toFixed(1)}" r="3" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
     <text x="${P}" y="${H + 12}" font-size="10" fill="var(--text-2)">${esc(start)}</text>
-    <text x="${W - P}" y="${H + 12}" font-size="10" fill="var(--text-2)" text-anchor="end">7-day range ${fmt(min)}–${fmt(max)} ${esc(u)}</text>
+    <text x="${W - P}" y="${H + 12}" font-size="10" fill="var(--text-2)" text-anchor="end">${spanDays}-day range ${fmt(min)}–${fmt(max)} ${esc(u)}</text>
   </svg>`;
 }
 
@@ -283,7 +290,7 @@ function addStation(layer, st, icon, extraLabel) {
     icon: icon(stale), keyboard: true,
     title: `${st.name}${extraLabel ? `, ${extraLabel}` : ''}${stale ? ', stale' : ''}`,
     alt: st.name,
-  }).bindPopup(() => stationPopup(st), { maxWidth: 280, autoPanPadding: [16, 16] });
+  }).bindPopup(() => stationPopup(st), { maxWidth: 280, maxHeight: Math.min(420, Math.round(window.innerHeight * 0.6)), autoPanPadding: [16, 16] });
   m.addTo(layer);
   return m;
 }

@@ -80,3 +80,26 @@ height (00065) or water temperature (00010) series has an observation in the las
 | USGS-422303071084301 | FRESH POND BUOY, NEAR INTAKE AT CAMBRIDGE, MA | 2026-10-20 | not a river or estuary site (site type LK: Lake, Reservoir, Impoundment) |
 | USGS-424317071263001 | Upper Hobbs Brook Reservoir Buoy 1 | 2021-10-05 | not a river or estuary site (site type LK: Lake, Reservoir, Impoundment) |
 <!-- END discover_usgs -->
+
+<!-- BEGIN fetch_tides (generated) -->
+## Tides (fetch_tides.mjs)
+
+_Checked: 2026-12-01T02:48:26Z_
+
+Station NOAA CO-OPS 8443970 (Boston). Products requested: water_level (MLLW),
+predictions (MLLW), water_temperature.
+
+- **Water temperature**: NOAA CO-OPS said: "No data was found. This product may not be offered at this station at the requested time.". Request: https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&application=boston-ocean-dashboard&station=8443970&units=metric&time_zone=gmt&format=json
+<!-- END fetch_tides -->
+
+<!-- BEGIN fetch_buoys (generated) -->
+## Buoys (fetch_buoys.mjs)
+
+_Checked: 2026-12-01T02:49:16Z_
+
+NDBC 44013 from https://www.ndbc.noaa.gov/data/realtime2/44013.txt (fallback: NERACOOS ERDDAP NDBC_44013).
+NERACOOS A01 at 10 m from ERDDAP A01_ocean_010m; plotted only when its newest
+valid reading is under 48 hours old.
+
+- **Mass Bay buoy A01 (NERACOOS), 10 m**: Water temperature and salinity at 10 m. no recent readings: newest valid value 2026-10-04; rows through 2026-12-01 are empty (NaN). Dataset metadata says buoy A0147 was recovered 2024-08-16, which conflicts with values after that date. Check: https://data.neracoos.org/erddap/tabledap/A01_ocean_010m.csv?time,temperature,salinity&temperature!=NaN&orderByMax("time")
+<!-- END fetch_buoys -->

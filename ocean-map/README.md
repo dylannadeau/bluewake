@@ -12,6 +12,15 @@ No framework, no build step, no dependencies: Node 20+ with built-in `fetch`.
 |---|---|---|
 | `scripts/discover_usgs.mjs` | `data/stations.json`, `docs/DATA_GAPS.md`, `data/gaps.json` | Run by hand and weekly. Finds live USGS river gauges. |
 | `scripts/fetch_rivers.mjs` | `data/rivers.geojson` | Last 7 days of discharge, gage height and water temperature. |
+| `scripts/fetch_tides.mjs` | `data/tides.json` | NOAA CO-OPS 8443970: water level and predictions (MLLW, m); 48 h per pull, merged up to 7 days. |
+| `scripts/fetch_buoys.mjs` | `data/buoys.json` | NDBC 44013 (text file; NERACOOS ERDDAP fallback) and NERACOOS A01 when recent. |
+| `scripts/commit_data.sh` | git commit | Used by the workflows: commits `data/` and `docs/` only when they changed. |
+
+Workflows (`.github/workflows/`, cron in UTC): `ocean-rivers.yml` (:07/:37),
+`ocean-tides.yml` (:12/:42), `ocean-buoys.yml` (hourly :30),
+`ocean-discovery.yml` (Mondays 09:17), and `ocean-deploy.yml`, which publishes
+only `ocean-map/` to GitHub Pages and is called by each fetch workflow after a
+data commit.
 
 Every script also updates `data/status.json`: one entry per source with its
 state (`ok`, `partial`, `error`), the error text if any, and `last_changed_at`.
@@ -24,6 +33,8 @@ ignored in that comparison), so unchanged data produces no commit.
 cd ocean-map
 node scripts/discover_usgs.mjs
 node scripts/fetch_rivers.mjs
+node scripts/fetch_tides.mjs
+node scripts/fetch_buoys.mjs
 ```
 
 `USGS_API_KEY` is optional. When set, it is sent as the `X-Api-Key` header and

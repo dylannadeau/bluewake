@@ -165,3 +165,30 @@ export function chunk(arr, n) {
 export function errorMessage(err) {
   return String(err?.message ?? err).slice(0, 500);
 }
+
+// ---------- hourly series ----------
+
+export const HOUR_MS = 3_600_000;
+
+/**
+ * Last reading in each UTC hour over `days` days, null where none. The grid
+ * ends at the hour of the latest reading (not "now"), so an idle station does
+ * not change the file. `previous` (an earlier {start, step_minutes, values})
+ * is merged in first, so sources that only serve a short window (e.g. 48 h)
+ * still build up to `days` of history; nothing older than `days` is kept.
+ * pts: [{ t: epoch ms, v: number }] sorted ascending.
+ */
+export function hourlySeries(pts, { days = 7, previous = null } = {}) {
+  const byHour = new Map();
+  if (previous?.values?.length && previous.step_minutes === 60) {
+    const s = Date.parse(previous.start);
+    previous.values.forEach((v, i) => { if (v !== null) byHour.set(s + i * HOUR_MS, v); });
+  }
+  for (const p of pts) byHour.set(Math.floor(p.t / HOUR_MS) * HOUR_MS, p.v);
+  if (!byHour.size) return null;
+  const end = Math.max(...byHour.keys());
+  const start = end - days * 24 * HOUR_MS;
+  const values = [];
+  for (let t = start; t <= end; t += HOUR_MS) values.push(byHour.has(t) ? byHour.get(t) : null);
+  return { start: toIso(start), step_minutes: 60, values };
+}

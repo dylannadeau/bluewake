@@ -6,7 +6,7 @@
 
 import { join } from 'node:path';
 import {
-  DATA, chunk, errorMessage, nowIso, parseNum, readJson, toIso, updateStatus, writeJsonIfChanged,
+  DATA, chunk, errorMessage, hourlySeries, nowIso, parseNum, readJson, toIso, updateStatus, writeJsonIfChanged,
 } from './lib.mjs';
 import { TARGET_PARAMS, USGS_SOURCE, usgsItems, usingApiKey } from './usgs.mjs';
 
@@ -37,7 +37,7 @@ async function main() {
       ({ features: rows, url } = await usgsItems('continuous', {
         monitoring_location_id: group.map((s) => s.id).join(','),
         parameter_code: Object.keys(TARGET_PARAMS).join(','),
-        time: `P${DAYS}D`,
+        time: `P${DAYS + 1}D`, // one spare day: hourlySeries keeps the 7 days before the latest reading
         limit: 50000,
         skipGeometry: 'true',
         properties: 'time_series_id,monitoring_location_id,parameter_code,time,value,unit_of_measure,approval_status,qualifier',
@@ -80,7 +80,7 @@ async function main() {
           approval_status: last.approval ?? null,
           qualifier: last.qualifier ?? null,
           change_24h: change24h(pts),
-          hourly: hourly(pts),
+          hourly: hourlySeries(pts, { days: DAYS }),
         });
       }
       if (!series.length) {
@@ -155,22 +155,6 @@ function pct(series) {
   const before = series.value - series.change_24h;
   if (!before) return null;
   return round((series.change_24h / Math.abs(before)) * 100);
-}
-
-/**
- * Last reading in each UTC hour, null where none. The grid ends at the hour of
- * the latest reading (not at "now"), so an idle gauge does not change the file.
- */
-function hourly(pts) {
-  const end = Math.floor(pts.at(-1).t / HOUR) * HOUR;
-  const start = end - DAYS * 24 * HOUR;
-  const n = Math.round((end - start) / HOUR) + 1;
-  const values = new Array(n).fill(null);
-  for (const p of pts) {
-    const i = Math.floor((p.t - start) / HOUR);
-    if (i >= 0 && i < n) values[i] = p.v; // pts are sorted, so the last one wins
-  }
-  return { start: toIso(start), step_minutes: 60, values };
 }
 
 const round = (x) => Math.round(x * 1000) / 1000;
