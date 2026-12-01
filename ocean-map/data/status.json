@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T02:53:29Z",
+  "updated_at": "2026-12-01T02:54:01Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -21,8 +21,8 @@
       "error": null,
       "series": 2,
       "gaps": 1,
-      "latest_observed_at": "2026-12-01T02:48:00Z",
-      "last_changed_at": "2026-12-01T02:53:29Z"
+      "latest_observed_at": "2026-12-01T02:54:00Z",
+      "last_changed_at": "2026-12-01T02:54:01Z"
     },
     "usgs_discovery": {
       "layer": "rivers",

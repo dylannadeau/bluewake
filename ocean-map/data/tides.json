@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:53:29Z",
+  "generated_at": "2026-12-01T02:54:01Z",
   "source": "NOAA CO-OPS Tides & Currents",
   "notes": "Heights in metres above Mean Lower Low Water (MLLW). Times UTC. Hourly series: last reading in each hour, up to 7 days.",
   "stations": [
@@ -15,9 +15,9 @@
           "key": "water_level",
           "parameter_name": "Water level (observed, above MLLW)",
           "source": "NOAA CO-OPS Tides & Currents",
-          "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=boston-ocean-dashboard&station=8443970&begin_date=20261129+02%3A53&end_date=20261201+02%3A53&datum=MLLW&units=metric&time_zone=gmt&format=json",
+          "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=boston-ocean-dashboard&station=8443970&begin_date=20261129+02%3A54&end_date=20261201+02%3A54&datum=MLLW&units=metric&time_zone=gmt&format=json",
           "observed_at": "2026-12-01T02:48:00Z",
-          "fetched_at": "2026-12-01T02:53:29Z",
+          "fetched_at": "2026-12-01T02:54:01Z",
           "value": 0.102,
           "unit": "m",
           "approval_status": "Preliminary",
@@ -204,10 +204,10 @@
           "key": "prediction",
           "parameter_name": "Tide prediction (above MLLW)",
           "source": "NOAA CO-OPS Tides & Currents",
-          "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=boston-ocean-dashboard&station=8443970&begin_date=20261129+02%3A53&end_date=20261201+02%3A53&datum=MLLW&units=metric&time_zone=gmt&format=json",
-          "observed_at": "2026-12-01T02:48:00Z",
-          "fetched_at": "2026-12-01T02:53:29Z",
-          "value": 0.001,
+          "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=boston-ocean-dashboard&station=8443970&begin_date=20261129+02%3A54&end_date=20261201+02%3A54&datum=MLLW&units=metric&time_zone=gmt&format=json",
+          "observed_at": "2026-12-01T02:54:00Z",
+          "fetched_at": "2026-12-01T02:54:01Z",
+          "value": -0.009,
           "unit": "m",
           "approval_status": "Prediction",
           "qualifier": null,
@@ -383,7 +383,7 @@
               1.675,
               0.931,
               0.295,
-              0.001
+              -0.009
             ]
           }
         }
