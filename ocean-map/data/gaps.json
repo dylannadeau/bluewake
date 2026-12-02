@@ -53,36 +53,6 @@
       "lon": -71.10949589007
     },
     {
-      "owner": "fetch_cso",
-      "id": "cso-position:CAM005",
-      "layer": "sewage overflows",
-      "area": "CAM005: Charles River",
-      "missing": "Map position for this outfall",
-      "reason": "outfall not found on MWRA's CSO map; the notice is listed in the panel only",
-      "source": "City of Cambridge CSO reporting",
-      "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting"
-    },
-    {
-      "owner": "fetch_cso",
-      "id": "cso-position:CAM401A",
-      "layer": "sewage overflows",
-      "area": "CAM401A: Alewife Brook",
-      "missing": "Map position for this outfall",
-      "reason": "outfall not found on MWRA's CSO map; the notice is listed in the panel only",
-      "source": "City of Cambridge CSO reporting",
-      "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting"
-    },
-    {
-      "owner": "fetch_cso",
-      "id": "cso-position:CAM401B",
-      "layer": "sewage overflows",
-      "area": "CAM401B: Alewife Brook",
-      "missing": "Map position for this outfall",
-      "reason": "outfall not found on MWRA's CSO map; the notice is listed in the panel only",
-      "source": "City of Cambridge CSO reporting",
-      "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting"
-    },
-    {
       "owner": "fetch_tides",
       "id": "coops:8443970:water_temperature",
       "layer": "tides",
