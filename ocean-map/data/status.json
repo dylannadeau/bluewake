@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T17:52:47Z",
+  "updated_at": "2026-12-03T16:25:36Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -88,8 +88,8 @@
       "state": "ok",
       "error": null,
       "sites": 38,
-      "latest_observed_at": "2026-12-02T13:40:00Z",
-      "last_changed_at": "2026-12-02T13:45:54Z"
+      "latest_observed_at": "2026-12-03T16:15:00Z",
+      "last_changed_at": "2026-12-03T16:25:36Z"
     }
   }
 }
