@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T10:23:32Z",
+  "updated_at": "2026-12-04T10:26:20Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -32,9 +32,9 @@
       "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
       "state": "ok",
       "error": null,
-      "events_in_window": 3,
-      "latest_observed_at": "2026-11-27T05:45:00Z",
-      "last_changed_at": "2026-12-02T17:52:47Z"
+      "events_in_window": 0,
+      "latest_observed_at": null,
+      "last_changed_at": "2026-12-04T10:26:20Z"
     },
     "cso_mwra": {
       "layer": "sewage overflows",
@@ -43,9 +43,9 @@
       "source_url": "https://www.mwra.com/node/1127",
       "state": "ok",
       "error": null,
-      "events_in_window": 5,
-      "latest_observed_at": "2026-11-27T08:47:00Z",
-      "last_changed_at": "2026-12-02T17:52:47Z"
+      "events_in_window": 0,
+      "latest_observed_at": null,
+      "last_changed_at": "2026-12-04T10:26:20Z"
     },
     "satellite_chlorophyll": {
       "layer": "satellite",
