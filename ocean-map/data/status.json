@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T17:50:51Z",
+  "updated_at": "2026-12-04T18:59:41Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -22,8 +22,8 @@
       "error": null,
       "series": 2,
       "gaps": 1,
-      "latest_observed_at": "2026-12-04T09:54:00Z",
-      "last_changed_at": "2026-12-04T09:55:58Z"
+      "latest_observed_at": "2026-12-04T18:54:00Z",
+      "last_changed_at": "2026-12-04T18:59:41Z"
     },
     "cso_cambridge": {
       "layer": "sewage overflows",
