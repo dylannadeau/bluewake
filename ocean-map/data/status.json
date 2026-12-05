@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T19:25:50Z",
+  "updated_at": "2026-12-05T21:57:04Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -52,22 +52,22 @@
       "label": "Chlorophyll a (satellite, experimental)",
       "source": "NOAA CoastWatch ERDDAP noaacwS3AOLCIchlaDaily",
       "source_url": "https://coastwatch.noaa.gov/erddap/info/noaacwS3AOLCIchlaDaily/index.html",
-      "state": "error",
-      "error": "TimeoutError: The operation was aborted due to timeout for https://coastwatch.noaa.gov/erddap/griddap/noaacwS3AOLCIchlaDaily.json?chlor_a[last-7:1:last][(0.0)][(42.75):1:(42.05)][(-71.05):1:(-70.25)]",
-      "cells": 322,
-      "latest_observed_at": "2026-12-01T12:00:00Z",
-      "last_changed_at": "2026-12-04T22:03:49Z"
+      "state": "ok",
+      "error": null,
+      "cells": 116,
+      "latest_observed_at": "2026-12-03T12:00:00Z",
+      "last_changed_at": "2026-12-05T21:57:04Z"
     },
     "satellite_sst": {
       "layer": "satellite",
       "label": "Sea surface temperature (satellite, experimental)",
       "source": "NOAA CoastWatch ERDDAP noaacwBLENDEDsstDNDaily",
       "source_url": "https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDsstDNDaily/index.html",
-      "state": "error",
-      "error": "TimeoutError: The operation was aborted due to timeout for https://coastwatch.noaa.gov/erddap/griddap/noaacwBLENDEDsstDNDaily.json?analysed_sst[last-7:1:last][(42.05):1:(42.75)][(-71.05):1:(-70.25)],mask[last-7:1:last][(42.05):1:(42.75)][(-71.05):1:(-70.25)]",
+      "state": "ok",
+      "error": null,
       "cells": 207,
-      "latest_observed_at": "2026-12-03T12:00:00Z",
-      "last_changed_at": "2026-12-04T22:03:49Z"
+      "latest_observed_at": "2026-12-04T12:00:00Z",
+      "last_changed_at": "2026-12-05T21:57:04Z"
     },
     "usgs_discovery": {
       "layer": "rivers",
