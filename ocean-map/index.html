@@ -97,6 +97,17 @@
   .pop q, #cso-list q { font-style: italic; }
   #cso-list li { font-size: 13px; }
   #gaps h2.sub { margin-top: 16px; }
+  #gaps details.gap-group > summary { font-weight: 650; font-size: 14px; cursor: pointer; padding: 2px 0 6px; }
+  #gaps details.gap { border-top: 1px solid var(--border); padding: 6px 0; }
+  #gaps details.gap > summary { cursor: pointer; }
+  #gaps details.gap > summary b { display: inline; font-size: 13px; font-weight: 600; }
+  #gaps .gap-meta { display: block; color: var(--text-2); font-size: 12px; }
+  #gaps .gap-body { margin-top: 6px; color: var(--text-2); }
+  #gaps .gap-body div { margin: 3px 0; }
+  #gaps button.locate {
+    font: inherit; font-size: 12px; padding: 1px 8px; border-radius: 5px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  }
   #gaps .tag {
     display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
     color: var(--text-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; margin-right: 4px;
@@ -441,22 +452,48 @@ function renderGaps(doc) {
   document.getElementById('gaps-toggle').textContent = `Data gaps (${gaps.length})`;
   if (!doc) { list.innerHTML = '<li>Gap list not available.</li>'; return; }
   if (!gaps.length) { list.innerHTML = '<li>No gaps recorded.</li>'; return; }
-  list.innerHTML = gaps.map((g) => {
-    const src = safeUrl(g.source_url);
-    return `<li><span class="tag">${esc(g.layer)}</span><b>${esc(g.area)}</b>
-      <div>Missing: ${esc(g.missing)}</div>
-      <div>Why: ${esc(g.reason)}</div>
-      ${g.last_observed_at ? `<div class="when">Last observation: ${esc(new Date(g.last_observed_at).toLocaleDateString())}</div>` : ''}
-      ${src ? `<div><a href="${esc(src)}" target="_blank" rel="noopener">${esc(g.source ?? 'source')}</a></div>` : ''}</li>`;
-  }).join('');
-  for (const g of gaps) {
-    if (!Number.isFinite(g.lat) || !Number.isFinite(g.lon)) continue;
-    L.marker([g.lat, g.lon], { icon: gapIcon, keyboard: true, title: `Data gap: ${g.area}`, alt: `Data gap: ${g.area}` })
+  // Map markers first, so each list entry can point at its marker.
+  const gapMarkers = gaps.map((g) => {
+    if (!Number.isFinite(g.lat) || !Number.isFinite(g.lon)) return null;
+    return L.marker([g.lat, g.lon], { icon: gapIcon, keyboard: true, title: `Data gap: ${g.area}`, alt: `Data gap: ${g.area}` })
       .bindPopup(`<div class="pop"><h3>${esc(g.area)}</h3><div class="sub">Data gap · ${esc(g.layer)}</div>
         <div class="row">Missing: ${esc(g.missing)}<br>Why: ${esc(g.reason)}${g.last_observed_at ? `<br>Last observation: ${esc(new Date(g.last_observed_at).toLocaleDateString())}` : ''}</div>
         ${safeUrl(g.source_url) ? `<div class="src"><a href="${esc(g.source_url)}" target="_blank" rel="noopener">${esc(g.source ?? 'source')}</a></div>` : ''}</div>`)
       .addTo(layers.gaps);
-  }
+  });
+
+  // Grouped by layer, each gap collapsed to one line (name + last reading); details on expand.
+  const ORDER = ['rivers', 'tides', 'buoys'];
+  const groups = new Map();
+  gaps.forEach((g, i) => {
+    const k = g.layer ?? 'other';
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push([g, i]);
+  });
+  const keys = [...groups.keys()].sort((a, b) => ((ORDER.indexOf(a) + 1) || 99) - ((ORDER.indexOf(b) + 1) || 99));
+  const shortDate = (iso) => new Date(iso).toLocaleDateString([], { month: 'short', day: 'numeric' });
+  list.innerHTML = keys.map((k) => `<li><details class="gap-group" open>
+    <summary>${esc(k.charAt(0).toUpperCase() + k.slice(1))} (${groups.get(k).length})</summary>
+    ${groups.get(k).map(([g, i]) => {
+      const src = safeUrl(g.source_url);
+      const seasonal = /seasonal|off-?line for the season/i.test(g.reason ?? '');
+      const meta = [g.last_observed_at ? `last reading ${shortDate(g.last_observed_at)}` : 'no reading found', seasonal ? 'seasonal' : null].filter(Boolean).join(' · ');
+      return `<details class="gap"><summary><b>${esc(g.area)}</b><span class="gap-meta">${esc(meta)}</span></summary>
+        <div class="gap-body">
+          <div>Missing: ${esc(g.missing)}</div>
+          <div>Why: ${esc(g.reason)}</div>
+          <div>${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(g.source ?? 'source')}</a>` : ''}${gapMarkers[i] ? `${src ? ' · ' : ''}<button type="button" class="locate" data-gap="${i}">Show on map</button>` : ''}</div>
+        </div></details>`;
+    }).join('')}
+  </details></li>`).join('');
+  list.onclick = (e) => {
+    const b = e.target.closest('button[data-gap]');
+    const m = b && gapMarkers[Number(b.dataset.gap)];
+    if (!m) return;
+    if (!map.hasLayer(layers.gaps)) layers.gaps.addTo(map); // layer may be switched off
+    map.setView(m.getLatLng(), Math.max(map.getZoom(), 12));
+    m.openPopup();
+  };
 }
 
 // "Sources" are the feeds we poll; "stations with no recent data" are individual gauges or
