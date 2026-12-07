@@ -67,6 +67,16 @@
     margin-left: auto; font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px;
     border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
   }
+  /* Summary strip: the headline numbers, computed from the same data files as the map. */
+  #summary {
+    display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 8px 16px;
+    border-bottom: 1px solid var(--border); background: var(--surface-2);
+  }
+  #summary:empty { display: none; }
+  .chip { flex: 1 1 170px; min-width: 150px; }
+  .chip-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); }
+  .chip-value { font-size: 20px; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .chip-sub { font-size: 12px; color: var(--text-2); }
   main { flex: 1; display: flex; min-height: 0; position: relative; }
   #map { flex: 1; min-height: 300px; background: var(--surface-2); }
   #gaps {
@@ -92,6 +102,9 @@
     color: var(--text-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; margin-right: 4px;
   }
   @media (max-width: 700px) {
+    #summary { padding: 6px 12px; gap: 6px 14px; }
+    .chip { flex-basis: 140px; min-width: 130px; }
+    .chip-value { font-size: 17px; }
     main { flex-direction: column; }
     #gaps { width: 100%; max-height: 45vh; border-left: 0; border-top: 1px solid var(--border); }
   }
@@ -151,6 +164,7 @@
   </div>
   <button id="gaps-toggle" type="button" aria-controls="gaps" aria-expanded="true">Data gaps</button>
 </header>
+<section id="summary" role="region" aria-label="Current conditions summary"></section>
 <main>
   <div id="map" role="application" aria-label="Map of river, tide and buoy stations. Tab to a station marker and press Enter to open its readings."></div>
   <aside id="gaps" aria-labelledby="gaps-title">
@@ -445,7 +459,9 @@ function renderGaps(doc) {
   }
 }
 
-function renderStatus(status) {
+// "Sources" are the feeds we poll; "stations with no recent data" are individual gauges or
+// buoys inside those feeds. They are different counts, so the header says which is which.
+function renderStatus(status, gapCount = 0) {
   const up = document.getElementById('updated');
   const src = document.getElementById('sources');
   if (!status) { up.textContent = 'Updated: unknown (status.json missing)'; return; }
@@ -455,8 +471,65 @@ function renderStatus(status) {
   const all = Object.values(status.sources ?? {});
   const live = all.filter((s) => s.state === 'ok' || s.state === 'partial');
   const down = all.filter((s) => s.state !== 'ok' && s.state !== 'partial');
-  src.textContent = `${live.length} source${live.length === 1 ? '' : 's'} live · ${down.length} unavailable`;
+  const parts = [`${live.length} of ${all.length} sources reporting`];
+  if (down.length) parts.push(`${down.length} source${down.length === 1 ? '' : 's'} down`);
+  if (gapCount) parts.push(`${gapCount} station${gapCount === 1 ? '' : 's'} with no recent data`);
+  src.textContent = parts.join(' · ');
   src.title = all.map((s) => `${s.label}: ${s.state}${s.error ? ` (${s.error})` : ''}`).join('\n');
+}
+
+// ---- Summary strip. Facts only (counts, latest readings, notice counts): no safe/unsafe verdicts. ----
+function lastTwoValues(hourly) {
+  const out = [];
+  const vals = hourly?.values ?? [];
+  for (let i = vals.length - 1; i >= 0 && out.length < 2; i--) {
+    if (vals[i] !== null && Number.isFinite(vals[i])) out.push(vals[i]);
+  }
+  return out; // [latest, one hour earlier]
+}
+const chip = (label, value, sub, stale) => `<div class="chip"><div class="chip-label">${esc(label)}</div>
+  <div class="chip-value">${value}${stale ? '<span class="badge" title="Newest reading is more than 3 hours old">Stale</span>' : ''}</div>
+  <div class="chip-sub">${sub}</div></div>`;
+
+function renderSummary({ rivers, tides, buoys, cso }) {
+  const chips = [];
+
+  const feats = rivers?.features ?? [];
+  if (feats.length) {
+    const n = { fall: 0, rise: 0, flat: 0, none: 0 };
+    for (const f of feats) {
+      const c = changeClass(f.properties.color_basis);
+      if (!c) n.none++;
+      else if (c.key.startsWith('fall')) n.fall++;
+      else if (c.key.startsWith('rise')) n.rise++;
+      else n.flat++;
+    }
+    const rest = [n.rise && `${n.rise} rising`, n.flat && `${n.flat} little change`, n.none && `${n.none} no comparison`].filter(Boolean);
+    chips.push(chip('River gauges, 24 h change', `${n.fall} of ${feats.length} falling`, esc(rest.join(' · ') || 'all gauges falling')));
+  }
+
+  const tideSeries = tides?.stations?.[0]?.series?.find((s) => s.key === 'water_level');
+  if (tideSeries && Number.isFinite(tideSeries.value)) {
+    const [now, before] = lastTwoValues(tideSeries.hourly);
+    const trend = before === undefined || Math.abs(now - before) < 0.05 ? 'near steady' : now > before ? 'rising' : 'falling';
+    chips.push(chip('Boston tide', `${fmt(tideSeries.value)} m <span class="chip-sub">(${fmt(tideSeries.value * 3.28084)} ft)</span>`,
+      `above MLLW · ${trend} · ${esc(ago(tideSeries.observed_at))}`, isStale(tideSeries.observed_at)));
+  }
+
+  const sst = (buoys?.stations ?? []).flatMap((st) => (st.series ?? []).map((s) => ({ st, s })))
+    .find(({ s }) => /sea surface temp/i.test(s.parameter_name ?? '') && Number.isFinite(s.value));
+  if (sst) {
+    chips.push(chip('Bay water temperature', `${fmt(sst.s.value)} ${esc(unitLabel(sst.s.unit))}`,
+      `${esc(sst.st.name)} · ${esc(ago(sst.s.observed_at))}`, isStale(sst.s.observed_at)));
+  }
+
+  if (cso) {
+    const count = cso.events?.length ?? 0;
+    chips.push(chip('Sewage overflow notices', `${count} notice${count === 1 ? '' : 's'}`,
+      `posted by MWRA and Cambridge, last ${esc(cso.window_days ?? 7)} days`));
+  }
+
+  document.getElementById('summary').innerHTML = chips.join('');
 }
 
 // ---- Satellite grid cells (EXPERIMENTAL). Off by default; one-hue ramps, magnitude only. ----
@@ -533,7 +606,8 @@ function addLegend() {
   ]);
   satLayers.sst = renderSatellite('sst', sst);
   satLayers.chlorophyll = renderSatellite('chlorophyll', chl);
-  renderStatus(status);
+  renderStatus(status, gaps?.gaps?.length ?? 0);
+  renderSummary({ rivers, tides, buoys, cso });
   renderRivers(rivers);
   renderPointStations(tides, layers.tides, 'tide');
   renderPointStations(buoys, layers.buoys, 'buoy');
