@@ -23,20 +23,31 @@
     --chg-rise2: #5a3cd2;
     --chg-none: #ffffff;
     --marker-ring: #222222;
+    --halo: rgba(255,255,255,.85);
     --gap: #8a8f98;
+    --gap-bg: rgba(255,255,255,.8);
+    --gap-text: #444444;
     color-scheme: light;
   }
+  /* Dark theme: brighter river colours, light marker rings and a dark halo so markers
+     stand out on the dark basemap (the basemap itself swaps in the script below). */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --surface: #191919; --surface-2: #232528; --text: #efefef; --text-2: #a9aeb5;
       --border: #3a3d42; --accent: #6aabf1; --stale-bg: #4a3800; --stale-text: #ffe49a;
-      --marker-ring: #111111; color-scheme: dark;
+      --marker-ring: #f2f2f2; --halo: rgba(0,0,0,.6);
+      --chg-fall2: #2f7fe6; --chg-fall1: #8cc0f8; --chg-flat: #9aa0a8; --chg-rise1: #b9aef7; --chg-rise2: #6b4ae0;
+      --gap: #b0b5bd; --gap-bg: rgba(35,37,40,.92); --gap-text: #dddddd;
+      color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
     --surface: #191919; --surface-2: #232528; --text: #efefef; --text-2: #a9aeb5;
     --border: #3a3d42; --accent: #6aabf1; --stale-bg: #4a3800; --stale-text: #ffe49a;
-    --marker-ring: #111111; color-scheme: dark;
+    --marker-ring: #f2f2f2; --halo: rgba(0,0,0,.6);
+    --chg-fall2: #2f7fe6; --chg-fall1: #8cc0f8; --chg-flat: #9aa0a8; --chg-rise1: #b9aef7; --chg-rise2: #6b4ae0;
+    --gap: #b0b5bd; --gap-bg: rgba(35,37,40,.92); --gap-text: #dddddd;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
@@ -89,14 +100,14 @@
   .mk {
     width: 22px; height: 22px; border: 2px solid var(--marker-ring); border-radius: 50%;
     display: grid; place-items: center; font-size: 11px; line-height: 1; color: #111; font-weight: 700;
-    box-shadow: 0 0 0 2px rgba(255,255,255,.85);
+    box-shadow: 0 0 0 2px var(--halo);
   }
   .mk.sq { border-radius: 3px; background: #ffffff; }
   .mk.sq.tide { background: #e9f3fe; }
   .mk.sq.buoy { background: #fff6e5; }
   .mk.on-dark { color: #fff; }
   .mk.stale { border-style: dashed; opacity: .75; }
-  .mk.gap { width: 18px; height: 18px; border-radius: 50%; border: 2px dashed var(--gap); background: rgba(255,255,255,.8); color: #444; }
+  .mk.gap { width: 18px; height: 18px; border-radius: 50%; border: 2px dashed var(--gap); background: var(--gap-bg); color: var(--gap-text); }
   .leaflet-marker-icon:focus-visible .mk, .leaflet-marker-icon:focus .mk { outline: 3px solid var(--accent); outline-offset: 2px; }
 
   /* Popups */
@@ -309,10 +320,29 @@ function addStation(layer, st, icon, extraLabel) {
 
 // ---- Load and render ----
 const map = L.map('map', { zoomControl: true, keyboard: true }).setView([42.33, -71.08], 10);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 18,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Data: USGS, NOAA, NERACOOS, US EPA, MWRA, City of Cambridge · Contains modified Copernicus Sentinel data',
-}).addTo(map);
+// Basemap follows the page theme: muted CARTO tiles in light and dark, so the data markers
+// are the most colourful thing on the map. (data-theme on <html> overrides the OS setting.)
+const BASEMAP_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const BASEMAPS = {
+  light: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+};
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const wantsDark = () => {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === 'dark' : darkQuery.matches;
+};
+let baseLayer = null;
+function setBasemap() {
+  if (baseLayer) map.removeLayer(baseLayer);
+  baseLayer = L.tileLayer(BASEMAPS[wantsDark() ? 'dark' : 'light'], {
+    maxZoom: 19, subdomains: 'abcd', attribution: BASEMAP_ATTR,
+  }).addTo(map);
+  baseLayer.bringToBack();
+}
+setBasemap();
+darkQuery.addEventListener('change', setBasemap);
+map.attributionControl.addAttribution('Data: USGS, NOAA, NERACOOS, US EPA, MWRA, City of Cambridge · Contains modified Copernicus Sentinel data');
 
 const layers = {
   rivers: L.layerGroup(),
