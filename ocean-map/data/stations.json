@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:14:48Z",
+  "generated_at": "2026-12-07T22:53:55Z",
   "source": "USGS Water Data OGC API",
   "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&bbox=-71.6,42.1,-70.8,42.6&parameter_code=00060,00065,00010&limit=5000&skipGeometry=true&properties=time_series_id,monitoring_location_id,parameter_code,statistic_id,time,value,unit_of_measure",
   "criteria": {
@@ -88,7 +88,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         },
         {
           "time_series_id": "c83ecd98b7bb456f86db6acc204cf457",
@@ -98,7 +98,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         }
       ],
       "dropped_series": []
@@ -122,7 +122,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T16:15:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         },
         {
           "time_series_id": "2047111245a341c78bbfdcc7193792f1",
@@ -132,7 +132,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:45:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         }
       ],
       "dropped_series": []
@@ -156,7 +156,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:30:00Z"
+          "last_observed_at": "2026-12-07T22:30:00Z"
         }
       ],
       "dropped_series": []
@@ -180,7 +180,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:45:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         },
         {
           "time_series_id": "92e2f26b1bbc49219f87983e41affcdd",
@@ -190,7 +190,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:45:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         }
       ],
       "dropped_series": []
@@ -214,7 +214,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         },
         {
           "time_series_id": "e4b4547ca74146d494017fb32ae9be69",
@@ -224,7 +224,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         }
       ],
       "dropped_series": []
@@ -248,7 +248,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:45:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         },
         {
           "time_series_id": "ff2dd103b01e48c3a6b62e62a1acc8ba",
@@ -258,7 +258,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:45:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         }
       ],
       "dropped_series": []
@@ -282,7 +282,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:15:00Z"
+          "last_observed_at": "2026-12-07T22:15:00Z"
         },
         {
           "time_series_id": "afeaabf6b1434043a7491f54dff64f9c",
@@ -292,7 +292,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:15:00Z"
+          "last_observed_at": "2026-12-07T22:15:00Z"
         }
       ],
       "dropped_series": []
@@ -316,7 +316,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:35:00Z"
+          "last_observed_at": "2026-12-07T22:35:00Z"
         },
         {
           "time_series_id": "7b0186db2ee44617a2ccc97da881a520",
@@ -326,7 +326,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:35:00Z"
+          "last_observed_at": "2026-12-07T22:35:00Z"
         }
       ],
       "dropped_series": []
@@ -350,7 +350,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "7654a7926e7742a98c65babe8104cae3",
@@ -360,7 +360,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "88fb8044782843bebde622395e3fdac2",
@@ -370,7 +370,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": []
@@ -394,7 +394,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "2af2a20068274c94a55f4550bc4df9ba",
@@ -404,7 +404,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": [
@@ -439,7 +439,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "eb26e649cba94faa883ba06cdae065a6",
@@ -449,7 +449,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": [
@@ -484,7 +484,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "e168cc694da348be8b5108d9b08e485d",
@@ -494,7 +494,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "e1ca6277a02942cd8003c017bf293c40",
@@ -504,7 +504,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": []
@@ -528,7 +528,7 @@
           "sublocation": "25ft Downstream of pier",
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "f0d80b51a81d4599a6955a145da7f69e",
@@ -538,7 +538,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "c5f60b8eec184c85acfc1b5ae6a6b601",
@@ -548,7 +548,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": []
@@ -572,7 +572,7 @@
           "sublocation": "GATE HOUSE",
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T21:40:00Z"
         },
         {
           "time_series_id": "a4c772f26398472883b4a50023d925d2",
@@ -582,7 +582,7 @@
           "sublocation": "RESERVOIR OUTLET",
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "b20239c85ad54b91a43c07d2494e40f8",
@@ -592,7 +592,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "530e5a9f6b0e44899ae25e2d0891e045",
@@ -602,7 +602,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": []
@@ -626,7 +626,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": [
@@ -671,7 +671,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "33204da7195b414ebc9e37d8d4259d25",
@@ -681,7 +681,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "e7f8b52b3e954597834d4808c0a5be7f",
@@ -691,7 +691,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": []
@@ -715,7 +715,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "94d7fd6cf41d478c80603c4d4d3ca09b",
@@ -725,7 +725,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "cbc1545890104c4086c4faebe7321223",
@@ -735,7 +735,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": [
@@ -770,7 +770,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "4b9e1676dfe344b3a0fd498536fa5f81",
@@ -780,7 +780,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "eea5ae717fec42f898a02163fb5f77f2",
@@ -790,7 +790,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": []
@@ -814,7 +814,7 @@
           "sublocation": "Sensor at Reservoir Elev 73 ft (CWD datum)",
           "description": "Elevation 73 feet",
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "548ca12b471344f49ddc14a67200ad0d",
@@ -824,7 +824,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         },
         {
           "time_series_id": "d6254ae5ddbe4470afb0b204e0b4bbf8",
@@ -834,7 +834,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:40:00Z"
+          "last_observed_at": "2026-12-07T22:40:00Z"
         }
       ],
       "dropped_series": [
@@ -869,7 +869,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:30:00Z"
+          "last_observed_at": "2026-12-07T22:30:00Z"
         },
         {
           "time_series_id": "2d1776aa1cac461e95c01f3c39d07bbd",
@@ -879,7 +879,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:30:00Z"
+          "last_observed_at": "2026-12-07T22:30:00Z"
         }
       ],
       "dropped_series": []
@@ -903,7 +903,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         },
         {
           "time_series_id": "692f535617c3490586a6ff483d8f97b8",
@@ -913,7 +913,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         }
       ],
       "dropped_series": []
@@ -937,7 +937,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:30:00Z"
+          "last_observed_at": "2026-12-07T22:30:00Z"
         }
       ],
       "dropped_series": []
@@ -961,7 +961,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:05:00Z"
+          "last_observed_at": "2026-12-07T22:45:00Z"
         }
       ],
       "dropped_series": []
@@ -985,7 +985,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:42:00Z"
         }
       ],
       "dropped_series": []
@@ -1009,7 +1009,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         },
         {
           "time_series_id": "9788a47a267e4160a07bcdb27dc70fc1",
@@ -1019,7 +1019,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         }
       ],
       "dropped_series": []
@@ -1043,7 +1043,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:10:00Z"
+          "last_observed_at": "2026-12-07T22:10:00Z"
         },
         {
           "time_series_id": "9d9908a96cce4c5b953c1b69cc11f026",
@@ -1053,7 +1053,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:10:00Z"
+          "last_observed_at": "2026-12-07T22:10:00Z"
         }
       ],
       "dropped_series": []
@@ -1077,7 +1077,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:30:00Z"
+          "last_observed_at": "2026-12-07T22:30:00Z"
         },
         {
           "time_series_id": "bb7307a864cb4badabc4e82af9e140c5",
@@ -1087,7 +1087,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:30:00Z"
+          "last_observed_at": "2026-12-07T22:30:00Z"
         }
       ],
       "dropped_series": []
@@ -1111,7 +1111,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:00:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         },
         {
           "time_series_id": "9493c678e49e40729053a1412978aea0",
@@ -1121,7 +1121,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:45:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         }
       ],
       "dropped_series": []
@@ -1145,7 +1145,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         },
         {
           "time_series_id": "15e3bb52707c466bb7fe2466ae0ae205",
@@ -1155,7 +1155,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         }
       ],
       "dropped_series": []
@@ -1179,7 +1179,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         }
       ],
       "dropped_series": []
@@ -1203,7 +1203,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:06:00Z"
+          "last_observed_at": "2026-12-07T22:42:00Z"
         },
         {
           "time_series_id": "96bc059a8a0a4a49a209ef23e65a1b8f",
@@ -1213,7 +1213,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:06:00Z"
+          "last_observed_at": "2026-12-07T22:42:00Z"
         }
       ],
       "dropped_series": []
@@ -1237,7 +1237,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         },
         {
           "time_series_id": "40c17b01e40248fca52801c0e2c3e97b",
@@ -1247,7 +1247,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         }
       ],
       "dropped_series": []
@@ -1271,7 +1271,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:15:00Z"
+          "last_observed_at": "2026-12-07T22:15:00Z"
         },
         {
           "time_series_id": "c2bf44ce72bb413b868b99a0f5405bee",
@@ -1281,7 +1281,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:15:00Z"
+          "last_observed_at": "2026-12-07T22:15:00Z"
         }
       ],
       "dropped_series": []
@@ -1305,7 +1305,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:00:00Z"
         }
       ],
       "dropped_series": []
@@ -1329,7 +1329,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:45:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         },
         {
           "time_series_id": "9fcfd233188d4076975381ed9dd20762",
@@ -1339,7 +1339,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:45:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         }
       ],
       "dropped_series": []
@@ -1363,7 +1363,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:30:00Z"
+          "last_observed_at": "2026-12-07T22:30:00Z"
         },
         {
           "time_series_id": "2afdf37828e442eeb5934110a4b36339",
@@ -1373,7 +1373,7 @@
           "sublocation": null,
           "description": null,
           "primary": true,
-          "last_observed_at": "2026-11-30T22:30:00Z"
+          "last_observed_at": "2026-12-07T22:30:00Z"
         }
       ],
       "dropped_series": []
@@ -1397,7 +1397,7 @@
           "sublocation": null,
           "description": null,
           "primary": false,
-          "last_observed_at": "2026-11-30T23:00:00Z"
+          "last_observed_at": "2026-12-07T22:42:00Z"
         }
       ],
       "dropped_series": []
@@ -1421,7 +1421,7 @@
           "sublocation": null,
           "description": null,
           "primary": false,
-          "last_observed_at": "2026-11-30T22:45:00Z"
+          "last_observed_at": "2026-12-07T21:45:00Z"
         }
       ],
       "dropped_series": []
