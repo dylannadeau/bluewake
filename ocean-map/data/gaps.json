@@ -60,7 +60,7 @@
       "missing": "Water temperature",
       "reason": "NOAA CO-OPS said: \"No data was found. This product may not be offered at this station at the requested time.\"",
       "source": "NOAA CO-OPS Tides & Currents",
-      "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&application=boston-ocean-dashboard&station=8443970&begin_date=20261206+19%3A47&end_date=20261208+19%3A47&units=metric&time_zone=gmt&format=json",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&application=boston-ocean-dashboard&station=8443970&begin_date=20261207+04%3A45&end_date=20261209+04%3A45&units=metric&time_zone=gmt&format=json",
       "lat": 42.3539,
       "lon": -71.0503
     }
