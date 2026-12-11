@@ -19,7 +19,7 @@
       "layer": "buoys",
       "area": "Mass Bay buoy A01 (NERACOOS), 10 m",
       "missing": "Water temperature and salinity at 10 m",
-      "reason": "no recent readings: newest valid value 2026-10-04; rows through 2026-12-10 are empty (NaN). Dataset metadata says buoy A0147 was recovered 2024-08-16, which conflicts with values after that date.",
+      "reason": "no recent readings: newest valid value 2026-10-04; rows through 2026-12-11 are empty (NaN). Dataset metadata says buoy A0147 was recovered 2024-08-16, which conflicts with values after that date.",
       "last_observed_at": "2026-10-04T16:00:00Z",
       "source": "NERACOOS ERDDAP",
       "source_url": "https://data.neracoos.org/erddap/tabledap/A01_ocean_010m.csv?time,temperature,salinity&temperature!=NaN&orderByMax(\"time\")",
