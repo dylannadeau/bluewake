@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T04:06:37Z",
+  "updated_at": "2026-12-12T07:08:40Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -54,9 +54,9 @@
       "source_url": "https://coastwatch.noaa.gov/erddap/info/noaacwS3AOLCIchlaDaily/index.html",
       "state": "ok",
       "error": null,
-      "cells": 47,
-      "latest_observed_at": "2026-12-05T12:00:00Z",
-      "last_changed_at": "2026-12-10T05:07:26Z"
+      "cells": 223,
+      "latest_observed_at": "2026-12-09T12:00:00Z",
+      "last_changed_at": "2026-12-12T07:08:40Z"
     },
     "satellite_sst": {
       "layer": "satellite",
@@ -66,8 +66,8 @@
       "state": "ok",
       "error": null,
       "cells": 207,
-      "latest_observed_at": "2026-12-09T12:00:00Z",
-      "last_changed_at": "2026-12-11T07:11:50Z"
+      "latest_observed_at": "2026-12-10T12:00:00Z",
+      "last_changed_at": "2026-12-12T07:08:40Z"
     },
     "usgs_discovery": {
       "layer": "rivers",
