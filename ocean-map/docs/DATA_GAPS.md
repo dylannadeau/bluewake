@@ -95,13 +95,13 @@ predictions (MLLW), water_temperature.
 <!-- BEGIN fetch_buoys (generated) -->
 ## Buoys (fetch_buoys.mjs)
 
-_Checked: 2026-12-11T03:40:46Z_
+_Checked: 2026-12-12T11:17:06Z_
 
 NDBC 44013 from https://www.ndbc.noaa.gov/data/realtime2/44013.txt (fallback: NERACOOS ERDDAP NDBC_44013).
 NERACOOS A01 at 10 m from ERDDAP A01_ocean_010m; plotted only when its newest
 valid reading is under 48 hours old.
 
-- **Mass Bay buoy A01 (NERACOOS), 10 m**: Water temperature and salinity at 10 m. no recent readings: newest valid value 2026-10-04; rows through 2026-12-11 are empty (NaN). Dataset metadata says buoy A0147 was recovered 2024-08-16, which conflicts with values after that date. Check: https://data.neracoos.org/erddap/tabledap/A01_ocean_010m.csv?time,temperature,salinity&temperature!=NaN&orderByMax("time")
+- **Mass Bay buoy A01 (NERACOOS), 10 m**: Water temperature and salinity at 10 m. no recent readings: newest valid value 2026-10-04; rows through 2026-12-12 are empty (NaN). Dataset metadata says buoy A0147 was recovered 2024-08-16, which conflicts with values after that date. Check: https://data.neracoos.org/erddap/tabledap/A01_ocean_010m.csv?time,temperature,salinity&temperature!=NaN&orderByMax("time")
 - **EPA Charles River buoy (Museum of Science)**: Charles River water quality (temperature, dissolved oxygen, pH, conductance, turbidity, chlorophyll, phycocyanin). no recent readings in EPA's feed: newest 2026-10-19T16:15:00Z. The buoy is seasonal; EPA's live-data page reported "The Buoy is currently off-line for the season." when checked on 2026-12-01. Check: https://www.epa.gov/charlesriver/live-water-quality-data-lower-charles-river
 <!-- END fetch_buoys -->
 
