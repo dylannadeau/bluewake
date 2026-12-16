@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T01:25:15Z",
+  "updated_at": "2026-12-16T01:35:01Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -34,7 +34,7 @@
       "error": null,
       "events_in_window": 0,
       "latest_observed_at": null,
-      "last_changed_at": "2026-12-15T05:42:02Z"
+      "last_changed_at": "2026-12-16T01:35:01Z"
     },
     "cso_mwra": {
       "layer": "sewage overflows",
@@ -44,8 +44,8 @@
       "state": "ok",
       "error": null,
       "events_in_window": 1,
-      "latest_observed_at": "2026-12-15T05:10:00Z",
-      "last_changed_at": "2026-12-15T05:42:02Z"
+      "latest_observed_at": "2026-12-15T06:02:00Z",
+      "last_changed_at": "2026-12-16T01:35:01Z"
     },
     "satellite_chlorophyll": {
       "layer": "satellite",

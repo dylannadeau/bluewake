@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:42:02Z",
+  "generated_at": "2026-12-16T01:35:01Z",
   "window_days": 7,
   "note": "Scraped from HTML notice pages. Every field keeps the exact source text; parsed values are filled only when unambiguous. Positions from MWRA's CSO map.",
   "notices": [
@@ -26,9 +26,9 @@
       "lon": -71.076057,
       "position_source": "MWRA CSO map",
       "start": "2026-12-15T05:10:00Z",
-      "stop": null,
-      "observed_at": "2026-12-15T05:10:00Z",
-      "fetched_at": "2026-12-15T05:42:02Z",
+      "stop": "2026-12-15T06:02:00Z",
+      "observed_at": "2026-12-15T06:02:00Z",
+      "fetched_at": "2026-12-16T01:35:01Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -49,12 +49,12 @@
         },
         {
           "label": "Stop Time",
-          "source_text": "Ongoing",
-          "parsed": null
+          "source_text": "12/15/2026 01:02 AM",
+          "parsed": "2026-12-15T06:02:00Z"
         },
         {
           "label": "Duration",
-          "source_text": "TBD",
+          "source_text": "52 m",
           "parsed": null
         },
         {
