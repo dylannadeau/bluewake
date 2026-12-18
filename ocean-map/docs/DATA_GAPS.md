@@ -108,16 +108,13 @@ valid reading is under 48 hours old.
 <!-- BEGIN fetch_cso (generated) -->
 ## Sewage overflow notices (fetch_cso.mjs)
 
-_Checked: 2026-12-18T14:26:37Z_
+_Checked: 2026-12-18T19:17:39Z_
 
 MWRA (https://www.mwra.com/node/1127, map iframe https://www.mwra.com/harbor/html/cso_reporting.htm) and Cambridge (https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting) publish
 CSO notices as HTML only; there is no machine-readable feed. The scraper keeps
 the source text of every field and parses only unambiguous values. Cambridge's
 older rows (2025 and earlier) put a second value in parentheses without saying
 what it is; those values are kept as text and not parsed.
-
-
-Last run problems: MWRA: MWRA page has no drupal-settings-json block (layout changed?)
 <!-- END fetch_cso -->
 
 <!-- BEGIN fetch_satellite (generated) -->

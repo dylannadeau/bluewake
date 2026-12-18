@@ -1,8 +1,13 @@
 {
-  "generated_at": "2026-12-18T14:26:37Z",
+  "generated_at": "2026-12-18T19:17:39Z",
   "window_days": 7,
   "note": "Scraped from HTML notice pages. Every field keeps the exact source text; parsed values are filled only when unambiguous. Positions from MWRA's CSO map.",
   "notices": [
+    {
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "text": "Public health officials recommend avoiding contact with water bodies during rainstorms and for 48 hours afterwards, as there may be increased health risks due to bacteria or other pollutants associated with urban stormwater runoff and CSO discharges."
+    },
     {
       "source": "City of Cambridge CSO reporting",
       "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
@@ -23,7 +28,7 @@
       "start": "2026-12-15T05:10:00Z",
       "stop": "2026-12-15T06:02:00Z",
       "observed_at": "2026-12-15T06:02:00Z",
-      "fetched_at": "2026-12-18T01:00:08Z",
+      "fetched_at": "2026-12-18T19:17:39Z",
       "value": 0.27,
       "unit": "million gallons",
       "fields": [

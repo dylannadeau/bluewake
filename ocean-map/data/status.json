@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T19:06:24Z",
+  "updated_at": "2026-12-18T19:17:39Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -34,18 +34,18 @@
       "error": null,
       "events_in_window": 0,
       "latest_observed_at": null,
-      "last_changed_at": "2026-12-18T14:26:37Z"
+      "last_changed_at": "2026-12-18T19:17:39Z"
     },
     "cso_mwra": {
       "layer": "sewage overflows",
       "label": "MWRA CSO notifications (scraped HTML)",
       "source": "MWRA CSO notifications",
       "source_url": "https://www.mwra.com/node/1127",
-      "state": "error",
-      "error": "MWRA page has no drupal-settings-json block (layout changed?)",
-      "events_in_window": null,
+      "state": "ok",
+      "error": null,
+      "events_in_window": 1,
       "latest_observed_at": "2026-12-15T06:02:00Z",
-      "last_changed_at": "2026-12-18T01:00:08Z"
+      "last_changed_at": "2026-12-18T19:17:39Z"
     },
     "satellite_chlorophyll": {
       "layer": "satellite",
