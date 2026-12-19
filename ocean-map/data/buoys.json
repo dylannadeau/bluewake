@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:56:06Z",
+  "generated_at": "2026-12-19T02:24:47Z",
   "stations": [
     {
       "id": "NDBC-44013",
@@ -14,17 +14,14 @@
           "parameter_name": "Sea surface temperature",
           "source": "NOAA National Data Buoy Center (realtime2)",
           "source_url": "https://www.ndbc.noaa.gov/data/realtime2/44013.txt",
-          "observed_at": "2026-12-18T22:10:00Z",
-          "fetched_at": "2026-12-18T22:56:06Z",
+          "observed_at": "2026-12-19T01:50:00Z",
+          "fetched_at": "2026-12-19T02:24:47Z",
           "value": 9.7,
           "unit": "degC",
           "hourly": {
-            "start": "2026-12-11T22:00:00Z",
+            "start": "2026-12-12T01:00:00Z",
             "step_minutes": 60,
             "values": [
-              10.3,
-              10.2,
-              10.1,
               10.2,
               10.2,
               10.3,
@@ -190,6 +187,9 @@
               9.7,
               9.7,
               9.7,
+              9.7,
+              9.7,
+              9.6,
               9.7
             ]
           }
@@ -199,21 +199,18 @@
           "parameter_name": "Significant wave height",
           "source": "NOAA National Data Buoy Center (realtime2)",
           "source_url": "https://www.ndbc.noaa.gov/data/realtime2/44013.txt",
-          "observed_at": "2026-12-18T22:10:00Z",
-          "fetched_at": "2026-12-18T22:56:06Z",
-          "value": 0.5,
+          "observed_at": "2026-12-19T01:50:00Z",
+          "fetched_at": "2026-12-19T02:24:47Z",
+          "value": 0.6,
           "unit": "m",
           "hourly": {
-            "start": "2026-12-11T22:00:00Z",
+            "start": "2026-12-12T01:00:00Z",
             "step_minutes": 60,
             "values": [
               1.8,
               1.8,
               1.7,
               1.8,
-              1.8,
-              1.7,
-              1.8,
               1.7,
               1.8,
               2.1,
@@ -375,7 +372,10 @@
               0.6,
               0.5,
               0.6,
-              0.5
+              0.6,
+              0.6,
+              0.6,
+              0.6
             ]
           }
         },
@@ -384,18 +384,14 @@
           "parameter_name": "Dominant wave period",
           "source": "NOAA National Data Buoy Center (realtime2)",
           "source_url": "https://www.ndbc.noaa.gov/data/realtime2/44013.txt",
-          "observed_at": "2026-12-18T21:50:00Z",
-          "fetched_at": "2026-12-18T22:56:06Z",
-          "value": 10,
+          "observed_at": "2026-12-19T01:50:00Z",
+          "fetched_at": "2026-12-19T02:24:47Z",
+          "value": 3,
           "unit": "sec",
           "hourly": {
-            "start": "2026-12-11T21:00:00Z",
+            "start": "2026-12-12T01:00:00Z",
             "step_minutes": 60,
             "values": [
-              8,
-              8,
-              8,
-              7,
               8,
               7,
               9,
@@ -560,7 +556,11 @@
               10,
               11,
               10,
-              10
+              10,
+              11,
+              9,
+              10,
+              3
             ]
           }
         },
@@ -569,18 +569,15 @@
           "parameter_name": "Wind speed",
           "source": "NOAA National Data Buoy Center (realtime2)",
           "source_url": "https://www.ndbc.noaa.gov/data/realtime2/44013.txt",
-          "observed_at": "2026-12-18T22:10:00Z",
-          "fetched_at": "2026-12-18T22:56:06Z",
-          "value": 6,
+          "observed_at": "2026-12-19T01:50:00Z",
+          "fetched_at": "2026-12-19T02:24:47Z",
+          "value": 7,
           "unit": "m/s",
           "hourly": {
-            "start": "2026-12-11T22:00:00Z",
+            "start": "2026-12-12T01:00:00Z",
             "step_minutes": 60,
             "values": [
               6,
-              5,
-              4,
-              6,
               8,
               8,
               9,
@@ -745,7 +742,10 @@
               6,
               6,
               5,
-              6
+              6,
+              6,
+              7,
+              7
             ]
           }
         },
@@ -754,17 +754,14 @@
           "parameter_name": "Wind gust",
           "source": "NOAA National Data Buoy Center (realtime2)",
           "source_url": "https://www.ndbc.noaa.gov/data/realtime2/44013.txt",
-          "observed_at": "2026-12-18T22:10:00Z",
-          "fetched_at": "2026-12-18T22:56:06Z",
-          "value": 7,
+          "observed_at": "2026-12-19T01:50:00Z",
+          "fetched_at": "2026-12-19T02:24:47Z",
+          "value": 9,
           "unit": "m/s",
           "hourly": {
-            "start": "2026-12-11T22:00:00Z",
+            "start": "2026-12-12T01:00:00Z",
             "step_minutes": 60,
             "values": [
-              7,
-              7,
-              6,
               10,
               10,
               11,
@@ -930,7 +927,10 @@
               8,
               8,
               8,
-              7
+              8,
+              8,
+              9,
+              9
             ]
           }
         },
@@ -939,17 +939,14 @@
           "parameter_name": "Air temperature",
           "source": "NOAA National Data Buoy Center (realtime2)",
           "source_url": "https://www.ndbc.noaa.gov/data/realtime2/44013.txt",
-          "observed_at": "2026-12-18T22:10:00Z",
-          "fetched_at": "2026-12-18T22:56:06Z",
-          "value": 6.7,
+          "observed_at": "2026-12-19T01:50:00Z",
+          "fetched_at": "2026-12-19T02:24:47Z",
+          "value": 6.6,
           "unit": "degC",
           "hourly": {
-            "start": "2026-12-11T22:00:00Z",
+            "start": "2026-12-12T01:00:00Z",
             "step_minutes": 60,
             "values": [
-              6.9,
-              6.9,
-              7,
               7.2,
               6.9,
               6.7,
@@ -1115,7 +1112,10 @@
               6,
               6.4,
               6.7,
-              6.7
+              6.7,
+              6.7,
+              6.6,
+              6.6
             ]
           }
         }
