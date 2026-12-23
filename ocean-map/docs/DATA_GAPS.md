@@ -123,7 +123,7 @@ Last run problems: MWRA: MWRA page has no drupal-settings-json block (layout cha
 <!-- BEGIN fetch_satellite (generated) -->
 ## Satellite (fetch_satellite.mjs), experimental
 
-_Checked: 2026-12-22T03:23:30Z_
+_Checked: 2026-12-23T02:39:02Z_
 
 Searched https://coastwatch.noaa.gov/erddap/ for daily SST and chlorophyll over
 Massachusetts Bay. Chosen: noaacwBLENDEDsstDNDaily (SST) and noaacwS3AOLCIchlaDaily
@@ -132,6 +132,6 @@ S-NPP VIIRS chlorophyll datasets (mission ended 2026-11-02), NOAA-20/21 NIR-SWIR
 chlorophyll (750 m, newest day 2026-11-25 when checked). Both layers stay labelled
 experimental until compared with in-water measurements.
 
-- **Sea surface temperature (satellite, experimental)** (https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDsstDNDaily/index.html): days checked 2026-12-19 207/207, 2026-12-18 207/207, 2026-12-17 207/207, 2026-12-16 207/207, 2026-12-15 207/207, 2026-12-14 207/207, 2026-12-13 207/207, 2026-12-12 207/207.
-- **Chlorophyll a (satellite, experimental)** (https://coastwatch.noaa.gov/erddap/info/noaacwS3AOLCIchlaDaily/index.html): days checked 2026-12-19 0/418, 2026-12-18 332/418, 2026-12-17 324/418, 2026-12-16 0/418, 2026-12-15 0/418, 2026-12-14 0/418, 2026-12-13 314/418, 2026-12-12 0/418.
+- **Sea surface temperature (satellite, experimental)** (https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDsstDNDaily/index.html): days checked 2026-12-21 207/207, 2026-12-20 207/207, 2026-12-19 207/207, 2026-12-18 207/207, 2026-12-17 207/207, 2026-12-16 207/207, 2026-12-15 207/207, 2026-12-14 207/207.
+- **Chlorophyll a (satellite, experimental)** (https://coastwatch.noaa.gov/erddap/info/noaacwS3AOLCIchlaDaily/index.html): days checked 2026-12-21 326/418, 2026-12-20 0/418, 2026-12-19 0/418, 2026-12-18 332/418, 2026-12-17 324/418, 2026-12-16 0/418, 2026-12-15 0/418, 2026-12-14 0/418.
 <!-- END fetch_satellite -->
