@@ -52,8 +52,8 @@
       "label": "Chlorophyll a (satellite, experimental)",
       "source": "NOAA CoastWatch ERDDAP noaacwS3AOLCIchlaDaily",
       "source_url": "https://coastwatch.noaa.gov/erddap/info/noaacwS3AOLCIchlaDaily/index.html",
-      "state": "ok",
-      "error": null,
+      "state": "error",
+      "error": "HTTP 503 for https://coastwatch.noaa.gov/erddap/griddap/noaacwS3AOLCIchlaDaily.json?chlor_a[last-7:1:last][(0.0)][(42.75):1:(42.05)][(-71.05):1:(-70.25)]: <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>503 Service Unavailable</title> </head><body> <h1>Service Unavailable</h1> <p>The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later.</p> </body></html> ",
       "cells": 326,
       "latest_observed_at": "2026-12-21T12:00:00Z",
       "last_changed_at": "2026-12-23T02:39:02Z"
@@ -63,8 +63,8 @@
       "label": "Sea surface temperature (satellite, experimental)",
       "source": "NOAA CoastWatch ERDDAP noaacwBLENDEDsstDNDaily",
       "source_url": "https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDsstDNDaily/index.html",
-      "state": "ok",
-      "error": null,
+      "state": "error",
+      "error": "HTTP 503 for https://coastwatch.noaa.gov/erddap/griddap/noaacwBLENDEDsstDNDaily.json?analysed_sst[last-7:1:last][(42.05):1:(42.75)][(-71.05):1:(-70.25)],mask[last-7:1:last][(42.05):1:(42.75)][(-71.05):1:(-70.25)]: <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>503 Service Unavailable</title> </head><body> <h1>Service Unavailable</h1> <p>The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later.</p> </",
       "cells": 207,
       "latest_observed_at": "2026-12-21T12:00:00Z",
       "last_changed_at": "2026-12-23T02:39:02Z"
