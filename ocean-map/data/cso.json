@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T02:56:43Z",
+  "generated_at": "2026-12-24T23:16:19Z",
   "window_days": 7,
   "note": "Scraped from HTML notice pages. Every field keeps the exact source text; parsed values are filled only when unambiguous. Positions from MWRA's CSO map.",
   "notices": [
@@ -14,5 +14,144 @@
       "text": "Public health officials recommend avoiding contact with water bodies during rainstorms and for 48 hours afterwards, as there may be increased health risks due to bacteria or other pollutants associated with urban stormwater runoff and CSO discharges."
     }
   ],
-  "events": []
+  "events": [
+    {
+      "id": "mwra:MWR203:2026-12-24T22:55:00Z",
+      "operator": "MWRA",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "outfall_id": "MWR203",
+      "outfall_name": "MWR203: Prison Point CSO Storage and Treatment Facility Outfall",
+      "lat": 42.368951,
+      "lon": -71.060903,
+      "position_source": "MWRA CSO map",
+      "start": "2026-12-24T22:55:00Z",
+      "stop": null,
+      "observed_at": "2026-12-24T22:55:00Z",
+      "fetched_at": "2026-12-24T23:16:19Z",
+      "value": null,
+      "unit": "million gallons",
+      "fields": [
+        {
+          "label": "Map ID",
+          "source_text": "D",
+          "parsed": null
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "MWR203: Prison Point CSO Storage and Treatment Facility Outfall",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "12/24/2026 05:55 PM",
+          "parsed": "2026-12-24T22:55:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "Ongoing",
+          "parsed": null
+        },
+        {
+          "label": "Duration",
+          "source_text": "TBD",
+          "parsed": null
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Upper Inner Harbor, upstream of N. Washington St. bridge",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Boston-Boston Inner Harbor",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "TBD Treated",
+          "parsed": null
+        },
+        {
+          "label": "Volume 3-Year Average (million gallons)",
+          "source_text": "15.27 Treated",
+          "parsed": null
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "TBD",
+          "parsed": null
+        }
+      ]
+    },
+    {
+      "id": "mwra:MWR205:2026-12-24T19:13:00Z",
+      "operator": "MWRA",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "outfall_id": "MWR205",
+      "outfall_name": "MWR205: Somerville Marginal CSO Treatment Facility Outfall (marine discharge)",
+      "lat": 42.394053,
+      "lon": -71.076057,
+      "position_source": "MWRA CSO map",
+      "start": "2026-12-24T19:13:00Z",
+      "stop": null,
+      "observed_at": "2026-12-24T19:13:00Z",
+      "fetched_at": "2026-12-24T23:16:19Z",
+      "value": null,
+      "unit": "million gallons",
+      "fields": [
+        {
+          "label": "Map ID",
+          "source_text": "B",
+          "parsed": null
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "MWR205: Somerville Marginal CSO Treatment Facility Outfall (marine discharge)",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "12/24/2026 02:13 PM",
+          "parsed": "2026-12-24T19:13:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "Ongoing",
+          "parsed": null
+        },
+        {
+          "label": "Duration",
+          "source_text": "TBD",
+          "parsed": null
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Draw Seven Park",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Everett/Somerville-Lower Mystic River (marine)",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "TBD Treated",
+          "parsed": null
+        },
+        {
+          "label": "Volume 3-Year Average (million gallons)",
+          "source_text": "0.965 Treated",
+          "parsed": null
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "TBD",
+          "parsed": null
+        }
+      ]
+    }
+  ]
 }
