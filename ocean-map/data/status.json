@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T17:56:59Z",
+  "updated_at": "2026-12-25T19:57:30Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -52,8 +52,8 @@
       "label": "Chlorophyll a (satellite, experimental)",
       "source": "NOAA CoastWatch ERDDAP noaacwS3AOLCIchlaDaily",
       "source_url": "https://coastwatch.noaa.gov/erddap/info/noaacwS3AOLCIchlaDaily/index.html",
-      "state": "ok",
-      "error": null,
+      "state": "error",
+      "error": "HTTP 404 for https://coastwatch.noaa.gov/erddap/griddap/noaacwS3AOLCIchlaDaily.json?chlor_a[last-7:1:last][(0.0)][(42.75):1:(42.05)][(-71.05):1:(-70.25)]:  <!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" class=\"h-100\"> <meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\" /> <head> <meta charset=\"utf-8\" /> <meta name=\"description\" content=\"Sorry, but you&#039;ve gone too deep.. The page you have requested cannot be found. Here are your opt",
       "cells": 328,
       "latest_observed_at": "2026-12-22T12:00:00Z",
       "last_changed_at": "2026-12-24T20:03:32Z"
@@ -66,8 +66,8 @@
       "state": "ok",
       "error": null,
       "cells": 207,
-      "latest_observed_at": "2026-12-23T12:00:00Z",
-      "last_changed_at": "2026-12-24T20:03:32Z"
+      "latest_observed_at": "2026-12-24T12:00:00Z",
+      "last_changed_at": "2026-12-25T19:57:30Z"
     },
     "usgs_discovery": {
       "layer": "rivers",
