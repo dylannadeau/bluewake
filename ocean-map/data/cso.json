@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:16:19Z",
+  "generated_at": "2026-12-25T03:23:55Z",
   "window_days": 7,
   "note": "Scraped from HTML notice pages. Every field keeps the exact source text; parsed values are filled only when unambiguous. Positions from MWRA's CSO map.",
   "notices": [
@@ -16,6 +16,75 @@
   ],
   "events": [
     {
+      "id": "mwra:MWR215:2026-12-25T02:24:00Z",
+      "operator": "MWRA",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "outfall_id": "MWR215",
+      "outfall_name": "MWR215: Union Park CSO Storage and Treatment Facility Outfall",
+      "lat": 42.342859,
+      "lon": -71.060976,
+      "position_source": "MWRA CSO map",
+      "start": "2026-12-25T02:24:00Z",
+      "stop": null,
+      "observed_at": "2026-12-25T02:24:00Z",
+      "fetched_at": "2026-12-25T03:23:55Z",
+      "value": null,
+      "unit": "million gallons",
+      "fields": [
+        {
+          "label": "Map ID",
+          "source_text": "E",
+          "parsed": null
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "MWR215: Union Park CSO Storage and Treatment Facility Outfall",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "12/24/2026 09:24 PM",
+          "parsed": "2026-12-25T02:24:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "Ongoing",
+          "parsed": null
+        },
+        {
+          "label": "Duration",
+          "source_text": "TBD",
+          "parsed": null
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Head of Fort Point Channel, discharges through BOS070. (Public notifications are sent by BWSC)",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Boston-Fort Point Channel",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "TBD Treated",
+          "parsed": null
+        },
+        {
+          "label": "Volume 3-Year Average (million gallons)",
+          "source_text": "2.28 Treated",
+          "parsed": null
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "TBD",
+          "parsed": null
+        }
+      ]
+    },
+    {
       "id": "mwra:MWR203:2026-12-24T22:55:00Z",
       "operator": "MWRA",
       "source": "MWRA CSO notifications",
@@ -26,9 +95,9 @@
       "lon": -71.060903,
       "position_source": "MWRA CSO map",
       "start": "2026-12-24T22:55:00Z",
-      "stop": null,
-      "observed_at": "2026-12-24T22:55:00Z",
-      "fetched_at": "2026-12-24T23:16:19Z",
+      "stop": "2026-12-25T00:58:00Z",
+      "observed_at": "2026-12-25T00:58:00Z",
+      "fetched_at": "2026-12-25T03:23:55Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -49,12 +118,12 @@
         },
         {
           "label": "Stop Time",
-          "source_text": "Ongoing",
-          "parsed": null
+          "source_text": "12/24/2026 07:58 PM",
+          "parsed": "2026-12-25T00:58:00Z"
         },
         {
           "label": "Duration",
-          "source_text": "TBD",
+          "source_text": "2 h 3 m",
           "parsed": null
         },
         {
@@ -97,7 +166,7 @@
       "start": "2026-12-24T19:13:00Z",
       "stop": null,
       "observed_at": "2026-12-24T19:13:00Z",
-      "fetched_at": "2026-12-24T23:16:19Z",
+      "fetched_at": "2026-12-25T03:23:55Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
