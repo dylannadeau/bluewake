@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:23:55Z",
+  "generated_at": "2026-12-25T11:07:31Z",
   "window_days": 7,
   "note": "Scraped from HTML notice pages. Every field keeps the exact source text; parsed values are filled only when unambiguous. Positions from MWRA's CSO map.",
   "notices": [
@@ -16,6 +16,75 @@
   ],
   "events": [
     {
+      "id": "mwra:MWR205A:2026-12-25T04:30:00Z",
+      "operator": "MWRA",
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "outfall_id": "MWR205A",
+      "outfall_name": "MWR205A: Somerville Marginal CSO Treatment Facility Outfall (freshwater discharge)",
+      "lat": 42.398244,
+      "lon": -71.083419,
+      "position_source": "MWRA CSO map",
+      "start": "2026-12-25T04:30:00Z",
+      "stop": "2026-12-25T07:00:00Z",
+      "observed_at": "2026-12-25T07:00:00Z",
+      "fetched_at": "2026-12-25T11:07:31Z",
+      "value": null,
+      "unit": "million gallons",
+      "fields": [
+        {
+          "label": "Map ID",
+          "source_text": "A",
+          "parsed": null
+        },
+        {
+          "label": "CSO Number",
+          "source_text": "MWR205A: Somerville Marginal CSO Treatment Facility Outfall (freshwater discharge)",
+          "parsed": null
+        },
+        {
+          "label": "Start Time",
+          "source_text": "12/24/2026 11:30 PM",
+          "parsed": "2026-12-25T04:30:00Z"
+        },
+        {
+          "label": "Stop Time",
+          "source_text": "12/25/2026 02:00 AM",
+          "parsed": "2026-12-25T07:00:00Z"
+        },
+        {
+          "label": "Duration",
+          "source_text": "2 h 30 m",
+          "parsed": null
+        },
+        {
+          "label": "Outfall Location",
+          "source_text": "Baxter Park/Assembly Row , just downstream of Rte. 28 Bridge",
+          "parsed": null
+        },
+        {
+          "label": "Potentially Affected Area",
+          "source_text": "Everett/Medford/Somerville-Mystic River",
+          "parsed": null
+        },
+        {
+          "label": "Volume (million gallons)",
+          "source_text": "TBD Treated",
+          "parsed": null
+        },
+        {
+          "label": "Volume 3-Year Average (million gallons)",
+          "source_text": "1.54 Treated",
+          "parsed": null
+        },
+        {
+          "label": "Event Rainfall (inches)",
+          "source_text": "TBD",
+          "parsed": null
+        }
+      ]
+    },
+    {
       "id": "mwra:MWR215:2026-12-25T02:24:00Z",
       "operator": "MWRA",
       "source": "MWRA CSO notifications",
@@ -26,9 +95,9 @@
       "lon": -71.060976,
       "position_source": "MWRA CSO map",
       "start": "2026-12-25T02:24:00Z",
-      "stop": null,
-      "observed_at": "2026-12-25T02:24:00Z",
-      "fetched_at": "2026-12-25T03:23:55Z",
+      "stop": "2026-12-25T10:20:00Z",
+      "observed_at": "2026-12-25T10:20:00Z",
+      "fetched_at": "2026-12-25T11:07:31Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -49,12 +118,12 @@
         },
         {
           "label": "Stop Time",
-          "source_text": "Ongoing",
-          "parsed": null
+          "source_text": "12/25/2026 05:20 AM",
+          "parsed": "2026-12-25T10:20:00Z"
         },
         {
           "label": "Duration",
-          "source_text": "TBD",
+          "source_text": "7 h 56 m",
           "parsed": null
         },
         {
@@ -95,9 +164,9 @@
       "lon": -71.060903,
       "position_source": "MWRA CSO map",
       "start": "2026-12-24T22:55:00Z",
-      "stop": "2026-12-25T00:58:00Z",
-      "observed_at": "2026-12-25T00:58:00Z",
-      "fetched_at": "2026-12-25T03:23:55Z",
+      "stop": null,
+      "observed_at": "2026-12-24T22:55:00Z",
+      "fetched_at": "2026-12-25T11:07:31Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -118,12 +187,12 @@
         },
         {
           "label": "Stop Time",
-          "source_text": "12/24/2026 07:58 PM",
-          "parsed": "2026-12-25T00:58:00Z"
+          "source_text": "Ongoing",
+          "parsed": null
         },
         {
           "label": "Duration",
-          "source_text": "2 h 3 m",
+          "source_text": "TBD",
           "parsed": null
         },
         {
@@ -164,9 +233,9 @@
       "lon": -71.076057,
       "position_source": "MWRA CSO map",
       "start": "2026-12-24T19:13:00Z",
-      "stop": null,
-      "observed_at": "2026-12-24T19:13:00Z",
-      "fetched_at": "2026-12-25T03:23:55Z",
+      "stop": "2026-12-25T09:37:00Z",
+      "observed_at": "2026-12-25T09:37:00Z",
+      "fetched_at": "2026-12-25T11:07:31Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -187,12 +256,12 @@
         },
         {
           "label": "Stop Time",
-          "source_text": "Ongoing",
-          "parsed": null
+          "source_text": "12/25/2026 04:37 AM",
+          "parsed": "2026-12-25T09:37:00Z"
         },
         {
           "label": "Duration",
-          "source_text": "TBD",
+          "source_text": "14 h 24 m",
           "parsed": null
         },
         {
