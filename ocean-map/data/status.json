@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T15:15:09Z",
+  "updated_at": "2026-12-26T18:58:10Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -56,7 +56,7 @@
       "error": null,
       "cells": 328,
       "latest_observed_at": "2026-12-22T12:00:00Z",
-      "last_changed_at": "2026-12-24T20:03:32Z"
+      "last_changed_at": "2026-12-26T18:58:10Z"
     },
     "satellite_sst": {
       "layer": "satellite",
@@ -66,8 +66,8 @@
       "state": "ok",
       "error": null,
       "cells": 207,
-      "latest_observed_at": "2026-12-24T12:00:00Z",
-      "last_changed_at": "2026-12-25T19:57:30Z"
+      "latest_observed_at": "2026-12-25T12:00:00Z",
+      "last_changed_at": "2026-12-26T18:58:10Z"
     },
     "usgs_discovery": {
       "layer": "rivers",
