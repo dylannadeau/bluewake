@@ -120,7 +120,7 @@ what it is; those values are kept as text and not parsed.
 <!-- BEGIN fetch_satellite (generated) -->
 ## Satellite (fetch_satellite.mjs), experimental
 
-_Checked: 2026-12-25T19:57:30Z_
+_Checked: 2026-12-26T02:26:55Z_
 
 Searched https://coastwatch.noaa.gov/erddap/ for daily SST and chlorophyll over
 Massachusetts Bay. Chosen: noaacwBLENDEDsstDNDaily (SST) and noaacwS3AOLCIchlaDaily
@@ -130,4 +130,5 @@ chlorophyll (750 m, newest day 2026-11-25 when checked). Both layers stay labell
 experimental until compared with in-water measurements.
 
 - **Sea surface temperature (satellite, experimental)** (https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDsstDNDaily/index.html): days checked 2026-12-24 207/207, 2026-12-23 207/207, 2026-12-22 207/207, 2026-12-21 207/207, 2026-12-20 207/207, 2026-12-19 207/207, 2026-12-18 207/207, 2026-12-17 207/207.
+- **Chlorophyll a (satellite, experimental)** (https://coastwatch.noaa.gov/erddap/info/noaacwS3AOLCIchlaDaily/index.html): days checked 2026-12-22 328/418, 2026-12-21 326/418, 2026-12-20 0/418, 2026-12-19 0/418, 2026-12-18 332/418, 2026-12-17 324/418, 2026-12-16 0/418, 2026-12-15 0/418.
 <!-- END fetch_satellite -->
