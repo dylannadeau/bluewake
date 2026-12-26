@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T21:35:11Z",
+  "generated_at": "2026-12-26T01:44:14Z",
   "source": "NOAA CO-OPS Tides & Currents",
   "notes": "Heights in metres above Mean Lower Low Water (MLLW). Times UTC. Hourly series: last reading in each hour, up to 7 days.",
   "stations": [
@@ -15,21 +15,17 @@
           "key": "water_level",
           "parameter_name": "Water level (observed, above MLLW)",
           "source": "NOAA CO-OPS Tides & Currents",
-          "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=boston-ocean-dashboard&station=8443970&begin_date=20261223+21%3A35&end_date=20261225+21%3A35&datum=MLLW&units=metric&time_zone=gmt&format=json",
-          "observed_at": "2026-12-25T21:24:00Z",
-          "fetched_at": "2026-12-25T21:35:11Z",
-          "value": 0.308,
+          "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=boston-ocean-dashboard&station=8443970&begin_date=20261224+01%3A44&end_date=20261226+01%3A44&datum=MLLW&units=metric&time_zone=gmt&format=json",
+          "observed_at": "2026-12-26T01:36:00Z",
+          "fetched_at": "2026-12-26T01:44:14Z",
+          "value": 0.496,
           "unit": "m",
           "approval_status": "Preliminary",
           "qualifier": null,
           "hourly": {
-            "start": "2026-12-18T21:00:00Z",
+            "start": "2026-12-19T01:00:00Z",
             "step_minutes": 60,
             "values": [
-              2.73,
-              2.785,
-              2.594,
-              2.133,
               1.664,
               1.111,
               0.62,
@@ -194,7 +190,11 @@
               2.791,
               1.732,
               0.753,
-              0.308
+              -0.059,
+              -0.597,
+              -0.36,
+              0.112,
+              0.496
             ]
           }
         },
@@ -202,21 +202,17 @@
           "key": "prediction",
           "parameter_name": "Tide prediction (above MLLW)",
           "source": "NOAA CO-OPS Tides & Currents",
-          "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=boston-ocean-dashboard&station=8443970&begin_date=20261223+21%3A35&end_date=20261225+21%3A35&datum=MLLW&units=metric&time_zone=gmt&format=json",
-          "observed_at": "2026-12-25T21:30:00Z",
-          "fetched_at": "2026-12-25T21:35:11Z",
-          "value": 0.18,
+          "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=boston-ocean-dashboard&station=8443970&begin_date=20261224+01%3A44&end_date=20261226+01%3A44&datum=MLLW&units=metric&time_zone=gmt&format=json",
+          "observed_at": "2026-12-26T01:42:00Z",
+          "fetched_at": "2026-12-26T01:44:14Z",
+          "value": 0.876,
           "unit": "m",
           "approval_status": "Prediction",
           "qualifier": null,
           "hourly": {
-            "start": "2026-12-18T21:00:00Z",
+            "start": "2026-12-19T01:00:00Z",
             "step_minutes": 60,
             "values": [
-              2.497,
-              2.642,
-              2.471,
-              2.058,
               1.524,
               0.985,
               0.535,
@@ -381,7 +377,11 @@
               2.539,
               1.639,
               0.692,
-              0.18
+              -0.104,
+              -0.49,
+              -0.328,
+              0.253,
+              0.876
             ]
           }
         }
