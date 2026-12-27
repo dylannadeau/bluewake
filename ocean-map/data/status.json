@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T21:31:23Z",
+  "updated_at": "2026-12-27T23:17:36Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -34,16 +34,16 @@
       "error": null,
       "events_in_window": 0,
       "latest_observed_at": null,
-      "last_changed_at": "2026-12-25T17:56:59Z"
+      "last_changed_at": "2026-12-27T23:17:36Z"
     },
     "cso_mwra": {
       "layer": "sewage overflows",
       "label": "MWRA CSO notifications (scraped HTML)",
       "source": "MWRA CSO notifications",
       "source_url": "https://www.mwra.com/node/1127",
-      "state": "ok",
-      "error": null,
-      "events_in_window": 4,
+      "state": "error",
+      "error": "MWRA page has no drupal-settings-json block (layout changed?)",
+      "events_in_window": null,
       "latest_observed_at": "2026-12-25T10:20:00Z",
       "last_changed_at": "2026-12-25T17:56:59Z"
     },
