@@ -3,706 +3,1189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boston Water Conditions</title>
-<meta name="description" content="Live map of public river, tide and buoy readings around Boston, from USGS and NOAA.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<meta name="color-scheme" content="light">
+<title>Where the water stands · Bluewake</title>
+<meta name="description" content="Which way the rivers around Boston are moving, plus the harbor tide, the bay and sewage overflow notices, from public USGS, NOAA, MWRA and Cambridge data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2314647a'/%3E%3Cpath d='M6 14q5-5 10 0t10 0M6 21q5-5 10 0t10 0' fill='none' stroke='%23fbf6ec' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root {
-    --surface: #ffffff;
-    --surface-2: #f4f5f7;
-    --text: #191919;
-    --text-2: #555b63;
-    --border: #d4d7dc;
-    --accent: #1b64be;
-    --stale-bg: #fff1c2;
-    --stale-text: #5c4200;
-    --chg-fall2: #1b64be;
-    --chg-fall1: #6aabf1;
-    --chg-flat: #d0d0d0;
-    --chg-rise1: #a99cf2;
-    --chg-rise2: #5a3cd2;
-    --chg-none: #ffffff;
-    --marker-ring: #222222;
-    --halo: rgba(255,255,255,.85);
-    --gap: #8a8f98;
-    --gap-bg: rgba(255,255,255,.8);
-    --gap-text: #444444;
-    color-scheme: light;
-  }
-  /* Dark theme: brighter river colours, light marker rings and a dark halo so markers
-     stand out on the dark basemap (the basemap itself swaps in the script below). */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --surface: #191919; --surface-2: #232528; --text: #efefef; --text-2: #a9aeb5;
-      --border: #3a3d42; --accent: #6aabf1; --stale-bg: #4a3800; --stale-text: #ffe49a;
-      --marker-ring: #f2f2f2; --halo: rgba(0,0,0,.6);
-      --chg-fall2: #2f7fe6; --chg-fall1: #8cc0f8; --chg-flat: #9aa0a8; --chg-rise1: #b9aef7; --chg-rise2: #6b4ae0;
-      --gap: #b0b5bd; --gap-bg: rgba(35,37,40,.92); --gap-text: #dddddd;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --surface: #191919; --surface-2: #232528; --text: #efefef; --text-2: #a9aeb5;
-    --border: #3a3d42; --accent: #6aabf1; --stale-bg: #4a3800; --stale-text: #ffe49a;
-    --marker-ring: #f2f2f2; --halo: rgba(0,0,0,.6);
-    --chg-fall2: #2f7fe6; --chg-fall1: #8cc0f8; --chg-flat: #9aa0a8; --chg-rise1: #b9aef7; --chg-rise2: #6b4ae0;
-    --gap: #b0b5bd; --gap-bg: rgba(35,37,40,.92); --gap-text: #dddddd;
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: var(--surface); color: var(--text);
-    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    display: flex; flex-direction: column;
-  }
-  a { color: var(--accent); }
-  header {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
-    padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface);
-  }
-  header h1 { font-size: 17px; margin: 0; font-weight: 650; }
-  header .meta { color: var(--text-2); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
-  header button {
-    margin-left: auto; font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px;
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
-  }
-  /* Summary strip: the headline numbers, computed from the same data files as the map. */
-  #summary {
-    display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 8px 16px;
-    border-bottom: 1px solid var(--border); background: var(--surface-2);
-  }
-  #summary:empty { display: none; }
-  .chip { flex: 1 1 170px; min-width: 150px; }
-  .chip-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); }
-  .chip-value { font-size: 20px; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
-  .chip-sub { font-size: 12px; color: var(--text-2); }
-  main { flex: 1; display: flex; min-height: 0; position: relative; }
-  #map { flex: 1; min-height: 300px; background: var(--surface-2); }
-  #gaps {
-    width: 340px; max-width: 100%; overflow-y: auto; border-left: 1px solid var(--border);
-    background: var(--surface); padding: 12px 16px;
-  }
-  #gaps[hidden] { display: none; }
-  #gaps h2 { font-size: 15px; margin: 0 0 4px; }
-  #gaps .intro { color: var(--text-2); font-size: 13px; margin: 0 0 10px; }
-  #gaps ul { list-style: none; margin: 0; padding: 0; }
-  #gaps li { border-top: 1px solid var(--border); padding: 8px 0; font-size: 13px; }
-  #gaps li b { display: block; font-size: 14px; }
-  .mk.cso { width: 18px; height: 18px; border-radius: 2px; transform: rotate(45deg); background: #8d7b68; color: #fff; font-size: 0; }
-  .pop table.fields { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 4px; }
-  .pop table.fields th, .pop table.fields td { text-align: left; vertical-align: top; padding: 2px 4px; border-top: 1px solid var(--border); }
-  .pop table.fields th { font-weight: 600; width: 34%; }
-  .pop .parsed { color: var(--text-2); font-size: 11px; }
-  .pop q, #cso-list q { font-style: italic; }
-  #cso-list li { font-size: 13px; }
-  #gaps h2.sub { margin-top: 16px; }
-  #gaps details.gap-group > summary { font-weight: 650; font-size: 14px; cursor: pointer; padding: 2px 0 6px; }
-  #gaps details.gap { border-top: 1px solid var(--border); padding: 6px 0; }
-  #gaps details.gap > summary { cursor: pointer; }
-  #gaps details.gap > summary b { display: inline; font-size: 13px; font-weight: 600; }
-  #gaps .gap-meta { display: block; color: var(--text-2); font-size: 12px; }
-  #gaps .gap-body { margin-top: 6px; color: var(--text-2); }
-  #gaps .gap-body div { margin: 3px 0; }
-  #gaps button.locate {
-    font: inherit; font-size: 12px; padding: 1px 8px; border-radius: 5px; cursor: pointer;
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-  }
-  #gaps .tag {
-    display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
-    color: var(--text-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; margin-right: 4px;
-  }
-  @media (max-width: 700px) {
-    #summary { padding: 6px 12px; gap: 6px 14px; }
-    .chip { flex-basis: 140px; min-width: 130px; }
-    .chip-value { font-size: 17px; }
-    main { flex-direction: column; }
-    #gaps { width: 100%; max-height: 45vh; border-left: 0; border-top: 1px solid var(--border); }
-  }
+@font-face { font-family: 'Instrument Serif'; src: url(fonts/instrument-serif.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; src: url(fonts/instrument-serif-italic.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(fonts/instrument-sans.woff2) format('woff2'); font-display: swap; }
 
-  /* Markers: circles for rivers, squares for tides and buoys. */
-  .mk {
-    width: 22px; height: 22px; border: 2px solid var(--marker-ring); border-radius: 50%;
-    display: grid; place-items: center; font-size: 11px; line-height: 1; color: #111; font-weight: 700;
-    box-shadow: 0 0 0 2px var(--halo);
-  }
-  .mk.sq { border-radius: 3px; background: #ffffff; }
-  .mk.sq.tide { background: #e9f3fe; }
-  .mk.sq.buoy { background: #fff6e5; }
-  .mk.on-dark { color: #fff; }
-  .mk.stale { border-style: dashed; opacity: .75; }
-  .mk.gap { width: 18px; height: 18px; border-radius: 50%; border: 2px dashed var(--gap); background: var(--gap-bg); color: var(--gap-text); }
-  .leaflet-marker-icon:focus-visible .mk, .leaflet-marker-icon:focus .mk { outline: 3px solid var(--accent); outline-offset: 2px; }
+:root {
+  --sand: #f3eee4; --paper: #fbf6ec; --deep: #17333a; --sea: #14647a; --wheat: #f4dcae; --sun: #f7b63c;
+  --coral: #e4633b; --terracotta: #9d4a27; --muted: #46595e; --land: #f7f1e3; --water: #cfe0dd;
+  --line: rgba(23, 51, 58, .15);
+  --shadow: 0 18px 44px rgba(10, 30, 35, .14);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--sand); color: var(--deep); font: 400 16px/1.55 var(--sans); -webkit-text-size-adjust: 100%; }
+a { color: var(--sea); }
+a:hover { color: var(--deep); }
+button { color: inherit; font-family: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.map:focus-visible { outline-offset: -5px; }
+h1, h2, h3, p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--terracotta); }
+.old { color: var(--terracotta); font-weight: 700; }
 
-  /* Hover tooltips */
-  .leaflet-tooltip { background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,.25); font-size: 12px; }
-  .leaflet-tooltip-top:before { border-top-color: var(--border); }
-  .tt { width: max-content; max-width: 240px; white-space: normal; }
-  .tt b { font-variant-numeric: tabular-nums; }
-  .tt-chg { color: var(--text-2); }
+/* ---------- map hero ---------- */
+.hero { position: relative; }
+.top { position: absolute; left: 32px; top: 28px; z-index: 7; pointer-events: none; }
+.top a { color: inherit; text-decoration: none; pointer-events: auto; }
+.top a:hover { text-decoration: underline; }
+.veil { position: absolute; inset: -28px -130px -44px -32px; z-index: -1; opacity: 0; transition: opacity .2s;
+  background: radial-gradient(closest-side, rgba(246, 241, 226, .97) 62%, rgba(246, 241, 226, 0)); }
+.veil.on { opacity: 1; }
+.brand { margin-bottom: 6px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+h1 { margin-bottom: 4px; font: 400 clamp(48px, 5.4vw, 70px)/1 var(--serif); text-shadow: 0 0 18px #f6f1e2, 0 0 8px #f6f1e2; }
+.asof { font-size: 14px; text-shadow: 0 0 6px #f6f1e2; min-height: 1.55em; }
 
-  /* Popups */
-  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
-  .leaflet-popup-content { margin: 12px 14px; font-size: 13px; min-width: 230px; }
-  .pop h3 { font-size: 15px; margin: 0 0 2px; }
-  .pop .sub { color: var(--text-2); margin-bottom: 8px; }
-  .pop .row { border-top: 1px solid var(--border); padding: 6px 0; }
-  .pop .val { font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
-  .pop .when { color: var(--text-2); }
-  .pop .chg { color: var(--text-2); font-variant-numeric: tabular-nums; }
-  .pop svg { display: block; margin-top: 4px; overflow: visible; }
-  .pop .src { font-size: 12px; margin-top: 6px; color: var(--text-2); }
-  .badge {
-    display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
-    background: var(--stale-bg); color: var(--stale-text); margin-left: 6px; vertical-align: 1px;
-  }
+.mapwrap { position: relative; }
+.map { position: relative; width: 100%; aspect-ratio: 1280 / 780; min-height: 760px; max-height: 860px; overflow: hidden; overflow: clip;
+  background: var(--water); cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.map.dragging, .map.dragging button { cursor: grabbing; }
+.map::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none;
+  background: linear-gradient(rgba(243, 238, 228, 0), var(--sand) 92%); }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.land { fill: var(--land); }
+.coast { fill: none; stroke: var(--sea); stroke-opacity: .55; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.river { fill: none; stroke: #7fa9b0; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mapmsg { position: absolute; left: 32px; bottom: 150px; z-index: 6; max-width: 320px; padding: 10px 14px; border-radius: 14px; background: var(--paper); font-size: 14px; }
+.town { position: absolute; transform: translate(-50%, -50%); pointer-events: none; white-space: nowrap;
+  font: italic 400 18px/1 var(--serif); color: var(--muted); text-shadow: 0 0 4px #f6f1e2, 0 0 4px #f6f1e2; }
+.mark { position: absolute; transform: translate(-50%, -50%); padding: 0; border: 2px solid var(--paper); border-radius: 50%;
+  font: 700 11px/1 var(--sans); z-index: 2; display: flex; align-items: center; justify-content: center; }
+.mark.sel { box-shadow: 0 0 0 4px var(--sun); z-index: 4; }
+.mark.square { border-radius: 6px; z-index: 3; }
+.mark.stale { border: 1.5px dashed var(--muted); }
+.mark:focus-visible { z-index: 5; }
+.tag { position: absolute; pointer-events: none; z-index: 5; padding: 5px 11px; border-radius: 99px; background: var(--deep); color: var(--paper);
+  font: 600 12px/1.3 var(--sans); white-space: nowrap; }
+.zoom { position: absolute; right: 482px; top: 32px; z-index: 9; display: flex; flex-direction: column; gap: 8px; }
+.zoom button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(23, 51, 58, .35); background: var(--paper);
+  box-shadow: 0 6px 16px rgba(10, 30, 35, .14); font: 500 22px/1 var(--sans); }
+.zoom button[aria-disabled=true] { opacity: .45; }
+.credit { position: absolute; right: 12px; bottom: 66px; z-index: 6; padding: 1px 8px; border-radius: 99px; background: rgba(251, 246, 236, .85); font-size: 11px; color: #2f464b; }
+.credit a { color: inherit; text-decoration: none; }
+.credit a:hover { text-decoration: underline; }
 
-  /* Legend */
-  .legend {
-    background: var(--surface); color: var(--text); padding: 8px 10px; border-radius: 6px;
-    border: 1px solid var(--border); font-size: 12px; max-width: 220px;
-  }
-  .legend summary { cursor: pointer; }
-  .legend summary b { display: inline; }
-  .legend details[open] summary { margin-bottom: 4px; }
-  .legend .sw { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
-  .legend .sw .mk { width: 16px; height: 16px; font-size: 9px; box-shadow: none; }
-  .legend p { margin: 6px 0 0; color: var(--text-2); }
-  .legend .sat-row { margin: 6px 0 0; line-height: 1.3; }
-  .legend .sat-row > div:first-child { color: var(--text-2); }
-  .leaflet-control-layers { background: var(--surface); color: var(--text); }
-  .leaflet-control-attribution { font-size: 11px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sat { position: absolute; left: 32px; bottom: 96px; z-index: 6; max-width: 344px; padding: 10px 12px; border-radius: 14px; background: rgba(251, 246, 236, .95); font-size: 12px; }
+.sat > p:first-child { margin-bottom: 6px; font-weight: 600; }
+.seg { display: flex; gap: 6px; }
+.seg button { min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--deep); background: transparent; font: 600 12px var(--sans); }
+.seg button[aria-pressed=true] { background: var(--deep); color: var(--paper); }
+.key { margin-top: 8px; }
+.ramp { display: flex; height: 10px; }
+.ramp i { flex: 1; }
+.ends { display: flex; justify-content: space-between; }
+.key p { margin-top: 4px; color: var(--muted); }
+
+/* ---------- 7-day card ---------- */
+.float { position: absolute; right: 32px; top: 32px; width: 438px; z-index: 8; padding: 24px; border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
+.kind { display: flex; align-items: center; gap: 10px; }
+.dot { flex: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; line-height: 1; }
+.kind .dot { width: 22px; height: 22px; }
+.dot.stale { border: 1.5px dashed var(--muted); }
+.float h2 { margin-top: 6px; font: 400 32px/1.08 var(--serif); overflow-wrap: anywhere; }
+.reading { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.reading b { font: 400 56px/1 var(--serif); }
+.reading span { font-size: 14px; font-weight: 600; }
+.bays { margin-top: 12px; }
+.bays button { flex: 1; padding: 0; font-size: 13px; }
+figure { margin: 16px 0 0; min-width: 0; }
+figcaption { margin-bottom: 8px; font-size: 13px; }
+.plot { position: relative; height: 170px; border-bottom: 1px solid rgba(23, 51, 58, .25); }
+.plot i { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(23, 51, 58, .12); }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plot path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.solid { stroke: var(--sea); stroke-width: 2.5; }
+.dash { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; stroke-linecap: butt !important; }
+.days { position: relative; height: 18px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.days span { position: absolute; transform: translateX(4px); white-space: nowrap; }
+dl { margin: 12px 0 0; font-size: 14px; }
+dl div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid var(--line); }
+dd { margin: 0; font-weight: 600; text-align: right; }
+dd small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.cardfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: 13px; }
+.pager { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.pager button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--deep); background: transparent; font-size: 18px; }
+
+/* ---------- course line and legend ---------- */
+.stops { position: relative; z-index: 9; max-width: 1280px; margin: -52px auto 0; padding: 0 24px; }
+.course { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+.course button { position: relative; min-height: 62px; padding: 6px 2px 0; border: 0; border-top: 3px solid rgba(23, 51, 58, .18); background: transparent;
+  font: 600 12px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.course button[aria-pressed=true] { border-top-color: var(--coral); }
+.course button[aria-pressed=true]::before { content: ""; position: absolute; left: 50%; top: -11px; width: 20px; height: 20px; margin-left: -10px;
+  border-radius: 50%; border: 3px solid var(--sand); background: var(--sun); }
+.course span { display: block; font: 400 18px/1.3 var(--serif); letter-spacing: 0; text-transform: none; }
+.legend { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend .dot { width: 18px; height: 18px; font-size: 8px; }
+.legend li:last-child { color: var(--muted); }
+
+/* ---------- the rest of the page ---------- */
+.body { max-width: 1280px; margin: 0 auto; padding: 44px 24px 56px; display: flex; flex-direction: column; gap: 64px; }
+.body h2 { font: 400 48px/1.05 var(--serif); }
+.intro { margin: 8px 0 18px; }
+.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.box { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
+.box .big { font: 400 52px/1 var(--serif); }
+.box .foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.systems { display: flex; flex-direction: column; gap: 10px; }
+.systems button { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; width: 100%; min-height: 64px; padding: 10px 20px; border-radius: 14px;
+  border: 2px solid transparent; background: var(--paper); font: inherit; text-align: left; }
+.systems button[aria-pressed=true] { border-color: var(--deep); }
+.systems .name { flex: 0 0 180px; font: 400 28px/1.1 var(--serif); }
+.systems .bar { flex: 1 1 260px; display: flex; gap: 2px; height: 20px; }
+.systems .bar i { border-radius: 4px; }
+.systems .bar .stale { border: 1.5px dashed var(--muted); }
+.systems .count { flex: 0 0 120px; font-size: 14px; text-align: right; }
+.listhead { margin: 20px 0 6px; font-size: 14px; }
+.gauges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); column-gap: 24px; }
+.gauges li { border-bottom: 1px solid var(--line); }
+.gauges button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 8px; border: 0; border-radius: 10px;
+  background: transparent; font: 400 14px/1.35 var(--sans); text-align: left; }
+.gauges button[aria-pressed=true] { background: var(--wheat); }
+.gauges .name { flex: 1; min-width: 0; }
+.gauges .chg { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.panel { padding: 8px 22px; border-radius: 18px; background: var(--paper); }
+.panel > p { padding: 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+th { padding: 12px 8px 10px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--terracotta); }
+tbody tr { border-top: 1px solid var(--line); scroll-margin: 40vh; }
+td { padding: 12px 8px; }
+th:first-child, td:first-child { padding-left: 0; width: 38px; }
+th:last-child, td:last-child { padding-right: 0; }
+td:first-child { vertical-align: top; }
+td .lab { display: none; }
+tr:target, tr.hit { background: var(--wheat); }
+.num { display: inline-flex; width: 22px; height: 22px; border-radius: 5px; background: var(--deep); color: var(--paper); font-size: 12px; font-weight: 700; align-items: center; justify-content: center; }
+.advice { margin-top: 18px; padding: 18px 24px; border-radius: 18px; background: #dcece6; font: italic 400 22px/1.4 var(--serif); }
+footer { border-top: 1px solid rgba(23, 51, 58, .2); padding-top: 20px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .top { position: static; padding: 24px 24px 12px; }
+  .veil { display: none; }
+  .map { min-height: 440px; }
+  .map::after { height: 70px; }
+  .credit { bottom: 10px; }
+  .zoom { right: 16px; top: 16px; }
+  .sat { position: static; max-width: none; margin: 12px 24px 0; padding: 12px 16px; background: var(--paper); }
+  .key { max-width: 420px; }
+  .float { position: static; width: auto; margin: 16px 24px; }
+  .stops { margin-top: 12px; }
+  .mapmsg { bottom: 80px; left: 16px; }
+}
+@media (min-width: 521px) and (max-width: 1010px) {
+  .boxes { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tbody tr { position: relative; padding: 14px 0 14px 38px; }
+  tbody tr:first-child { border-top: 0; }
+  td, td:last-child { padding: 3px 0; }
+  td:first-child { position: absolute; left: 0; top: 14px; padding: 0; }
+  td.kv { display: flex; overflow-wrap: anywhere; }
+  td .lab { display: block; flex: 0 0 74px; color: var(--muted); }
+}
+@media (max-width: 640px) {
+  .map { aspect-ratio: 4 / 5; min-height: 420px; max-height: 560px; }
+  .course { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; }
+  .body { gap: 52px; }
+  .body h2 { font-size: 40px; }
+  .town { font-size: 16px; }
+  .systems .name { flex: 1 1 120px; }
+  .systems .bar { order: 3; flex-basis: 100%; }
+  .advice { font-size: 20px; }
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>Boston water conditions</h1>
-  <div class="meta" aria-live="polite">
-    <span id="updated">Updated: loading…</span>
-    <span id="sources"></span>
-  </div>
-  <button id="gaps-toggle" type="button" aria-controls="gaps" aria-expanded="true">Data gaps</button>
-</header>
-<section id="summary" role="region" aria-label="Current conditions summary"></section>
 <main>
-  <div id="map" role="application" aria-label="Map of river, tide and buoy stations. Tab to a station marker and press Enter to open its readings."></div>
-  <aside id="gaps" aria-labelledby="gaps-title">
-    <h2 id="gaps-title">Data gaps</h2>
-    <p class="intro">Places and readings we looked for but could not get, as of the last check.</p>
-    <ul id="gaps-list"><li>Loading…</li></ul>
-    <h2 class="sub" id="cso-title">Sewage overflow notices (last 7 days)</h2>
-    <p class="intro">Copied from MWRA and City of Cambridge notice pages, which publish HTML only. Source wording is shown beside every parsed value.</p>
-    <div id="cso-notices"></div>
-    <ul id="cso-list"><li>Loading…</li></ul>
+<div class="hero">
+  <div class="top" id="top">
+    <div class="veil" id="veil" aria-hidden="true"></div>
+    <p class="brand"><a href="https://dylannadeau.xyz">Dylan Nadeau</a> · Bluewake</p>
+    <h1>Where the water stands.</h1>
+    <p class="asof" id="asof"></p>
+  </div>
+  <div class="mapwrap">
+    <div class="map" id="map" tabindex="0" role="group" aria-label="Map. Drag or use the arrow keys to move, plus and minus to zoom.">
+      <svg id="svg" preserveAspectRatio="none" role="img" aria-label="Map of the Boston coastline, harbor and main rivers">
+        <g id="cells" shape-rendering="crispEdges"></g>
+        <path id="land" class="land"></path>
+        <path id="coast" class="coast"></path>
+        <path id="rivers" class="river"></path>
+      </svg>
+      <div id="towns" aria-hidden="true"></div>
+      <div id="marks"></div>
+      <div id="tags" aria-hidden="true"></div>
+      <p class="mapmsg" id="mapmsg" hidden></p>
+      <div class="zoom" id="zoom" data-nodrag>
+        <button type="button" data-act="zoom" data-v="in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" data-act="zoom" data-v="out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" data-act="zoom" data-v="reset" aria-label="Reset map" title="Reset map">⟲</button>
+      </div>
+      <p class="credit" data-nodrag><a href="https://www.openstreetmap.org/copyright">Coastline and rivers © OpenStreetMap contributors</a></p>
+    </div>
+    <div class="sat" id="sat" hidden>
+      <p>Satellite layer (experimental)</p>
+      <div class="seg" id="satbtns" role="group" aria-label="Satellite layer">
+        <button type="button" data-act="sat" data-v="off">Off</button>
+        <button type="button" data-act="sat" data-v="sst">Temperature</button>
+        <button type="button" data-act="sat" data-v="chl">Chlorophyll</button>
+      </div>
+      <div class="key" id="key" aria-live="polite"></div>
+    </div>
+  </div>
+  <aside class="float" id="card" aria-label="Last seven days">
+    <div id="cardhead" aria-live="polite"><h2>Loading the latest readings…</h2></div>
+    <div class="seg bays" id="bays" role="group" aria-label="Show tide, waves or wind" hidden>
+      <button type="button" data-act="bay" data-v="tide">Tide</button>
+      <button type="button" data-act="bay" data-v="waves">Waves</button>
+      <button type="button" data-act="bay" data-v="wind">Wind</button>
+    </div>
+    <div id="cardbody"></div>
+    <div class="cardfoot">
+      <div class="pager" id="pager" hidden>
+        <button type="button" data-act="step" data-v="-1" aria-label="Previous gauge">‹</button>
+        <span id="pos"></span>
+        <button type="button" data-act="step" data-v="1" aria-label="Next gauge">›</button>
+      </div>
+      <span id="cardlink"></span>
+    </div>
   </aside>
+</div>
+<div class="stops">
+  <nav class="course" id="course" aria-label="River or area"></nav>
+  <ul class="legend" id="legend" aria-label="Change over 24 hours"></ul>
+</div>
+<div class="body">
+  <section class="boxes" id="boxes" aria-label="Today in four answers"></section>
+  <section aria-labelledby="h-rivers">
+    <h2 id="h-rivers">River by river</h2>
+    <p class="intro">Choose a river to see each gauge. The map and seven-day card above follow your choice.</p>
+    <div id="riverlist"></div>
+  </section>
+  <section aria-labelledby="h-cso">
+    <h2 id="h-cso">Overflow notices, last 7 days</h2>
+    <div id="cso"></div>
+    <p class="advice"><a href="https://www.mwra.com/node/1127">MWRA</a> and the <a href="https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting">City of Cambridge</a> advise avoiding contact with water during rainstorms and for 48 hours afterwards.</p>
+  </section>
+  <footer>Public readings, never a safe or unsafe label. River readings are provisional, tide readings preliminary. Data: USGS, NOAA, MWRA, City of Cambridge.</footer>
+</div>
 </main>
+<noscript><p style="padding: 24px">This page needs JavaScript to show the readings.</p></noscript>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 'use strict';
-// Reads only files in data/ (relative paths, so the page works under any base path).
-const STALE_HOURS = 3;
-const HOUR = 3600e3;
+// Reads only files in data/ and assets/ (relative paths, so the page works under any base path).
 
-const UNIT_LABELS = {
-  'ft^3/s': 'ft³/s', 'degC': '°C', 'deg C': '°C', 'celsius': '°C', 'degree_Celsius': '°C',
-  'sec': 's', '0.001': 'PSU', // ERDDAP's CF unit for practical salinity
+const HOUR = 3600e3, DAY = 24 * HOUR;
+const OLD_AFTER = 3 * HOUR;          // a reading older than this never looks current
+const REFRESH = 10 * 60e3;           // re-read data/ while the page stays open
+const FT = 3.28084, MPH = 2.23694;
+const TZ = 'America/New_York';
+
+// Gauges on the harbor side of the dams: they follow the tide, so a 24-hour change mostly reflects the time of day.
+const TIDAL_GAUGES = new Set(['USGS-422206071033901', 'USGS-422340071043201']);
+const RIVERS = { charles: 'Charles', mystic: 'Mystic', neponset: 'Neponset', south: 'South Shore' };
+const WATERSHED = { 'Charles River': 'charles', 'Mystic River': 'mystic', 'Neponset River': 'neponset' };
+const AREAS = [['all', 'All rivers'], ...Object.entries(RIVERS), ['harbor', 'Harbor & bay']];
+const TIDE_PAGE = 'https://tidesandcurrents.noaa.gov/stationhome.html?id=8443970';
+const BUOY_PAGE = 'https://www.ndbc.noaa.gov/station_page.php?station=44013';
+const OPERATORS = [
+  { key: 'cso_mwra', operator: 'MWRA', short: 'MWRA', long: 'MWRA', the: 'MWRA', page: 'https://www.mwra.com/node/1127' },
+  { key: 'cso_cambridge', operator: 'City of Cambridge', short: 'Cambridge', long: 'City of Cambridge', the: 'the City of Cambridge', page: 'https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting' },
+];
+const RAMPS = {
+  sst: ['#d3e8e2', '#b0d5d0', '#86bcc0', '#5ea1ad', '#3b8598', '#1f6a80', '#0f4f63'],
+  chl: ['#e9f0cf', '#cfe0a8', '#aecb82', '#88b262', '#63954b', '#44783a', '#2c5b2c'],
 };
-const unitLabel = (u) => UNIT_LABELS[u] ?? u ?? '';
 
-async function getJson(path) {
-  try {
-    const res = await fetch(path, { cache: 'no-cache' });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch { return null; }
-}
+const $ = (id) => document.getElementById(id);
+const state = { area: 'all', sel: null, list: 'charles', sat: 'off', bay: 'tide', zoom: 1, ox: 0, oy: 0 };
+// Each file: undefined while loading, null if it failed to load.
+const files = {};
+let gauges = null, labels = {}, tide = null, buoy = null, cso = null;
 
-function ago(iso) {
-  if (!iso) return 'time unknown';
-  const mins = Math.round((Date.now() - Date.parse(iso)) / 60000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins} min ago`;
-  const h = Math.round(mins / 60);
-  if (h < 48) return `${h} h ago`;
-  return `${Math.round(h / 24)} days ago`;
-}
-const isStale = (iso) => !iso || Date.now() - Date.parse(iso) > STALE_HOURS * HOUR;
-const localTime = (iso) => iso ? new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '';
+// ---------- small helpers ----------
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Only http(s) links from data files are rendered.
 const safeUrl = (u) => (/^https?:\/\//i.test(u ?? '') ? u : null);
+const link = (url, text) => (safeUrl(url) ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text));
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const isOld = (iso) => !(Date.now() - Date.parse(iso) <= OLD_AFTER);
 
-function fmt(v) {
-  if (v === null || v === undefined || !Number.isFinite(v)) return '–';
-  const a = Math.abs(v);
-  const d = a >= 100 ? 0 : a >= 10 ? 1 : 2;
-  return v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: 0 });
+const ms = (t) => (typeof t === 'number' ? t : Date.parse(t));
+const fmtWith = (o) => {
+  const f = new Intl.DateTimeFormat('en-US', { timeZone: TZ, ...o });
+  return (t) => (Number.isFinite(ms(t)) ? f.format(ms(t)).replace(/\u202f/g, ' ') : 'time unknown');
+};
+const clock = fmtWith({ hour: 'numeric', minute: '2-digit' });
+const day = fmtWith({ month: 'short', day: 'numeric' });
+const longDay = fmtWith({ month: 'long', day: 'numeric' });
+const stamp = (t) => (Number.isFinite(ms(t)) ? `${day(t)}, ${clock(t)}` : 'time unknown');
+const when = (t) => (day(t) === day(Date.now()) ? clock(t) : stamp(t));
+const fullStamp = fmtWith({ weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const nyHour = fmtWith({ hour: '2-digit', hourCycle: 'h23' });
+const weekday = fmtWith({ weekday: 'short' });
+const dayNum = fmtWith({ day: 'numeric' });
+
+function range(from, to, fmt, sep) {
+  const a = fmt(from), b = fmt(to);
+  if (a === b) return a;
+  const [ma] = a.split(' '), [mb, db] = b.split(' ');
+  return a + sep + (ma === mb ? db : b);
+}
+function num(v) {
+  const a = Math.abs(v), d = a >= 100 ? 0 : a >= 10 ? 1 : 2;
+  return v.toLocaleString('en-US', { maximumFractionDigits: d });
+}
+function signed(v, digits) {
+  const s = Math.abs(v).toFixed(digits);
+  return (Number(s) === 0 ? '' : v > 0 ? '+' : '−') + s;
+}
+const minus = (s) => String(s).replace('-', '−');
+const fahrenheit = (c) => c * 9 / 5 + 32;
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+
+/** Replace an element's HTML only when it changed, keeping keyboard focus on the same control (data-k). */
+function setHTML(el, html) {
+  if (el._html === html) return;
+  const k = el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  el.innerHTML = html;
+  el._html = html;
+  if (k) [...el.querySelectorAll('[data-k]')].find((x) => x.dataset.k === k)?.focus({ preventScroll: true });
 }
 
-// ---- 7-day sparkline (inline SVG). Gaps in the hourly series break the line. ----
-function sparkline(hourly, unit, label) {
-  const vals = hourly?.values ?? [];
-  const nums = vals.filter((v) => v !== null && Number.isFinite(v));
-  if (nums.length < 2) return '<div class="when">No recent series available.</div>';
-  const W = 220, H = 40, P = 3;
-  const min = Math.min(...nums), max = Math.max(...nums);
-  const span = max - min || 1;
-  const y = (v) => H - P - ((v - min) / span) * (H - 2 * P);
-  // Span actually covered (a series may hold fewer than 7 days, e.g. tides building up history).
-  const firstI = vals.findIndex((v) => v !== null && Number.isFinite(v));
-  const firstT = Date.parse(hourly.start) + firstI * (hourly.step_minutes ?? 60) * 60000;
-  const spanDays = Math.max(1, Math.round(((vals.length - 1 - firstI) * (hourly.step_minutes ?? 60)) / 1440));
-  const start = new Date(firstT).toLocaleDateString([], { month: 'short', day: 'numeric' });
-  const x = (i) => P + ((i - firstI) / Math.max(1, vals.length - 1 - firstI)) * (W - 2 * P);
-  let d = '', pen = false, lastI = -1;
-  vals.forEach((v, i) => {
-    if (v === null || !Number.isFinite(v)) { pen = false; return; }
-    d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
-    pen = true; lastI = i;
-  });
-  const u = unitLabel(unit);
-  return `<svg width="${W}" height="${H + 14}" viewBox="0 0 ${W} ${H + 14}" role="img"
-      aria-label="${esc(label)}, last ${spanDays} days: low ${fmt(min)} ${esc(u)}, high ${fmt(max)} ${esc(u)}">
-    <line x1="${P}" x2="${W - P}" y1="${H - P}" y2="${H - P}" stroke="var(--border)" stroke-width="1"/>
-    <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${x(lastI).toFixed(1)}" cy="${y(vals[lastI]).toFixed(1)}" r="3" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
-    <text x="${P}" y="${H + 12}" font-size="10" fill="var(--text-2)">${esc(start)}</text>
-    <text x="${W - P}" y="${H + 12}" font-size="10" fill="var(--text-2)" text-anchor="end">${spanDays}-day range ${fmt(min)}–${fmt(max)} ${esc(u)}</text>
-  </svg>`;
+async function getJson(path) {
+  try {
+    const res = await fetch(path, { cache: 'no-cache', signal: AbortSignal.timeout?.(30e3) });
+    return res.ok ? await res.json() : null;
+  } catch { return null; }
 }
 
-// ---- River colour: 24-hour change. Blue = falling, violet = rising, grey = little change.
+// ---------- change classes ----------
 // Direction only; it says nothing about whether conditions are good or bad.
-const CHANGE_CLASSES = [
-  { key: 'fall2', label: 'Falling fast', glyph: '▼', dark: true },
-  { key: 'fall1', label: 'Falling', glyph: '▾' },
-  { key: 'flat', label: 'Little change', glyph: '•' },
-  { key: 'rise1', label: 'Rising', glyph: '▴' },
-  { key: 'rise2', label: 'Rising fast', glyph: '▲', dark: true },
-];
+
+const CLASSES = {
+  rise2: { label: 'Rising fast', glyph: '▲', fill: '#9a4418', ink: '#fff', dir: 1 },
+  rise1: { label: 'Rising', glyph: '▴', fill: '#e2a24a', ink: '#17333a', dir: 1 },
+  flat: { label: 'Little change', glyph: '•', fill: '#c4bcab', ink: '#17333a', dir: 0 },
+  fall1: { label: 'Falling', glyph: '▾', fill: '#6aa6b5', ink: '#17333a', dir: -1 },
+  fall2: { label: 'Falling fast', glyph: '▼', fill: '#0f4f63', ink: '#fff', dir: -1 },
+};
+const STALE = { label: 'Old reading', glyph: '?', fill: '#fbf6ec', ink: '#17333a', stale: true };
+
 function changeClass(basis) {
-  if (!basis || basis.change_24h === null || basis.change_24h === undefined) return null;
-  // Gage height: absolute feet (its datum is arbitrary, so % is meaningless).
-  // Discharge: percent change.
+  // Gage height: absolute feet (its datum is arbitrary, so % is meaningless). Discharge: percent change.
   const [small, big, v] = basis.parameter_code === '00065'
     ? [0.05, 0.5, basis.change_24h]
-    : [10, 50, basis.pct_change_24h ?? 0];
-  if (v <= -big) return CHANGE_CLASSES[0];
-  if (v <= -small) return CHANGE_CLASSES[1];
-  if (v < small) return CHANGE_CLASSES[2];
-  if (v < big) return CHANGE_CLASSES[3];
-  return CHANGE_CLASSES[4];
+    : [10, 50, basis.pct_change_24h ?? (basis.change_24h ? Math.sign(basis.change_24h) * Infinity : 0)]; // no % from a zero start
+  if (v <= -big) return CLASSES.fall2;
+  if (v <= -small) return CLASSES.fall1;
+  if (v < small) return CLASSES.flat;
+  if (v < big) return CLASSES.rise1;
+  return CLASSES.rise2;
 }
+const dot = (c) => `<span aria-hidden="true" class="dot${c.stale ? ' stale' : ''}" style="background:${c.fill};color:${c.ink}">${c.glyph}</span>`;
 
-function riverIcon(cls, stale) {
-  const bg = cls ? `var(--chg-${cls.key})` : 'var(--chg-none)';
-  return L.divIcon({
-    className: '', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12],
-    html: `<div class="mk${cls?.dark ? ' on-dark' : ''}${stale ? ' stale' : ''}" style="background:${bg}" aria-hidden="true">${cls ? cls.glyph : '?'}</div>`,
-  });
-}
-function squareIcon(kind, stale) {
-  return L.divIcon({
-    className: '', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12],
-    html: `<div class="mk sq ${kind}${stale ? ' stale' : ''}" aria-hidden="true">${kind === 'tide' ? '≈' : '◆'}</div>`,
-  });
-}
-const gapIcon = L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10], html: '<div class="mk gap" aria-hidden="true">!</div>' });
+// ---------- turning the data files into what the page shows ----------
 
-// ---- Popups ----
-function seriesRow(s) {
-  const stale = isStale(s.observed_at);
-  const u = unitLabel(s.unit);
-  const label = s.parameter_name + (s.sublocation ? ` (${s.sublocation})` : '');
-  const chg = s.change_24h === null || s.change_24h === undefined ? ''
-    : `<span class="chg"> · ${s.change_24h > 0 ? '+' : s.change_24h < 0 ? '−' : '±'}${fmt(Math.abs(s.change_24h))} ${esc(u)} in 24 h</span>`;
-  const src = safeUrl(s.source_url);
-  return `<div class="row">
-    <div>${esc(label)}</div>
-    <div><span class="val">${fmt(s.value)} ${esc(u)}</span>${stale ? `<span class="badge" title="Observed more than ${STALE_HOURS} hours ago">Stale</span>` : ''}${chg}</div>
-    <div class="when"><time datetime="${esc(s.observed_at)}" title="${esc(localTime(s.observed_at))}">${esc(ago(s.observed_at))}</time>${s.approval_status ? ` · ${esc(s.approval_status)}` : ''}${s.qualifier ? ` · qualifier: ${esc([].concat(s.qualifier).join(', '))}` : ''}</div>
-    ${sparkline(s.hourly, s.unit, label)}
-    <div class="src">Source: ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(s.source)}</a>` : esc(s.source)} · fetched ${esc(ago(s.fetched_at))}</div>
-  </div>`;
-}
-
-function stationPopup(st) {
-  const page = safeUrl(st.page_url);
-  const notices = (st.notices ?? []).map((n) => `<div class="row"><b>Notice from ${esc(n.source)}:</b> “${esc(n.text)}” ${safeUrl(n.source_url) ? `<a href="${esc(n.source_url)}" target="_blank" rel="noopener">source</a>` : ''}</div>`).join('');
-  return `<div class="pop">
-    <h3>${esc(st.name)}</h3>
-    <div class="sub">${esc(st.subtitle ?? '')}${page ? ` · <a href="${esc(page)}" target="_blank" rel="noopener">station page</a>` : ''}</div>
-    ${notices}
-    ${(st.series ?? []).map(seriesRow).join('')}
-  </div>`;
-}
-
-function addStation(layer, st, icon, extraLabel) {
-  const latest = (st.series ?? []).map((s) => s.observed_at).filter(Boolean).sort().at(-1);
-  const stale = isStale(latest);
-  const m = L.marker([st.lat, st.lon], {
-    icon: icon(stale), keyboard: true,
-    title: `${st.name}${extraLabel ? `, ${extraLabel}` : ''}${stale ? ', stale' : ''}`,
-    alt: st.name,
-  }).bindPopup(() => stationPopup(st), { maxWidth: 280, maxHeight: Math.min(420, Math.round(window.innerHeight * 0.6)), autoPanPadding: [16, 16] });
-  // Hover preview: latest values only. The popup (click/Enter) still has the sparklines and sources.
-  m.bindTooltip(() => stationTooltip(st, stale), { direction: 'top', offset: [0, -12], opacity: 1 });
-  m.on('popupopen', () => m.closeTooltip());
-  m.addTo(layer);
-  return m;
-}
-
-function stationTooltip(st, stale) {
-  const rows = (st.series ?? []).filter((s) => Number.isFinite(s.value)).slice(0, 2).map((s) => {
-    const u = unitLabel(s.unit);
-    const chg = Number.isFinite(s.change_24h) && s.change_24h !== 0
-      ? ` <span class="tt-chg">${s.change_24h > 0 ? '+' : '−'}${fmt(Math.abs(s.change_24h))} ${esc(u)} in 24 h</span>` : '';
-    return `<div>${esc(s.parameter_name)}: <b>${fmt(s.value)} ${esc(u)}</b>${chg}</div>`;
-  }).join('');
-  return `<div class="tt"><b>${esc(st.name)}</b>${stale ? ' <span class="badge">Stale</span>' : ''}${rows}</div>`;
-}
-
-// ---- Load and render ----
-const map = L.map('map', { zoomControl: true, keyboard: true }).setView([42.33, -71.08], 10);
-// Basemap follows the page theme: muted CARTO tiles in light and dark, so the data markers
-// are the most colourful thing on the map. (data-theme on <html> overrides the OS setting.)
-const BASEMAP_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
-const BASEMAPS = {
-  light: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-};
-const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-const wantsDark = () => {
-  const t = document.documentElement.dataset.theme;
-  return t ? t === 'dark' : darkQuery.matches;
-};
-let baseLayer = null;
-function setBasemap() {
-  if (baseLayer) map.removeLayer(baseLayer);
-  baseLayer = L.tileLayer(BASEMAPS[wantsDark() ? 'dark' : 'light'], {
-    maxZoom: 19, subdomains: 'abcd', attribution: BASEMAP_ATTR,
-  }).addTo(map);
-  baseLayer.bringToBack();
-}
-setBasemap();
-darkQuery.addEventListener('change', setBasemap);
-map.attributionControl.addAttribution('Data: USGS, NOAA, NERACOOS, US EPA, MWRA, City of Cambridge · Contains modified Copernicus Sentinel data');
-
-const layers = {
-  rivers: L.layerGroup(),
-  tides: L.layerGroup(),
-  buoys: L.layerGroup(),
-  cso: L.layerGroup(),
-  gaps: L.layerGroup(),
-};
-
-function renderRivers(geo) {
-  for (const f of geo?.features ?? []) {
-    const p = f.properties;
-    const [lon, lat] = f.geometry.coordinates;
-    const cls = changeClass(p.color_basis);
-    addStation(layers.rivers, {
-      name: p.name, lat, lon, page_url: p.page_url,
-      subtitle: `${p.watershed ?? ''} · ${p.id}`,
-      series: p.series,
-    }, (stale) => riverIcon(cls, stale), cls ? cls.label.toLowerCase() : 'no 24-hour change');
-  }
-}
-
-// tides.json and buoys.json: { stations: [{ id, name, lat, lon, page_url, series: [...], notices: [...] }] }
-function renderPointStations(doc, layer, kind) {
-  for (const st of doc?.stations ?? []) {
-    addStation(layer, { ...st, subtitle: st.subtitle ?? st.id }, (stale) => squareIcon(kind, stale), kind);
-  }
-}
-
-// ---- Sewage overflow (CSO) notices: scraped HTML, so every field shows its source text. ----
-const csoIcon = L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10], html: '<div class="mk cso" aria-hidden="true"></div>' });
-// Notice times are shown in Boston time, matching the source pages' wording.
-const fmtTime = (iso) => iso ? new Date(iso).toLocaleString([], { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET' : '–';
-function csoNoticesHtml(doc) {
-  return (doc?.notices ?? []).map((n) => `<p class="intro">${esc(n.source)} says: <q>${esc(n.text)}</q>
-    ${safeUrl(n.source_url) ? `<a href="${esc(n.source_url)}" target="_blank" rel="noopener">source</a>` : ''}</p>`).join('');
-}
-function csoEventHtml(e) {
-  const rows = (e.fields ?? []).map((f) => {
-    const parsed = f.parsed === null || f.parsed === undefined || String(f.parsed) === f.source_text ? ''
-      : `<div class="parsed">read as: ${esc(/^\d{4}-\d\d-\d\dT/.test(f.parsed) ? fmtTime(f.parsed) : f.parsed)}</div>`;
-    return `<tr><th scope="row">${esc(f.label)}</th><td>“${esc(f.source_text)}”${parsed}</td></tr>`;
-  }).join('');
-  const src = safeUrl(e.source_url);
-  return `<div class="row"><div><b>${esc(e.operator)}</b> · ${esc(fmtTime(e.start))} to ${esc(fmtTime(e.stop))}
-    <span class="when">(ended ${esc(ago(e.observed_at))})</span></div>
-    ${e.date_note ? `<div>Source note: <q>${esc(e.date_note)}</q></div>` : ''}
-    <table class="fields">${rows}</table>
-    <div class="src">Source: ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(e.source)}</a>` : esc(e.source)} · fetched ${esc(ago(e.fetched_at))}${e.position_source ? ` · position from ${esc(e.position_source)}` : ''}</div></div>`;
-}
-function renderCso(doc) {
-  const list = document.getElementById('cso-list');
-  document.getElementById('cso-notices').innerHTML = csoNoticesHtml(doc);
-  if (!doc) { list.innerHTML = '<li>Not yet available.</li>'; return; }
-  const events = doc.events ?? [];
-  list.innerHTML = events.length ? events.map((e) => `<li><span class="tag">${esc(e.operator)}</span><b>${esc(e.outfall_name)}</b>
-      <div>${esc(fmtTime(e.start))} to ${esc(fmtTime(e.stop))} · as written: “${esc((e.fields.find((f) => /^volume \(/i.test(f.label)) ?? {}).source_text ?? '')}”</div>
-      ${e.date_note ? `<div>Source note: <q>${esc(e.date_note)}</q></div>` : ''}
-      ${safeUrl(e.source_url) ? `<a href="${esc(e.source_url)}" target="_blank" rel="noopener">${esc(e.source)}</a>` : ''}</li>`).join('')
-    : '<li>No notices in the last 7 days.</li>';
-  const byOutfall = new Map();
-  for (const e of events) {
-    if (!Number.isFinite(e.lat) || !Number.isFinite(e.lon)) continue;
-    const k = e.outfall_id ?? e.outfall_name;
-    if (!byOutfall.has(k)) byOutfall.set(k, []);
-    byOutfall.get(k).push(e);
-  }
-  for (const evs of byOutfall.values()) {
-    const e0 = evs[0];
-    L.marker([e0.lat, e0.lon], { icon: csoIcon, keyboard: true, title: `Sewage overflow notice: ${e0.outfall_name}`, alt: e0.outfall_name })
-      .bindPopup(() => `<div class="pop"><h3>${esc(e0.outfall_name)}</h3>
-        <div class="sub">${evs.length} notice${evs.length === 1 ? '' : 's'} in the last 7 days</div>
-        ${csoNoticesHtml({ notices: (doc.notices ?? []).filter((n) => n.source === e0.source) })}
-        ${evs.map(csoEventHtml).join('')}</div>`, { maxWidth: 320, maxHeight: Math.min(420, Math.round(window.innerHeight * 0.6)), autoPanPadding: [16, 16] })
-      .addTo(layers.cso);
-  }
-}
-
-function renderGaps(doc) {
-  const list = document.getElementById('gaps-list');
-  const gaps = doc?.gaps ?? [];
-  document.getElementById('gaps-toggle').textContent = `Data gaps (${gaps.length})`;
-  if (!doc) { list.innerHTML = '<li>Gap list not available.</li>'; return; }
-  if (!gaps.length) { list.innerHTML = '<li>No gaps recorded.</li>'; return; }
-  // Map markers first, so each list entry can point at its marker.
-  const gapMarkers = gaps.map((g) => {
-    if (!Number.isFinite(g.lat) || !Number.isFinite(g.lon)) return null;
-    return L.marker([g.lat, g.lon], { icon: gapIcon, keyboard: true, title: `Data gap: ${g.area}`, alt: `Data gap: ${g.area}` })
-      .bindPopup(`<div class="pop"><h3>${esc(g.area)}</h3><div class="sub">Data gap · ${esc(g.layer)}</div>
-        <div class="row">Missing: ${esc(g.missing)}<br>Why: ${esc(g.reason)}${g.last_observed_at ? `<br>Last observation: ${esc(new Date(g.last_observed_at).toLocaleDateString())}` : ''}</div>
-        ${safeUrl(g.source_url) ? `<div class="src"><a href="${esc(g.source_url)}" target="_blank" rel="noopener">${esc(g.source ?? 'source')}</a></div>` : ''}</div>`)
-      .addTo(layers.gaps);
-  });
-
-  // Grouped by layer, each gap collapsed to one line (name + last reading); details on expand.
-  const ORDER = ['rivers', 'tides', 'buoys'];
-  const groups = new Map();
-  gaps.forEach((g, i) => {
-    const k = g.layer ?? 'other';
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push([g, i]);
-  });
-  const keys = [...groups.keys()].sort((a, b) => ((ORDER.indexOf(a) + 1) || 99) - ((ORDER.indexOf(b) + 1) || 99));
-  const shortDate = (iso) => new Date(iso).toLocaleDateString([], { month: 'short', day: 'numeric' });
-  list.innerHTML = keys.map((k) => `<li><details class="gap-group" open>
-    <summary>${esc(k.charAt(0).toUpperCase() + k.slice(1))} (${groups.get(k).length})</summary>
-    ${groups.get(k).map(([g, i]) => {
-      const src = safeUrl(g.source_url);
-      const seasonal = /seasonal|off-?line for the season/i.test(g.reason ?? '');
-      const meta = [g.last_observed_at ? `last reading ${shortDate(g.last_observed_at)}` : 'no reading found', seasonal ? 'seasonal' : null].filter(Boolean).join(' · ');
-      return `<details class="gap"><summary><b>${esc(g.area)}</b><span class="gap-meta">${esc(meta)}</span></summary>
-        <div class="gap-body">
-          <div>Missing: ${esc(g.missing)}</div>
-          <div>Why: ${esc(g.reason)}</div>
-          <div>${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(g.source ?? 'source')}</a>` : ''}${gapMarkers[i] ? `${src ? ' · ' : ''}<button type="button" class="locate" data-gap="${i}">Show on map</button>` : ''}</div>
-        </div></details>`;
-    }).join('')}
-  </details></li>`).join('');
-  list.onclick = (e) => {
-    const b = e.target.closest('button[data-gap]');
-    const m = b && gapMarkers[Number(b.dataset.gap)];
-    if (!m) return;
-    if (!map.hasLayer(layers.gaps)) layers.gaps.addTo(map); // layer may be switched off
-    map.setView(m.getLatLng(), Math.max(map.getZoom(), 12));
-    m.openPopup();
-  };
-}
-
-// "Sources" are the feeds we poll; "stations with no recent data" are individual gauges or
-// buoys inside those feeds. They are different counts, so the header says which is which.
-function renderStatus(status, gapCount = 0) {
-  const up = document.getElementById('updated');
-  const src = document.getElementById('sources');
-  if (!status) { up.textContent = 'Updated: unknown (status.json missing)'; return; }
-  up.innerHTML = status.updated_at
-    ? `Updated <time datetime="${esc(status.updated_at)}" title="${esc(localTime(status.updated_at))}">${esc(ago(status.updated_at))}</time>`
-    : 'Updated: never';
-  const all = Object.values(status.sources ?? {});
-  const live = all.filter((s) => s.state === 'ok' || s.state === 'partial');
-  const down = all.filter((s) => s.state !== 'ok' && s.state !== 'partial');
-  const parts = [`${live.length} of ${all.length} sources reporting`];
-  if (down.length) parts.push(`${down.length} source${down.length === 1 ? '' : 's'} down`);
-  if (gapCount) parts.push(`${gapCount} station${gapCount === 1 ? '' : 's'} with no recent data`);
-  src.textContent = parts.join(' · ');
-  src.title = all.map((s) => `${s.label}: ${s.state}${s.error ? ` (${s.error})` : ''}`).join('\n');
-}
-
-// ---- Summary strip. Facts only (counts, latest readings, notice counts): no safe/unsafe verdicts. ----
-function lastTwoValues(hourly) {
+function readGauges(doc) {
+  if (!Array.isArray(doc?.features)) return null;
   const out = [];
-  const vals = hourly?.values ?? [];
-  for (let i = vals.length - 1; i >= 0 && out.length < 2; i--) {
-    if (vals[i] !== null && Number.isFinite(vals[i])) out.push(vals[i]);
+  for (const f of doc.features) {
+    const p = f.properties ?? {}, basis = p.color_basis, [lon, lat] = f.geometry?.coordinates ?? [];
+    if (TIDAL_GAUGES.has(p.id) || !isNum(basis?.change_24h) || !isNum(lon) || !isNum(lat)) continue;
+    const all = p.series ?? [];
+    const first = (code) => all.find((s) => s.parameter_code === code && isNum(s.value));
+    // The series the 24-hour change was measured on, so the big number and the change always belong together.
+    const main = all.find((s) => s.parameter_code === basis.parameter_code && isNum(s.change_24h) && isNum(s.value)) ?? first(basis.parameter_code);
+    if (!main) continue;
+    const isHeight = basis.parameter_code === '00065';
+    const change = isHeight ? `${signed(basis.change_24h, 2)} ft`
+      : isNum(basis.pct_change_24h) ? `${signed(basis.pct_change_24h, 0)}%` : `${signed(basis.change_24h, 1)} ft³/s`;
+    out.push({
+      id: p.id, name: labels.gauges?.[p.id] ?? p.name ?? p.id, river: WATERSHED[p.watershed] ?? 'south',
+      lon, lat, url: p.page_url, main, isHeight, change, trend: changeClass(basis),
+      flow: isHeight ? first('00060') : null, temp: first('00010'),
+      get old() { return isOld(main.observed_at); },
+      get cls() { return this.old ? STALE : this.trend; },
+      get short() { return this.old ? `last read ${stamp(main.observed_at)}` : isHeight ? change : `flow ${change}`; },
+    });
   }
-  return out; // [latest, one hour earlier]
-}
-const chip = (label, value, sub, stale) => `<div class="chip"><div class="chip-label">${esc(label)}</div>
-  <div class="chip-value">${value}${stale ? '<span class="badge" title="Newest reading is more than 3 hours old">Stale</span>' : ''}</div>
-  <div class="chip-sub">${sub}</div></div>`;
-
-function renderSummary({ rivers, tides, buoys, cso }) {
-  const chips = [];
-
-  const feats = rivers?.features ?? [];
-  if (feats.length) {
-    const n = { fall: 0, rise: 0, flat: 0, none: 0 };
-    for (const f of feats) {
-      const c = changeClass(f.properties.color_basis);
-      if (!c) n.none++;
-      else if (c.key.startsWith('fall')) n.fall++;
-      else if (c.key.startsWith('rise')) n.rise++;
-      else n.flat++;
-    }
-    const rest = [n.rise && `${n.rise} rising`, n.flat && `${n.flat} little change`, n.none && `${n.none} no comparison`].filter(Boolean);
-    chips.push(chip('River gauges, 24 h change', `${n.fall} of ${feats.length} falling`, esc(rest.join(' · ') || 'all gauges falling')));
-  }
-
-  const tideSeries = tides?.stations?.[0]?.series?.find((s) => s.key === 'water_level');
-  if (tideSeries && Number.isFinite(tideSeries.value)) {
-    const [now, before] = lastTwoValues(tideSeries.hourly);
-    const trend = before === undefined || Math.abs(now - before) < 0.05 ? 'near steady' : now > before ? 'rising' : 'falling';
-    chips.push(chip('Boston tide', `${fmt(tideSeries.value)} m <span class="chip-sub">(${fmt(tideSeries.value * 3.28084)} ft)</span>`,
-      `above MLLW · ${trend} · ${esc(ago(tideSeries.observed_at))}`, isStale(tideSeries.observed_at)));
-  }
-
-  const sst = (buoys?.stations ?? []).flatMap((st) => (st.series ?? []).map((s) => ({ st, s })))
-    .find(({ s }) => /sea surface temp/i.test(s.parameter_name ?? '') && Number.isFinite(s.value));
-  if (sst) {
-    chips.push(chip('Bay water temperature', `${fmt(sst.s.value)} ${esc(unitLabel(sst.s.unit))}`,
-      `${esc(sst.st.name)} · ${esc(ago(sst.s.observed_at))}`, isStale(sst.s.observed_at)));
-  }
-
-  if (cso) {
-    const count = cso.events?.length ?? 0;
-    chips.push(chip('Sewage overflow notices', `${count} notice${count === 1 ? '' : 's'}`,
-      `posted by MWRA and Cambridge, last ${esc(cso.window_days ?? 7)} days`));
-  }
-
-  document.getElementById('summary').innerHTML = chips.join('');
+  const order = Object.keys(RIVERS);
+  return out.sort((a, b) => order.indexOf(a.river) - order.indexOf(b.river) || (a.name < b.name ? -1 : 1));
 }
 
-// ---- Satellite grid cells (EXPERIMENTAL). Off by default; one-hue ramps, magnitude only. ----
-const SST_RAMP = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
-const CHL_RAMP = ['#e3f4e8', '#b9e3c6', '#86cb9c', '#52ad72', '#2f8f55', '#18703f', '#0b502b'];
-const satLayers = { sst: null, chlorophyll: null };
-const satRanges = {};
-map.createPane('satellite');
-map.getPane('satellite').style.zIndex = 350; // under markers and popups
-function rampColor(ramp, t) { return ramp[Math.max(0, Math.min(ramp.length - 1, Math.floor(t * ramp.length)))]; }
-function satPopup(doc, p) {
-  const u = unitLabel(p.unit === 'degree_C' ? 'degC' : p.unit === 'mg m^-3' ? 'mg/m³' : p.unit);
-  const cmp = doc.buoy_comparison && doc.buoy_comparison.satellite_cell_value !== undefined ? doc.buoy_comparison : null;
-  const stale = isStale(p.observed_at);
-  return `<div class="pop"><h3>${esc(doc.label)}</h3>
-    <div class="sub"><span class="badge">Experimental</span> Grid cell centred ${esc(p.cell_center?.[1])}, ${esc(p.cell_center?.[0])}</div>
-    <div class="row"><span class="val">${fmt(p.value)} ${esc(u)}</span>${stale ? `<span class="badge" title="Daily satellite product; observed more than ${STALE_HOURS} hours ago">Stale</span>` : ''}
-      <div class="when">Satellite day ${esc(p.observed_at.slice(0, 10))} (${esc(ago(p.observed_at))})</div></div>
-    ${cmp ? `<div class="row">Same day at buoy NDBC 44013: buoy daily mean ${cmp.buoy_daily_mean.toFixed(2)} °C, satellite cell ${cmp.satellite_cell_value.toFixed(2)} °C (difference ${cmp.satellite_minus_buoy > 0 ? '+' : ''}${cmp.satellite_minus_buoy.toFixed(2)} °C). ${esc(cmp.note)}</div>` : ''}
-    <div class="row">${esc(doc.notes)}</div>
-    <div class="src">Source: ${safeUrl(doc.dataset_info) ? `<a href="${esc(doc.dataset_info)}" target="_blank" rel="noopener">${esc(p.source)}</a>` : esc(p.source)} · fetched ${esc(ago(p.fetched_at))}</div></div>`;
+const values = (s) => (Array.isArray(s?.hourly?.values) ? s.hourly.values : []);
+const pointsOf = (s, k = 1) => {
+  const t0 = Date.parse(s?.hourly?.start), step = (s?.hourly?.step_minutes ?? 60) * 60e3;
+  return values(s).map((v, i) => [t0 + i * step, isNum(v) ? v * k : null]);
+};
+
+function readTide(doc) {
+  const st = doc?.stations?.[0], s = st?.series?.find((x) => x.key === 'water_level');
+  if (!isNum(s?.value)) return null;
+  const pred = st.series.find((x) => x.key === 'prediction');
+  const seen = pointsOf(s), last = seen.findLastIndex(([, v]) => v !== null);
+  let dir = null, diff = null;
+  if (last > 0 && seen[last - 1][1] !== null) {
+    const d = seen[last][1] - seen[last - 1][1];
+    dir = Math.abs(d) < 0.05 ? 'near steady' : d > 0 ? 'rising' : 'falling';
+  }
+  if (last >= 0) {
+    const p = pointsOf(pred).find(([t]) => t === seen[last][0]); // the same hour in both series
+    if (p && p[1] !== null) diff = (seen[last][1] - p[1]) * FT;
+  }
+  return { lon: st.lon, lat: st.lat, url: st.page_url, s, pred, dir, diff, at: s.observed_at, text: `${minus((s.value * FT).toFixed(1))} ft`, get old() { return isOld(s.observed_at); } };
 }
-function renderSatellite(key, doc) {
-  if (!doc?.features?.length) return null;
-  const vals = doc.features.map((f) => f.properties.value);
-  const isChl = key === 'chlorophyll';
-  // SST: linear over the day's range. Chlorophyll: log10 scale from 0.1 to 100 mg/m³.
-  const lo = isChl ? -1 : Math.min(...vals), hi = isChl ? 2 : Math.max(...vals);
-  satRanges[key] = { lo: isChl ? 0.1 : lo, hi: isChl ? 100 : hi, date: doc.observed_at.slice(0, 10) };
-  const t = (v) => (isChl ? (Math.log10(Math.max(v, 0.1)) - lo) : (v - lo)) / ((hi - lo) || 1);
-  return L.geoJSON(doc, {
-    pane: 'satellite',
-    style: (f) => ({ stroke: false, fillOpacity: 0.65, fillColor: rampColor(isChl ? CHL_RAMP : SST_RAMP, t(f.properties.value)) }),
-    onEachFeature: (f, lyr) => lyr.bindPopup(() => satPopup(doc, f.properties), { maxWidth: 300 }),
+
+function readBuoy(doc) {
+  const st = doc?.stations?.find((x) => x.id === 'NDBC-44013');
+  if (!st) return null;
+  const pick = (key, show) => {
+    const s = st.series?.find((x) => x.key === key);
+    return isNum(s?.value) ? { s, at: s.observed_at, text: show(s.value), get old() { return isOld(s.observed_at); } } : null;
+  };
+  const b = {
+    lon: st.lon, lat: st.lat, url: st.page_url,
+    temp: pick('WTMP', (v) => `${Math.round(fahrenheit(v))} °F`),
+    wave: pick('WVHT', (v) => `${(v * FT).toFixed(1)} ft`),
+    period: pick('DPD', (v) => `${Math.round(v)}`),
+    wind: pick('WSPD', (v) => `${Math.round(v * MPH)} mph`),
+    gust: pick('GST', (v) => `${Math.round(v * MPH)}`),
+  };
+  return b.temp || b.wave || b.wind ? b : null;
+}
+
+function readCso(doc, status) {
+  // If nothing at all has updated for a day, the fetchers have stopped: treat "ok" as unknown.
+  const running = Date.now() - Date.parse(status?.updated_at) < DAY;
+  const ops = OPERATORS.map((o) => ({ ...o, ok: Boolean(doc && running && status?.sources?.[o.key]?.state === 'ok') }));
+  if (!Array.isArray(doc?.events)) return { failed: true, ops, events: [] };
+  const field = (e, label) => String(e.fields?.find((f) => f.label === label)?.source_text ?? '').trim();
+  const at = (e) => Date.parse(e.start ?? e.observed_at);
+  const events = doc.events
+    .filter((e) => !(Date.now() - at(e) > (doc.window_days ?? 7) * DAY))
+    .sort((a, b) => (at(a) || 0) - (at(b) || 0))
+    .map((e, i) => {
+      const place = labels.outfalls?.[e.outfall_id] || field(e, 'Outfall Location').split(',')[0].trim() || e.outfall_name || 'Outfall';
+      const facility = String(e.outfall_name ?? '').replace(/^[A-Z]{3}\w+:\s*/, '')
+        .replace(/\s*CSO (Storage and )?Treatment Facility Outfall/i, '').replace(/ discharge\)/, ')').trim();
+      const area = field(e, 'Potentially Affected Area');
+      return {
+        n: i + 1, op: e.operator, place, area: area.replace(/^Boston\s*-\s*/, '').replace(/\s*-\s*/, ', '),
+        detail: [e.operator === 'MWRA' ? facility : e.operator, e.outfall_id].filter(Boolean).join(', '),
+        note: e.date_note, mystic: /mystic/i.test(area),
+        lon: isNum(e.lon) && isNum(e.lat) ? e.lon : null, lat: e.lat,
+        from: e.start ?? e.observed_at, to: e.stop ?? e.start ?? e.observed_at,
+        start: e.start ? stamp(e.start) : [field(e, 'Event Date'), field(e, 'Start Time')].filter(Boolean).join(', ') || 'Not listed',
+        stop: e.stop ? stamp(e.stop) : field(e, 'Stop Time') || 'Not listed',
+        lasted: field(e, 'Duration') || 'Not listed', volume: field(e, 'Volume (million gallons)'),
+      };
+    });
+  return { ops, events };
+}
+const spanOf = (ev, fmt, sep) => range(Math.min(...ev.map((e) => Date.parse(e.from))), Math.max(...ev.map((e) => Date.parse(e.to))), fmt, sep);
+
+function digest() {
+  labels = files.labels ?? {};
+  gauges = readGauges(files.rivers);
+  tide = readTide(files.tides);
+  buoy = readBuoy(files.buoys);
+  cso = files.cso === undefined || files.status === undefined ? null : readCso(files.cso, files.status);
+}
+
+const inRiver = (r) => (gauges ?? []).filter((g) => g.river === r);
+const inArea = () => (state.area in RIVERS ? inRiver(state.area) : gauges ?? []);
+const defaultOf = (r) => inRiver(r).find((g) => g.id === labels.default_gauge?.[r]) ?? inRiver(r)[0];
+function selected() {
+  const pool = inArea();
+  return pool.find((g) => g.id === state.sel) ?? defaultOf(state.area in RIVERS ? state.area : state.list) ?? pool[0] ?? null;
+}
+function tally(gs) {
+  const now = gs.filter((g) => !g.old), n = (d) => now.filter((g) => g.trend.dir === d).length;
+  return { n: now.length, old: gs.length - now.length, up: n(1), down: n(-1), same: n(0) };
+}
+
+// ---------- 7-day chart ----------
+
+/** lines: [{ pts: [[ms, value|null]], cls }]. The first line sets the time span. */
+function chart(lines, caption, { zero = false } = {}) {
+  const main = lines[0].pts, a = main.findIndex(([, v]) => v !== null), b = main.findLastIndex(([, v]) => v !== null);
+  if (b <= a) return `<figure><figcaption>Not enough recent readings to draw a chart.</figcaption></figure>`;
+  const t0 = main[a][0], t1 = main[b][0];
+  lines = lines.map((l) => ({ ...l, pts: l.pts.filter(([t]) => t >= t0 && t <= t1) }));
+  const all = lines.flatMap((l) => l.pts.map(([, v]) => v)).filter((v) => v !== null);
+  const lo = zero ? 0 : Math.min(...all), hi = Math.max(...all), span = hi - lo || 1;
+  const x = (t) => (t - t0) / (t1 - t0) * 1000, y = (v) => 144 - (v - lo) / span * 138;
+  const path = (pts) => {
+    let d = '', pen = false;
+    pts.forEach(([t, v], i) => {
+      if (v === null) { pen = false; return; }
+      const p = `${x(t).toFixed(0)},${y(v).toFixed(1)}`;
+      d += `${pen ? 'L' : 'M'}${p}`;
+      if (!pen && (pts[i + 1]?.[1] ?? null) === null) d += `L${p}`; // a lone reading still shows as a dot
+      pen = true;
+    });
+    return d;
+  };
+  const days = [];
+  for (let t = Math.ceil(t0 / HOUR) * HOUR; t <= t1; t += HOUR) if (nyHour(t).startsWith('00')) days.push([t, x(t) / 10]);
+  // Labels: thin out until they fit, counting back from the latest day.
+  const width = Math.max(200, $('cardbody').clientWidth), gap = days.length > 1 ? (days[1][1] - days[0][1]) / 100 * width : width;
+  const every = Math.max(1, Math.ceil(48 / gap)), fits = days.filter(([, p]) => p / 100 * width + 44 < width + 20);
+  const named = fits.filter((_, i) => (fits.length - 1 - i) % every === 0);
+  const [low, high] = [Math.min, Math.max].map((f) => f(...lines[0].pts.map(([, v]) => v).filter((v) => v !== null)));
+  const text = caption({ low, high, top: hi, span: spanText(t0, t1) });
+  return `<figure><figcaption>${esc(text)}</figcaption><div class="plot">${days.map(([, p]) => `<i style="left:${p.toFixed(2)}%"></i>`).join('')}
+    <svg viewBox="0 0 1000 150" preserveAspectRatio="none" role="img" aria-label="${esc(text)}">${lines.slice().reverse().map((l) => `<path class="${l.cls}" d="${path(l.pts)}"/>`).join('')}</svg></div>
+    <div class="days" aria-hidden="true">${named.map(([t, p]) => `<span style="left:${p.toFixed(2)}%">${weekday(t)} ${dayNum(t)}</span>`).join('')}</div></figure>`;
+}
+function spanText(t0, t1) {
+  const n = (t1 - t0) / DAY, len = n >= 6.9 ? '7 days' : n >= 1.5 ? `${Math.round(n)} days` : plural(Math.max(1, Math.round(n * 24)), 'hour');
+  return Date.now() - t1 > OLD_AFTER + HOUR ? `${len} to ${day(t1)}` : `last ${len}`;
+}
+
+// ---------- the 7-day card ----------
+
+const rowHtml = (k, v, note) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${note ? ` <small>${esc(note)}</small>` : ''}</dd></div>`;
+
+function renderCard() {
+  const harbor = state.area === 'harbor';
+  const c = harbor ? harborCard() : riverCard();
+  setHTML($('cardhead'), `<div class="kind">${dot(c.cls)}<p class="eyebrow">${esc(c.eyebrow)}</p></div><h2>${esc(c.title)}</h2>`
+    + (c.big ? `<p class="reading"><b>${esc(c.big)}</b><span class="${c.old ? 'old' : ''}">${esc(c.note)}</span></p>` : `<p class="reading"><span>${esc(c.note)}</span></p>`));
+  setHTML($('cardbody'), (c.chart ?? '') + (c.rows?.length ? `<dl>${c.rows.join('')}</dl>` : ''));
+  setHTML($('cardlink'), c.url ? link(c.url, c.link) : '');
+  $('bays').hidden = !harbor;
+  for (const b of $('bays').children) b.setAttribute('aria-pressed', b.dataset.v === state.bay);
+  $('pager').hidden = harbor || !c.pos;
+  $('pos').textContent = c.pos ?? '';
+}
+
+function riverCard() {
+  const g = selected();
+  if (!g) {
+    return { cls: STALE, eyebrow: 'River gauges', title: files.rivers === undefined ? 'Loading the latest readings…' : files.rivers ? 'No comparable readings' : 'River readings couldn’t load',
+      note: files.rivers === undefined ? '' : files.rivers ? 'No gauge here has a 24-hour comparison right now.' : 'Reload the page to try again.' };
+  }
+  const rows = [], pool = inArea();
+  const extra = (k, s, text) => {
+    if (!s) return;
+    const late = isOld(s.observed_at) && Math.abs(Date.parse(s.observed_at) - Date.parse(g.main.observed_at)) > 30 * 60e3;
+    rows.push(rowHtml(k, text, late ? `last read ${when(s.observed_at)}` : ''));
+  };
+  if (g.flow) extra('Flow', g.flow, `${num(g.flow.value)} ft³/s`);
+  if (g.temp) extra('Water temperature', g.temp, `${Math.round(fahrenheit(g.temp.value))} °F`);
+  if (g.river === 'mystic' && cso && !cso.failed) {
+    const ev = cso.events.filter((e) => e.mystic), sure = cso.ops.every((o) => o.ok);
+    const text = ev.length ? `${sure ? '' : 'at least '}${ev.length}, ${spanOf(ev, day, '–')}` : sure ? 'none in 7 days' : 'not known';
+    rows.push(rowHtml('Overflow notices on the Mystic', text));
+  }
+  const unit = g.isHeight ? 'ft' : 'ft³/s', show = (v) => minus(g.isHeight ? v.toFixed(2) : num(v));
+  return {
+    cls: g.cls, eyebrow: g.cls.label, title: g.name, old: g.old,
+    big: `${show(g.main.value)} ${unit}`, note: g.old ? `Last read ${stamp(g.main.observed_at)}` : `${g.change} since yesterday`,
+    chart: chart([{ pts: pointsOf(g.main), cls: 'solid' }], ({ low, high, span }) => `${g.isHeight ? 'Water height' : 'Flow'}, ${span}. Low ${show(low)} ${unit}, high ${show(high)} ${unit}`),
+    rows, url: g.url, link: 'USGS station page', pos: `Gauge ${pool.indexOf(g) + 1} of ${pool.length}`,
+  };
+}
+
+function harborCard() {
+  const cls = { fill: '#14647a', ink: '#fbf6ec', glyph: state.bay === 'tide' ? '≈' : '◆' };
+  const timed = (k, r, text) => (r ? rowHtml(k, text ?? r.text, r.old ? `last read ${stamp(r.at)}` : clock(r.at)) : '');
+  const offshore = [timed('Waves offshore', buoy?.wave), timed('Wind offshore', buoy?.wind, buoy?.wind && buoy.wind.text + (buoy.gust ? `, gusts ${buoy.gust.text}` : ''))];
+  const water = timed('Water offshore', buoy?.temp);
+  const base = { title: 'Harbor and bay', cls };
+  const none = (file, what) => (files[file] === undefined ? 'Loading…' : files[file] ? `No recent ${what}.` : `The ${what} couldn’t load. Reload the page to try again.`);
+
+  if (state.bay === 'tide') {
+    const head = { ...base, eyebrow: 'Boston Harbor tide', url: tide?.url ?? TIDE_PAGE, link: 'NOAA station page' };
+    if (!tide) return { ...head, note: none('tides', 'tide readings'), rows: offshore.filter(Boolean) };
+    const gap = tide.diff === null ? '' : Math.abs(tide.diff) < 0.05 ? 'about the same' : `${Math.abs(tide.diff).toFixed(1)} ft ${tide.diff > 0 ? 'higher' : 'lower'}`;
+    const pred = pointsOf(tide.pred, FT);
+    return {
+      ...head, old: tide.old, big: tide.text,
+      note: tide.old ? `Last read ${stamp(tide.at)}` : `${tide.dir ?? 'read'} at ${clock(tide.at)}`,
+      chart: chart([{ pts: pointsOf(tide.s, FT), cls: 'solid' }, ...(pred.length ? [{ pts: pred, cls: 'dash' }] : [])],
+        ({ low, high, span }) => `Tide, ${span}: solid measured${pred.length ? ', dashed predicted' : ''}. ${minus(low.toFixed(1))} to ${minus(high.toFixed(1))} ft`),
+      rows: [gap && rowHtml(tide.old ? 'Compared with the prediction then' : 'Compared with the prediction', gap), ...offshore].filter(Boolean),
+    };
+  }
+  const waves = state.bay === 'waves', r = waves ? buoy?.wave : buoy?.wind;
+  const head = { ...base, eyebrow: `${waves ? 'Waves' : 'Wind'} at the Boston buoy`, url: buoy?.url ?? BUOY_PAGE, link: 'NOAA buoy page' };
+  const rows = [...offshore, water].filter(Boolean);
+  if (!r) return { ...head, note: none('buoys', `${waves ? 'wave' : 'wind'} readings`), rows };
+  const at = r.old ? `Last read ${stamp(r.at)}` : clock(r.at);
+  if (waves) {
+    return { ...head, rows, old: r.old, big: r.text, note: r.old ? at : `${buoy.period ? `every ${buoy.period.text} seconds, ` : ''}${at}`,
+      chart: chart([{ pts: pointsOf(r.s, FT), cls: 'solid' }], ({ low, high, span }) => `Wave height (average of the biggest third), ${span}: ${low.toFixed(1)} to ${high.toFixed(1)} ft`, { zero: true }) };
+  }
+  const gusts = pointsOf(buoy.gust?.s, MPH);
+  return { ...head, rows, old: r.old, big: r.text, note: r.old ? at : `${buoy.gust ? `gusts to ${buoy.gust.text} mph, ` : ''}${at}`,
+    chart: chart([{ pts: pointsOf(r.s, MPH), cls: 'solid' }, ...(gusts.length ? [{ pts: gusts, cls: 'dash' }] : [])],
+      ({ top, span }) => `Wind, ${span}: solid steady${gusts.length ? ', dashed gusts' : ''}. Up to ${Math.round(top)} mph`, { zero: true }) };
+}
+
+// ---------- course line, legend, boxes, lists, table ----------
+
+function renderCourse() {
+  const count = (gs) => { const t = tally(gs); return !gauges ? (files.rivers === undefined ? '…' : 'Couldn’t load') : !gs.length ? 'No readings' : t.n ? `${t.up} of ${t.n} up` : 'Old readings'; };
+  const value = (id) => (id !== 'harbor' ? count(id === 'all' ? gauges ?? [] : inRiver(id))
+    : tide ? (tide.old ? 'Old tide reading' : `Tide ${tide.text}`) : files.tides === undefined ? '…' : 'No tide reading');
+  setHTML($('course'), AREAS.map(([id, label]) => `<button type="button" data-act="area" data-v="${id}" data-k="${id}" aria-pressed="${id === state.area}">${esc(label)}<span>${esc(value(id))}</span></button>`).join(''));
+  $('legend').hidden = state.area === 'harbor';
+  const kinds = [...Object.values(CLASSES), ...((gauges ?? []).some((g) => g.old) ? [STALE] : [])];
+  setHTML($('legend'), kinds.map((c) => `<li>${dot(c)}${c.label}</li>`).join('') + '<li>Direction over 24 hours, not good or bad.</li>');
+}
+
+const box = (title, big, body, foot) => `<article class="box"><h3 class="eyebrow">${title}</h3>${big ? `<p class="big">${esc(big)}</p>` : ''}${body}<p class="foot">${foot}</p></article>`;
+const para = (s) => `<p>${s}</p>`;
+const notLoaded = (file, what) => para(files[file] === undefined ? 'Loading…' : files[file] ? `No recent ${what}.` : `The ${what} couldn’t load. Reload the page to try again.`);
+
+function riversBox() {
+  const title = 'Rivers since yesterday';
+  if (!gauges?.length) return box(title, '', notLoaded('rivers', 'river readings'), 'USGS river gauges');
+  const t = tally(gauges), foot = `USGS · ${plural(gauges.length, 'river gauge')}`;
+  if (!t.n) return box(title, 'Out of date', para(`<span class="old">Last read ${stamp(gauges.map((g) => g.main.observed_at).sort().at(-1))}.</span> There is no current up or down count.`), foot);
+  return box(title, `${t.up} up`, para(`${t.down} down and ${t.same} about the same.`)
+    + (t.old ? para(`${plural(t.old, 'gauge')} left out: ${t.old === 1 ? 'its last reading is' : 'their last readings are'} more than 3 hours old.`) : ''), foot);
+}
+function tideBox() {
+  const title = 'Boston Harbor tide', foot = 'NOAA 8443970 · above average low tide';
+  if (!tide) return box(title, '', notLoaded('tides', 'tide readings'), foot);
+  const gap = tide.diff === null ? '' : Math.abs(tide.diff) < 0.05 ? 'in line with NOAA’s prediction' : `about ${Math.abs(tide.diff).toFixed(1)} ft ${tide.diff > 0 ? 'above' : 'below'} NOAA’s prediction`;
+  if (tide.old) return box(title, tide.text, para(`<span class="old">Last read ${stamp(tide.at)}.</span>${gap ? ` It was ${gap} then.` : ''}`), foot);
+  const dir = tide.dir ?? 'read';
+  return box(title, tide.text, para(esc(`${dir[0].toUpperCase()}${dir.slice(1)} at ${clock(tide.at)}${gap ? `, ${gap}` : ''}.`)), foot);
+}
+function bayBox() {
+  const title = 'Out in the bay', where = 'Boston buoy, 16 nautical miles east';
+  if (!buoy) return box(title, '', notLoaded('buoys', 'buoy readings'), where);
+  const items = [[buoy.temp, 'Water temperature'],
+    [buoy.wave, `Waves ${buoy.wave?.text}${buoy.period ? `, every ${buoy.period.text} seconds` : ''}`],
+    [buoy.wind, `Wind ${buoy.wind?.text}${buoy.gust ? `, gusts to ${buoy.gust.text}` : ''}`]].filter(([r]) => r);
+  const times = items.map(([r]) => Date.parse(r.at)), latest = Math.max(...times);
+  const together = latest - Math.min(...times) <= 30 * 60e3; // one time covers them all, else each gets its own
+  const allOld = items.every(([r]) => r.old);
+  const text = items.map(([r, s]) => esc(s) + (together ? '' : r.old ? ` (<span class="old">last read ${stamp(r.at)}</span>)` : ` at ${clock(r.at)}`) + '.').join(' ');
+  return box(title, buoy.temp?.text ?? '', (allOld && together ? para(`<span class="old">Last read ${stamp(latest)}.</span>`) : '') + para(text),
+    where + (together && !allOld ? ` · about ${clock(latest)}` : ''));
+}
+function csoBox() {
+  const title = 'Sewage overflows', foot = 'MWRA and City of Cambridge';
+  if (!cso) return box(title, '', para('Loading…'), foot);
+  const bad = cso.ops.filter((o) => !o.ok), good = cso.ops.filter((o) => o.ok), n = cso.events.length;
+  if (cso.failed) return box(title, '', para(`The notices couldn’t load. See ${list(cso.ops.map((o) => link(o.page, `${o.short}’s page`)))}.`), foot);
+  const from = cso.ops.map((o) => ({ ...o, n: cso.events.filter((e) => e.op === o.operator).length }));
+  const some = from.filter((o) => o.n), clean = from.filter((o) => o.ok && !o.n);
+  const parts = [];
+  if (n) parts.push(`${some.length === 1 ? `${n > 1 ? 'All from' : 'From'} ${some[0].short}` : list(some.map((o) => `${o.n} from ${o.short}`))}, ${spanOf(cso.events, longDay, ' to ')}.`);
+  if (clean.length) parts.push(`None from ${clean.map((o) => o.short).join(' or ')} in the last 7 days.`);
+  if (bad.length) parts.push(`${list(bad.map((o) => o.short))} couldn’t be checked${n ? ', so there may be more' : ''}: see ${list(bad.map((o) => link(o.page, `${o.short}’s page`)))}.`);
+  const big = bad.length ? (n ? `At least ${n}` : 'Not known') : plural(n, 'notice');
+  return box(title, big, para(parts.join(' ')), bad.length && good.length ? `Checked: ${good.map((o) => o.long).join(', ')} only` : foot);
+}
+const renderBoxes = () => setHTML($('boxes'), riversBox() + tideBox() + bayBox() + csoBox());
+
+function renderRivers() {
+  if (!gauges?.length) { setHTML($('riverlist'), `<div class="panel">${notLoaded('rivers', 'river readings')}</div>`); return; }
+  const sel = state.area === 'harbor' ? gauges.find((g) => g.id === state.sel) : selected();
+  const systems = Object.entries(RIVERS).map(([id, label]) => {
+    const gs = inRiver(id), t = tally(gs);
+    const parts = [...Object.values(CLASSES), STALE].map((c) => [c, gs.filter((g) => g.cls === c).length]).filter(([, n]) => n);
+    const count = t.n ? `<strong>${t.up} of ${t.n}</strong> rising${t.old ? `<br>${t.old} old` : ''}` : gs.length ? 'Old readings' : 'No readings';
+    return `<button type="button" data-act="area" data-v="${id}" data-k="${id}" aria-pressed="${id === state.list}"><span class="name">${label}</span><span class="bar" aria-hidden="true">${parts.map(([c, n]) => `<i class="${c.stale ? 'stale' : ''}" style="flex:${n} 1 0;background:${c.fill}"></i>`).join('')}</span><span class="count">${count}</span></button>`;
+  }).join('');
+  const items = inRiver(state.list).map((g) => `<li><button type="button" data-act="gauge" data-v="${esc(g.id)}" data-k="${esc(g.id)}" aria-pressed="${g === sel}">${dot(g.cls)}<span class="name">${esc(g.name)}<span class="sr">, ${g.cls.label.toLowerCase()},</span></span><span class="chg">${esc(g.old ? `Last read ${stamp(g.main.observed_at)}` : g.isHeight ? g.change : `${g.change} flow`)}</span></button></li>`).join('');
+  setHTML($('riverlist'), `<div class="systems">${systems}</div><h3 class="listhead">${RIVERS[state.list]}: change over 24 hours</h3><ul class="gauges">${items}</ul>`);
+}
+
+function renderCso() {
+  if (!cso) { setHTML($('cso'), '<p class="intro">Loading…</p>'); return; }
+  const bad = cso.ops.filter((o) => !o.ok), good = cso.ops.filter((o) => o.ok), ev = cso.events;
+  const pages = (ops) => list(ops.map((o) => link(o.page, o.long)));
+  if (cso.failed) { setHTML($('cso'), `<p class="intro">The notices couldn’t load. See ${pages(cso.ops)}.</p>`); return; }
+  const missing = bad.length ? ` ${list(bad.map((o) => o.short))} couldn’t be checked, so this ${good.length ? `covers ${list(good.map((o) => o.the))} fully and ${list(bad.map((o) => o.short))} only as last read` : 'shows only what was last read'}. See ${pages(bad)} for the latest.` : '';
+  if (!ev.length) {
+    setHTML($('cso'), `${good.length ? `<p class="intro">Copied from ${pages(good)}.</p>` : '<p class="intro"></p>'}<div class="panel"><p>${good.length ? `No notices from ${good.map((o) => o.the).join(' or ')} in the last 7 days.` : 'No notices could be read.'}${bad.length ? ` ${list(bad.map((o) => o.short))} couldn’t be checked: see ${pages(bad)}.` : ''}</p></div>`);
+    return;
+  }
+  const from = cso.ops.filter((o) => ev.some((e) => e.op === o.operator));
+  const treated = ev.every((e) => /\btreated\b/i.test(e.volume)), tbd = ev.every((e) => /\bTBD\b/i.test(e.volume));
+  const who = ev.length === 1 ? 'It is' : ev.length === 2 ? 'Both are' : `All ${words[ev.length] ?? ev.length} are`;
+  const said = treated && tbd ? ` ${who} listed as ${ev.length === 1 ? 'a treated discharge' : 'treated discharges'}, with volume still “TBD”.` : '';
+  const mapped = ev.filter((e) => e.lon !== null).length;
+  const rows = ev.map((e) => `<tr role="row" id="notice-${e.n}" tabindex="-1"><td role="cell"><span class="num">${e.n}</span></td><td role="cell"><strong>${esc(e.place)}</strong><br>${esc(e.detail)}${e.note ? `<br><em>${esc(e.note)}</em>` : ''}</td>${[['Area', e.area || 'Not listed'], ['Started', e.start], ['Stopped', e.stop], ['Lasted', e.lasted]].map(([k, v]) => `<td role="cell" class="kv"><span class="lab" aria-hidden="true">${k}</span>${esc(v)}</td>`).join('')}</tr>`).join('');
+  setHTML($('cso'), `<p class="intro">Copied from ${pages(from)}.${said}${mapped ? ' Numbers match the map’s Harbor &amp; bay view.' : ''}${missing}</p>
+    <div class="panel"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="sr">Map number</span></th>${['Where', from.length === 1 ? `Area ${from[0].short} lists` : 'Area listed', 'Started', 'Stopped', 'Lasted'].map((h) => `<th role="columnheader">${esc(h)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows}</tbody></table></div>`);
+}
+
+// ---------- map: view ----------
+
+// The coastline file covers this box; the view never leaves it unless the screen is wider than the box.
+const CLIP = { W: -71.65, S: 41.95, E: -70.3, N: 42.65 }, KX = 739.6, KY = 1000, ASPECT = KX / KY;
+const ANCHOR = { charles: [-71.02, 42.355], mystic: [-70.98, 42.36], neponset: [-70.98, 42.3], south: [-70.93, 42.28] }; // keeps some shoreline in view
+const HARBOR_PTS = [[-71.0503, 42.3539], [-70.651, 42.346]];
+const RIVER_PTS = [[-71.4, 42.14], [-70.86, 42.45]]; // framing until the gauges load
+const CARD = 438 + 32; // px: the floating card and its margin
+const size = { w: 1280, h: 780 };
+const narrow = matchMedia('(max-width: 1000px)'), phone = matchMedia('(max-width: 640px)'), coarse = matchMedia('(pointer: coarse)');
+
+function inset() {
+  if (narrow.matches) return state.area === 'harbor' ? { l: phone.matches ? .12 : .08, r: .08, t: .12, b: .14 } : { l: phone.matches ? .06 : .05, r: phone.matches ? .06 : .05, t: .12, b: .16 };
+  return state.area === 'harbor' ? { l: .07, r: Math.max(.43, (CARD + 80) / size.w), t: .25, b: .14 } : { l: .05, r: Math.max(.37, (CARD + 4) / size.w), t: .25, b: .14 };
+}
+function fit(pts, aspect, { l, r, t, b }, minH = 0.2) {
+  const lons = pts.map((p) => p[0]), lats = pts.map((p) => p[1]);
+  const x0 = Math.min(...lons), x1 = Math.max(...lons), y0 = Math.min(...lats), y1 = Math.max(...lats);
+  const fx = 1 - l - r, fy = 1 - t - b;
+  const h = Math.max((y1 - y0) / fy, (x1 - x0) * ASPECT / (fx * aspect), minH), w = h * aspect / ASPECT;
+  const west = Math.max(CLIP.W, Math.min((x0 + x1) / 2 - (l + fx / 2) * w, CLIP.E - w));
+  const north = Math.min(CLIP.N, Math.max((y0 + y1) / 2 + (t + fy / 2) * h, CLIP.S + h));
+  return [west, north - h, west + w, north]; // W, S, E, N
+}
+function baseView() {
+  const a = state.area, mapped = (cso?.events ?? []).filter((e) => e.lon !== null).map((e) => [e.lon, e.lat]);
+  let pts = a === 'harbor' ? [...HARBOR_PTS, ...mapped] : inArea().map((g) => [g.lon, g.lat]);
+  if (!pts.length) pts = [...RIVER_PTS];
+  const real = [...pts];
+  if (ANCHOR[a]) pts.push(ANCHOR[a]);
+  const at = (v) => real.map(([lon, lat]) => [(lon - v[0]) / (v[2] - v[0]) * size.w, (v[3] - lat) / (v[3] - v[1]) * size.h]);
+  let v = fit(pts, size.w / size.h, inset());
+  if (narrow.matches) {
+    // Marker under the zoom buttons (top right)? Keep that column clear.
+    if (at(v).some(([x, y]) => x > size.w - 76 && y < 190)) v = fit(pts, size.w / size.h, { ...inset(), r: 80 / size.w });
+  } else {
+    // Keep every marker clear of the card, even if that shows open sea east of the coastline data.
+    const over = Math.max(...at(v).map(([x]) => x)) - (size.w - CARD - 34), by = over / size.w * (v[2] - v[0]);
+    if (over > 0) v = [v[0] + by, v[1], v[2] + by, v[3]];
+  }
+  return v;
+}
+/** The current view for a zoom and an offset (degrees) from the unzoomed centre, kept inside the coastline data. */
+function frame(z = state.zoom, dx = state.ox, dy = state.oy) {
+  const [w0, s0, e0, n0] = baseView(), w = (e0 - w0) / z, h = (n0 - s0) / z, mx = (w0 + e0) / 2, my = (s0 + n0) / 2;
+  const cx = clamp(mx + dx, CLIP.W + w / 2, Math.max(CLIP.E, e0) - w / 2);
+  const cy = h >= CLIP.N - CLIP.S ? CLIP.N - h / 2 : clamp(my + dy, CLIP.S + h / 2, CLIP.N - h / 2);
+  return { W: cx - w / 2, N: cy + h / 2, w, h, ox: cx - mx, oy: cy - my, mx, my };
+}
+function zoomAt(next, u, v) {
+  const z = clamp(next, 1, 8);
+  if (z < 1.001) { resetView(); return; }
+  const a = frame(), lon = a.W + u * a.w, lat = a.N - v * a.h, w = a.w * state.zoom / z, h = a.h * state.zoom / z;
+  const b = frame(z, lon - u * w + w / 2 - a.mx, lat + v * h - h / 2 - a.my);
+  Object.assign(state, { zoom: z, ox: b.ox, oy: b.oy });
+}
+function pan(du, dv) {
+  const a = frame(), b = frame(state.zoom, a.ox - du * a.w, a.oy + dv * a.h);
+  Object.assign(state, { ox: b.ox, oy: b.oy });
+}
+const resetView = () => Object.assign(state, { zoom: 1, ox: 0, oy: 0 });
+const freeCentre = () => { const i = inset(); return [i.l + (1 - i.l - i.r) / 2, i.t + (1 - i.t - i.b) / 2]; };
+const zoomBy = (f) => zoomAt(state.zoom * f, ...freeCentre());
+
+function bringIntoView(g) {
+  const a = frame(), u = (g.lon - a.W) / a.w, v = (a.N - g.lat) / a.h;
+  const x = u * size.w, y = v * size.h, r = narrow.matches ? .97 : 1 - (CARD + 4) / size.w;
+  const hidden = u < .02 || u > r || v < .02 || v > (narrow.matches ? .9 : .94) || covers().some((c) => Math.abs(x - c[0]) < c[2] + 10 && Math.abs(y - c[1]) < c[3] + 10);
+  if (!hidden) return;
+  const [cu, cv] = freeCentre();
+  pan(cu - u, cv - v);
+}
+
+// ---------- map: drawing ----------
+
+const X = (lon) => (lon - CLIP.W) * KX, Y = (lat) => (CLIP.N - lat) * KY;
+const pt = ([lon, lat]) => `${X(lon).toFixed(1)},${Y(lat).toFixed(1)}`;
+
+function drawCoast() {
+  const rings = Array.isArray(files.coastline) ? files.coastline : [];
+  $('land').setAttribute('d', rings.map((r) => `M${r.map(pt).join('L')}Z`).join(''));
+  // Stroke only real shoreline, not the straight edges where the data was clipped.
+  const cut = (a, b) => (a[0] === b[0] && (a[0] === CLIP.W || a[0] === CLIP.E)) || (a[1] === b[1] && (a[1] === CLIP.S || a[1] === CLIP.N));
+  let d = '';
+  for (const r of rings) {
+    let pen = false;
+    r.forEach((p, i) => {
+      const q = r[(i + 1) % r.length];
+      if (cut(p, q)) { pen = false; return; }
+      d += `${pen ? '' : `M${pt(p)}`}L${pt(q)}`;
+      pen = true;
+    });
+  }
+  $('coast').setAttribute('d', d);
+  const lines = (files.riverLines?.rivers ?? []).flatMap((r) => r.lines);
+  $('rivers').setAttribute('d', lines.map((l) => `M${l.map(pt).join('L')}`).join(''));
+}
+
+const ctx = document.createElement('canvas').getContext('2d');
+const textWidth = (s, font) => { ctx.font = font; return ctx.measureText(s).width; };
+
+/** Areas of the map covered by the title, zoom buttons and satellite panel, as [centre x, centre y, half width, half height]. */
+function covers() {
+  const m = $('map').getBoundingClientRect();
+  return [narrow.matches ? null : $('top'), $('zoom'), narrow.matches || $('sat').hidden ? null : $('sat')].filter(Boolean).map((el) => {
+    const r = el.getBoundingClientRect();
+    return [r.left - m.left + r.width / 2, r.top - m.top + r.height / 2, r.width / 2, r.height / 2];
   });
 }
-function satLegendHtml() {
-  const bar = (ramp) => `<span style="display:inline-flex;vertical-align:middle">${ramp.map((c) => `<i style="width:14px;height:10px;background:${c};display:inline-block"></i>`).join('')}</span>`;
-  const r = satRanges;
-  // Two lines per layer (title, then ramp with end values) so nothing wraps mid-label.
-  return `${r.sst ? `<div class="sat-row"><div>Satellite SST, ${r.sst.date}</div><div>${fmt(r.sst.lo)} ${bar(SST_RAMP)} ${fmt(r.sst.hi)} °C</div></div>` : ''}
-    ${r.chlorophyll ? `<div class="sat-row"><div>Satellite chlorophyll, ${r.chlorophyll.date} (log scale)</div><div>0.1 ${bar(CHL_RAMP)} 100 mg/m³</div></div>` : ''}
-    ${r.sst || r.chlorophyll ? '<p>Satellite layers are experimental and off by default. Chlorophyll: contains modified Copernicus Sentinel data.</p>' : ''}`;
+const overlap = (a, b) => Math.abs(a[0] - b[0]) < a[2] + b[2] && Math.abs(a[1] - b[1]) < a[3] + b[3];
+
+function markers() {
+  const small = phone.matches || coarse.matches ? 24 : 20, out = [];
+  const square = (e, act) => ({ k: `cso${e.n}`, act, v: e.n, lon: e.lon, lat: e.lat, size: 26, c: { fill: '#17333a', ink: '#fbf6ec', glyph: e.n }, square: true,
+    label: `Overflow notice ${e.n}: ${e.place}, ${range(e.from, e.to, day, ' to ')}` });
+  const mapped = (cso?.events ?? []).filter((e) => e.lon !== null);
+  if (state.area !== 'harbor') {
+    const sel = selected();
+    for (const g of inArea()) {
+      const on = g === sel;
+      out.push({ k: g.id, act: 'gauge', v: g.id, lon: g.lon, lat: g.lat, size: on ? 30 : state.area === 'all' ? small : 24, c: g.cls, on, label: `${g.name}, ${g.cls.label.toLowerCase()}, ${g.short}`,
+        tag: on ? `${g.name} · ${g.short}` : null, prefer: ['above', 'below', 'right', 'left'] });
+    }
+    if (state.area === 'mystic') mapped.filter((e) => e.mystic).forEach((e) => out.push({ ...square(e, 'area'), v: 'harbor', size: 24 }));
+    return out;
+  }
+  mapped.forEach((e) => out.push(square(e, 'notice')));
+  const sea = { fill: '#14647a', ink: '#fbf6ec' };
+  const say = (r, text) => (r.old ? `${text}, ${stamp(r.at)}` : text);
+  if (isNum(tide?.lon) && isNum(tide?.lat)) {
+    const text = say(tide, `Tide ${tide.text}`);
+    out.push({ k: 'tide', act: 'bay', v: 'tide', lon: tide.lon, lat: tide.lat, size: 32, c: tide.old ? { ...STALE, glyph: '≈' } : { ...sea, glyph: '≈' }, label: `Tide station, ${text}`, tag: `Tide station · ${text}`, prefer: ['right', 'left', 'above', 'below'] });
+  }
+  if (isNum(buoy?.lon) && isNum(buoy?.lat)) {
+    const kind = { waves: ['wave', ' waves'], wind: ['wind', ' wind'] }[state.bay] ?? ['temp', ''], r = buoy[kind[0]];
+    const text = r ? say(r, r.text + kind[1]) : 'no recent reading';
+    out.push({ k: 'buoy', act: 'bay', v: state.bay === 'wind' ? 'wind' : 'waves', lon: buoy.lon, lat: buoy.lat, size: 32, c: r?.old ? { ...STALE, glyph: '◆' } : { ...sea, glyph: '◆' }, label: `Boston buoy, ${text}`, tag: `Boston buoy · ${text}`, prefer: ['above', 'below', 'left', 'right'] });
+  }
+  return out;
 }
 
-function addLegend() {
-  const legend = L.control({ position: 'bottomleft' });
-  legend.onAdd = () => {
-    const div = L.DomUtil.create('div', 'legend');
-    div.innerHTML = `<details${window.innerWidth < 700 ? '' : ' open'}><summary><b>River gauges: 24-hour change</b></summary>
-      ${CHANGE_CLASSES.map((c) => `<div class="sw"><span class="mk${c.dark ? ' on-dark' : ''}" style="background:var(--chg-${c.key})">${c.glyph}</span>${c.label}</div>`).join('')}
-      <div class="sw"><span class="mk" style="background:var(--chg-none)">?</span>No 24-hour comparison</div>
-      <div class="sw"><span class="mk sq tide">≈</span>Tide station</div>
-      <div class="sw"><span class="mk sq buoy">◆</span>Buoy</div>
-      <div class="sw"><span class="mk cso"></span>Sewage overflow notice (outfall)</div>
-      <div class="sw"><span class="mk gap">!</span>Data gap</div>
-      <p>Gage height (or discharge where there is no gage) compared with 24 h earlier. Colour shows direction only. Dashed outline: newest reading is over ${STALE_HOURS} h old.</p>
-      ${satLegendHtml()}</details>`;
-    L.DomEvent.disableClickPropagation(div);
-    return div;
-  };
-  legend.addTo(map);
+/** Push overlapping squares apart, and off the tide station and buoy. */
+function nudge(ms) {
+  const movable = ms.filter((m) => m.square), fixed = ms.filter((m) => !m.square);
+  for (let round = 0; round < 40; round++) {
+    let moved = false;
+    movable.forEach((a, i) => {
+      for (const b of [...movable.slice(i + 1), ...fixed]) {
+        const need = (a.size + b.size) / 2 + 2, dx = a.x - b.x || .01, dy = a.y - b.y, gapX = need - Math.abs(dx), gapY = need - Math.abs(dy);
+        if (gapX <= .01 || gapY <= .01) continue;
+        const share = b.square ? .5 : 1, axis = gapX < gapY ? 'x' : 'y', by = axis === 'x' ? Math.sign(dx) * gapX : (Math.sign(dy) || 1) * gapY;
+        a[axis] += by * share;
+        if (b.square) b[axis] -= by * share;
+        moved = true;
+      }
+    });
+    if (!moved) break;
+  }
 }
 
-(async function init() {
-  const [status, rivers, tides, buoys, gaps, cso, sst, chl] = await Promise.all([
-    getJson('data/status.json'),
-    getJson('data/rivers.geojson'),
-    getJson('data/tides.json'),
-    getJson('data/buoys.json'),
-    getJson('data/gaps.json'),
-    getJson('data/cso.json'),
-    getJson('data/sst.geojson'),
-    getJson('data/chlorophyll.geojson'),
-  ]);
-  satLayers.sst = renderSatellite('sst', sst);
-  satLayers.chlorophyll = renderSatellite('chlorophyll', chl);
-  renderStatus(status, gaps?.gaps?.length ?? 0);
-  renderSummary({ rivers, tides, buoys, cso });
-  renderRivers(rivers);
-  renderPointStations(tides, layers.tides, 'tide');
-  renderPointStations(buoys, layers.buoys, 'buoy');
-  renderGaps(gaps);
-  renderCso(cso);
+const markEls = new Map();
+let drawQueued = false;
+const queueMap = () => { if (!drawQueued) { drawQueued = true; requestAnimationFrame(() => { drawQueued = false; renderMap(); }); } };
 
-  const n = (g) => g.getLayers().length;
-  const overlays = {
-    [`Rivers (${n(layers.rivers)})`]: layers.rivers,
-    [`Tides (${tides ? n(layers.tides) : 'not yet available'})`]: layers.tides,
-    [`Buoys (${buoys ? n(layers.buoys) : 'not yet available'})`]: layers.buoys,
-    [`Sewage overflow notices (${cso ? n(layers.cso) : 'not yet available'})`]: layers.cso,
-    [`Data gaps (${n(layers.gaps)})`]: layers.gaps,
-  };
-  // Satellite layers: listed but not switched on.
-  if (satLayers.sst) overlays[`Satellite SST, experimental (${sst.observed_at.slice(0, 10)})`] = satLayers.sst;
-  if (satLayers.chlorophyll) overlays[`Satellite chlorophyll, experimental (${chl.observed_at.slice(0, 10)})`] = satLayers.chlorophyll;
-  for (const g of Object.values(layers)) g.addTo(map);
-  L.control.layers(null, overlays, { collapsed: window.innerWidth < 700 }).addTo(map);
-  addLegend();
+function renderMap() {
+  const map = $('map'), harbor = state.area === 'harbor', v = frame(), W = size.w, H = size.h;
+  $('svg').setAttribute('viewBox', [X(v.W), Y(v.N), v.w * KX, v.h * KY].map((n) => n.toFixed(2)).join(' '));
+  map.style.touchAction = state.zoom > 1 ? 'none' : 'pan-y';
+  $('veil').classList.toggle('on', state.zoom > 1 || Math.abs(state.ox) + Math.abs(state.oy) > 1e-6);
+  const [zin, zout] = $('zoom').children;
+  zin.setAttribute('aria-disabled', state.zoom >= 8);
+  zout.setAttribute('aria-disabled', state.zoom <= 1);
+  const place = (lon, lat) => [(lon - v.W) / v.w * W, (v.N - lat) / v.h * H];
+  const right = narrow.matches ? W : W - CARD; // the part of the map the card leaves free
+  const blocked = covers(), taken = [...blocked];
 
-  const pts = Object.values(layers).flatMap((g) => g.getLayers().map((m) => m.getLatLng()));
-  // On wide screens leave room on the left so markers don't start out hidden under the legend.
-  if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.05), { paddingTopLeft: [window.innerWidth >= 700 ? 240 : 0, 0] });
-})();
+  // Markers keep their DOM elements between draws, so focus and drags survive.
+  const all = markers();
+  for (const m of all) [m.x, m.y] = place(m.lon, m.lat);
+  nudge(all);
+  const shown = all.filter((m) => m.x > -.01 * W && m.x < 1.01 * W && m.y > -.01 * H && m.y < 1.01 * H);
+  const live = new Set(all.map((m) => m.k));
+  for (const [k, el] of markEls) if (!live.has(k)) { el.remove(); markEls.delete(k); }
+  all.forEach((m, i) => {
+    let el = markEls.get(m.k);
+    if (!el) { el = document.createElement('button'); el.type = 'button'; markEls.set(m.k, el); }
+    if ($('marks').children[i] !== el) {
+      const had = document.activeElement === el;
+      $('marks').insertBefore(el, $('marks').children[i] ?? null);
+      if (had) el.focus({ preventScroll: true });
+    }
+    el.hidden = !shown.includes(m);
+    el.className = `mark${m.on ? ' sel' : ''}${m.square ? ' square' : ''}${m.c.stale ? ' stale' : ''}`;
+    Object.assign(el.dataset, { act: m.act, v: m.v });
+    if (el.textContent !== String(m.c.glyph)) el.textContent = m.c.glyph;
+    if (el.title !== m.label) { el.title = m.label; el.setAttribute('aria-label', m.label); }
+    if (m.act === 'gauge') el.setAttribute('aria-pressed', m.on); else el.removeAttribute('aria-pressed');
+    el.style.cssText = `left:${(m.x / W * 100).toFixed(3)}%;top:${(m.y / H * 100).toFixed(3)}%;width:${m.size}px;height:${m.size}px;background:${m.c.fill};color:${m.c.ink}`;
+    if (!el.hidden) taken.push([m.x, m.y, m.size / 2 + 1, m.size / 2 + 1]);
+  });
 
-// Data-gaps panel toggle
-const toggle = document.getElementById('gaps-toggle');
-const panel = document.getElementById('gaps');
-if (window.innerWidth < 700) { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
-toggle.addEventListener('click', () => {
-  panel.hidden = !panel.hidden;
-  toggle.setAttribute('aria-expanded', String(!panel.hidden));
-  setTimeout(() => map.invalidateSize(), 0);
+  // Tags: the first side that covers the fewest markers.
+  const tags = [];
+  for (const m of shown.filter((x) => x.tag && x.x >= 0 && x.x <= W && x.y >= 0 && x.y <= H)) {
+    const w = Math.min(textWidth(m.tag, "600 12px 'Instrument Sans', system-ui, sans-serif") + 23, right - 12), h = 26;
+    const along = m.x > right - .14 * W ? m.x - w + 16 : m.x < .12 * W ? m.x - 16 : m.x - w / 2;
+    const spot = { above: [along, m.y - 18 - h], below: [along, m.y + 18], right: [m.x + 22, m.y - h / 2], left: [m.x - 22 - w, m.y - h / 2] };
+    const best = m.prefer.map((side, i) => {
+      const left = m.x > right ? spot[side][0] : clamp(spot[side][0], 6, Math.max(6, right - 6 - w)), top = spot[side][1], b = [left + w / 2, top + h / 2, w / 2, h / 2];
+      return { left, top, b, cost: taken.filter((t) => overlap(b, t)).length * 10 + blocked.filter((t) => overlap(b, t)).length * 40 + (top < 2 || top + h > H - 4 ? 1000 : 0) + i };
+    }).sort((a, b) => a.cost - b.cost)[0];
+    taken.push(best.b);
+    tags.push(`<span class="tag" style="left:${best.left.toFixed(1)}px;top:${best.top.toFixed(1)}px">${esc(m.tag)}</span>`);
+  }
+  setHTML($('tags'), tags.join(''));
+
+  // Town labels: skip any that would sit on a marker, a tag or another label.
+  let towns = labels.places ?? [];
+  if (phone.matches) {
+    const first = ['Boston', 'Massachusetts Bay', 'Lexington', 'Medway', 'Quincy', 'Dedham', 'Hingham', 'Wellesley'], rank = (p) => (first.indexOf(p.name) + 1) || 99;
+    towns = [...towns].sort((a, b) => rank(a) - rank(b));
+  }
+  const most = phone.matches ? Math.round(6 * state.zoom) : 99, half = phone.matches ? 3.5 : 3.9;
+  const title = blocked[0], minY = narrow.matches ? 14 : title[1] + title[3] + 22;
+  const names = [];
+  for (const p of towns) {
+    if (names.length >= most) break;
+    const [x, y] = place(p.lon, p.lat), hw = p.name.length * half;
+    if (x < .03 * W || x > (narrow.matches ? .97 * W : right) || y < minY || y > .94 * H) continue;
+    for (const [dx, dy] of [[0, 0], [0, -22], [0, 22], [hw + 16, 0], [-hw - 16, 0]]) {
+      const b = [x + dx, y + dy, hw, 9];
+      if (taken.some((t) => overlap(b, t)) || b[0] - hw < 4 || b[0] + hw > right - 4) continue;
+      taken.push(b);
+      names.push(`<span class="town" style="left:${(b[0] / W * 100).toFixed(2)}%;top:${(b[1] / H * 100).toFixed(2)}%">${esc(p.name)}</span>`);
+      break;
+    }
+  }
+  setHTML($('towns'), names.join(''));
+
+  const lost = [files.coastline === null && 'The coastline couldn’t load.', !harbor && files.rivers === null && 'The river gauges couldn’t load.',
+    harbor && files.tides === null && 'The tide station couldn’t load.', harbor && files.buoys === null && 'The buoy couldn’t load.', harbor && files.cso === null && 'The overflow notices couldn’t load.'].filter(Boolean);
+  $('mapmsg').hidden = !lost.length;
+  $('mapmsg').textContent = lost.join(' ');
+}
+
+// ---------- satellite layer ----------
+
+function renderSat() {
+  const on = state.area === 'harbor';
+  $('sat').hidden = !on;
+  for (const b of $('satbtns').children) b.setAttribute('aria-pressed', b.dataset.v === state.sat);
+  if (!on || state.sat === 'off') { setHTML($('cells'), ''); setHTML($('key'), ''); return; }
+  const chl = state.sat === 'chl', doc = files[state.sat], what = chl ? 'chlorophyll' : 'temperature';
+  const cells = (doc?.features ?? []).filter((f) => isNum(f.properties?.value) && Array.isArray(f.geometry?.coordinates?.[0]));
+  if (!cells.length) {
+    setHTML($('cells'), '');
+    setHTML($('key'), para(doc === undefined ? 'Loading…' : doc ? `No ${what} cells for this day.` : `The ${what} layer couldn’t load.`));
+    return;
+  }
+  // Temperature: linear over the day's range. Chlorophyll: log scale from 0.1 to 100 mg/m³.
+  const vals = cells.map((f) => f.properties.value), lo = chl ? -1 : Math.min(...vals), hi = chl ? 2 : Math.max(...vals);
+  const ramp = RAMPS[state.sat], paths = ramp.map(() => '');
+  for (const f of cells) {
+    const t = ((chl ? Math.log10(Math.max(f.properties.value, 0.1)) : f.properties.value) - lo) / (hi - lo || 1);
+    paths[clamp(Math.floor(t * 7), 0, 6)] += `M${f.geometry.coordinates[0].map(pt).join('L')}Z`;
+  }
+  setHTML($('cells'), paths.map((d, i) => `<path fill="${ramp[i]}" d="${d}"/>`).join(''));
+  const date = day(doc.observed_at), ends = chl ? ['0.1', '100 mg/m³ (log scale)'] : [lo, hi].map((c) => `${fahrenheit(c).toFixed(1)} °F`);
+  setHTML($('key'), `<div class="ramp" aria-hidden="true">${ramp.map((c) => `<i style="background:${c}"></i>`).join('')}</div><div class="ends"><span>${ends[0]}</span><span>${ends[1]}</span></div>`
+    + para(chl ? `Sentinel-3A, ${date}. Coastal values can be affected by sediment and land. Contains modified Copernicus Sentinel data.` : `NOAA blended analysis, ${date}.`));
+}
+const SAT_FILES = { sst: 'data/sst.geojson', chl: 'data/chlorophyll.geojson' };
+async function loadSat(key) {
+  if (!SAT_FILES[key] || files[key]) return;
+  files[key] = undefined;
+  files[key] = await getJson(SAT_FILES[key]);
+  renderSat();
+  queueMap();
+}
+
+// ---------- actions ----------
+
+function render() {
+  $('asof').textContent = files.status?.updated_at ? `As of ${fullStamp(files.status.updated_at)} ET` : files.status === undefined ? '' : 'Update time not available';
+  renderSat();
+  renderCard();
+  renderCourse();
+  renderBoxes();
+  renderRivers();
+  renderCso();
+  renderMap();
+}
+
+function choose(area) {
+  state.area = area;
+  resetView();
+  if (area in RIVERS) { state.list = area; state.sel = selected()?.id ?? null; }
+}
+function select(id) {
+  const g = gauges?.find((x) => x.id === id);
+  if (!g) return;
+  const next = state.area === 'all' || state.area === g.river ? state.area : g.river;
+  if (next !== state.area) { state.area = next; resetView(); }
+  state.sel = id;
+  state.list = g.river;
+  bringIntoView(g);
+}
+function step(by) {
+  const pool = inArea(), i = pool.indexOf(selected());
+  if (pool.length) select(pool[(i + by + pool.length) % pool.length].id);
+}
+const ACTIONS = {
+  area: choose,
+  gauge: select,
+  step: (v) => step(Number(v)),
+  bay: (v) => { state.bay = v; },
+  sat: (v) => { state.sat = v; loadSat(v); },
+  zoom: (v) => (v === 'reset' ? resetView() : zoomBy(v === 'in' ? 1.5 : 1 / 1.5)),
+  notice: (n) => {
+    const row = $(`notice-${n}`);
+    document.querySelectorAll('tr.hit').forEach((r) => r.classList.remove('hit'));
+    row?.classList.add('hit');
+    row?.focus({ preventScroll: true });
+    row?.scrollIntoView({ block: 'center' });
+  },
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  ACTIONS[b.dataset.act](b.dataset.v);
+  if (b.dataset.act === 'zoom') queueMap(); else render();
 });
+
+// ---------- zoom and pan ----------
+
+{
+  const map = $('map'), ptrs = new Map();
+  let dragged = false, start = null;
+  const at = (x, y) => { const r = map.getBoundingClientRect(); return [(x - r.left) / r.width, (y - r.top) / r.height]; };
+  map.addEventListener('pointerdown', (e) => {
+    if (!ptrs.size) dragged = false;
+    if (e.button > 0 || e.target.closest('[data-nodrag]')) return;
+    if (!ptrs.size) start = [e.clientX, e.clientY];
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  });
+  window.addEventListener('pointermove', (e) => {
+    const prev = ptrs.get(e.pointerId);
+    if (!prev) return;
+    if (e.pointerType === 'mouse' && !e.buttons) { up(e); return; } // released outside the window
+    const cur = [e.clientX, e.clientY], other = [...ptrs].find(([id]) => id !== e.pointerId)?.[1];
+    if (other) { // pinch
+      const d0 = Math.hypot(prev[0] - other[0], prev[1] - other[1]), d1 = Math.hypot(cur[0] - other[0], cur[1] - other[1]);
+      dragged = true;
+      ptrs.set(e.pointerId, cur);
+      if (d0 > 0) {
+        zoomAt(state.zoom * d1 / d0, ...at((cur[0] + other[0]) / 2, (cur[1] + other[1]) / 2));
+        pan((cur[0] - prev[0]) / 2 / size.w, (cur[1] - prev[1]) / 2 / size.h); // follow the midpoint
+      }
+    } else {
+      if (e.pointerType === 'touch' && state.zoom <= 1) { ptrs.set(e.pointerId, cur); return; } // the page is scrolling
+      if (!dragged && Math.hypot(cur[0] - start[0], cur[1] - start[1]) < 5) return;
+      const from = dragged ? prev : start;
+      dragged = true;
+      ptrs.set(e.pointerId, cur);
+      pan((cur[0] - from[0]) / size.w, (cur[1] - from[1]) / size.h);
+    }
+    map.classList.add('dragging');
+    queueMap();
+  });
+  function up(e) {
+    ptrs.delete(e.pointerId);
+    if (!ptrs.size) map.classList.remove('dragging');
+  }
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  // A drag that started on a marker must not select it. Keyboard clicks have detail 0.
+  map.addEventListener('click', (e) => { if (dragged && e.detail) { e.preventDefault(); e.stopPropagation(); } }, true);
+  map.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // Ctrl or Cmd + wheel (a trackpad pinch in most browsers) zooms; a plain wheel scrolls the page.
+  map.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const px = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+    zoomAt(state.zoom * Math.exp(-clamp(px, -60, 60) * 0.01), ...at(e.clientX, e.clientY));
+    queueMap();
+  }, { passive: false });
+  // Safari reports a trackpad pinch as gesture events instead.
+  let base = 1;
+  map.addEventListener('gesturestart', (e) => { e.preventDefault(); base = state.zoom; });
+  map.addEventListener('gesturechange', (e) => {
+    e.preventDefault();
+    if (ptrs.size) return; // touch pinches are handled above
+    zoomAt(base * e.scale, ...at(e.clientX, e.clientY));
+    queueMap();
+  });
+
+  map.addEventListener('keydown', (e) => {
+    if (e.target !== map || e.ctrlKey || e.metaKey || e.altKey) return;
+    const move = { ArrowLeft: [.1, 0], ArrowRight: [-.1, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key];
+    if (move) pan(...move);
+    else if (e.key === '+' || e.key === '=') zoomBy(1.5);
+    else if (e.key === '-' || e.key === '_') zoomBy(1 / 1.5);
+    else return;
+    e.preventDefault();
+    queueMap();
+  });
+  // Tabbing to a gauge that sits under the card or title moves it into the open.
+  map.addEventListener('focusin', (e) => {
+    if (e.target.dataset?.act !== 'gauge' || !e.target.matches(':focus-visible') || ptrs.size) return;
+    const g = gauges?.find((x) => x.id === e.target.dataset.v);
+    if (g) { bringIntoView(g); queueMap(); }
+  });
+  new ResizeObserver(() => {
+    const w = map.clientWidth, h = map.clientHeight;
+    if (!w || !h || (w === size.w && h === size.h)) return;
+    Object.assign(size, { w, h });
+    renderCard(); // its day labels depend on the width
+    queueMap();
+  }).observe(map);
+}
+
+// ---------- load ----------
+
+const DATA_FILES = { status: 'data/status.json', rivers: 'data/rivers.geojson', tides: 'data/tides.json', buoys: 'data/buoys.json', cso: 'data/cso.json' };
+const ASSETS = { labels: 'assets/labels.json', coastline: 'assets/coastline.json', riverLines: 'assets/rivers.json' };
+let loadedAt = 0;
+
+async function load(set) {
+  loadedAt = Date.now();
+  await Promise.all(Object.entries(set).map(async ([key, path]) => {
+    const doc = await getJson(path);
+    if (doc !== null || files[key] === undefined) files[key] = doc; // on a refresh, keep what we had; its age still shows
+    if (set === ASSETS) drawCoast();
+    digest();
+    render();
+  }));
+}
+size.w = $('map').clientWidth;
+size.h = $('map').clientHeight;
+render();
+load(ASSETS);
+load(DATA_FILES);
+document.fonts?.ready.then(queueMap);
+const refresh = () => { if (!document.hidden && Date.now() - loadedAt > REFRESH) load(DATA_FILES); else if (!document.hidden) render(); };
+setInterval(refresh, 60e3); // also re-checks how old each reading is
+document.addEventListener('visibilitychange', refresh);
 </script>
 </body>
 </html>
