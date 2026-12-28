@@ -16,8 +16,9 @@ river, and the sewage overflow notices.
 - **Map**: inline SVG land with HTML buttons for markers. No map library, no
   tiles. Buttons, drag, pinch, Ctrl/Cmd + wheel, arrow keys and `+`/`-` move it.
 - **Colour** shows the direction of change over 24 hours only.
-- **Old readings**: a reading more than 3 hours old gets a dashed marker, is left
-  out of the up/down counts, and shows when it was last read.
+- **Old readings**: a river reading more than 6 hours old, or a tide or buoy reading
+  more than 3 hours old, gets a dashed marker and shows when it was last read. Old
+  gauges are left out of the up/down counts.
 - **Left off the page**: gauges with no 24-hour comparison, and the two gauges
   on the harbor side of the dams, which follow the tide (`TIDAL_GAUGES`).
 - **Overflow notices**: if a source's state in `data/status.json` is not `ok`, or

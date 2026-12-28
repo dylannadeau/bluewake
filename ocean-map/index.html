@@ -292,7 +292,9 @@ footer { border-top: 1px solid rgba(23, 51, 58, .2); padding-top: 20px; font-siz
 // Reads only files in data/ and assets/ (relative paths, so the page works under any base path).
 
 const HOUR = 3600e3, DAY = 24 * HOUR;
-const OLD_AFTER = 3 * HOUR;          // a reading older than this never looks current
+// A reading older than this never looks current. The tide can turn from high to low in about 6 hours, so it
+// and the buoy keep the shorter limit.
+const OLD_AFTER = 3 * HOUR, RIVER_OLD_AFTER = 6 * HOUR;
 const REFRESH = 10 * 60e3;           // re-read data/ while the page stays open
 const FT = 3.28084, MPH = 2.23694;
 const TZ = 'America/New_York';
@@ -327,7 +329,7 @@ const safeUrl = (u) => (/^https?:\/\//i.test(u ?? '') ? u : null);
 const link = (url, text) => (safeUrl(url) ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text));
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-const isOld = (iso) => !(Date.now() - Date.parse(iso) <= OLD_AFTER);
+const isOld = (iso, limit = OLD_AFTER) => !(Date.now() - Date.parse(iso) <= limit);
 
 const ms = (t) => (typeof t === 'number' ? t : Date.parse(t));
 const fmtWith = (o) => {
@@ -425,7 +427,7 @@ function readGauges(doc) {
       id: p.id, name: labels.gauges?.[p.id] ?? p.name ?? p.id, river: WATERSHED[p.watershed] ?? 'south',
       lon, lat, url: p.page_url, main, isHeight, change, trend: changeClass(basis),
       flow: isHeight ? first('00060') : null, temp: first('00010'),
-      get old() { return isOld(main.observed_at); },
+      get old() { return isOld(main.observed_at, RIVER_OLD_AFTER); },
       get cls() { return this.old ? STALE : this.trend; },
       get short() { return this.old ? `last read ${stamp(main.observed_at)}` : isHeight ? change : `flow ${change}`; },
     });
@@ -528,7 +530,7 @@ function tally(gs) {
 // ---------- 7-day chart ----------
 
 /** lines: [{ pts: [[ms, value|null]], cls }]. The first line sets the time span. */
-function chart(lines, caption, { zero = false } = {}) {
+function chart(lines, caption, { zero = false, limit = OLD_AFTER } = {}) {
   const main = lines[0].pts, a = main.findIndex(([, v]) => v !== null), b = main.findLastIndex(([, v]) => v !== null);
   if (b <= a) return `<figure><figcaption>Not enough recent readings to draw a chart.</figcaption></figure>`;
   const t0 = main[a][0], t1 = main[b][0];
@@ -554,14 +556,14 @@ function chart(lines, caption, { zero = false } = {}) {
   const every = Math.max(1, Math.ceil(48 / gap)), fits = days.filter(([, p]) => p / 100 * width + 44 < width + 20);
   const named = fits.filter((_, i) => (fits.length - 1 - i) % every === 0);
   const [low, high] = [Math.min, Math.max].map((f) => f(...lines[0].pts.map(([, v]) => v).filter((v) => v !== null)));
-  const text = caption({ low, high, top: hi, span: spanText(t0, t1) });
+  const text = caption({ low, high, top: hi, span: spanText(t0, t1, limit) });
   return `<figure><figcaption>${esc(text)}</figcaption><div class="plot">${days.map(([, p]) => `<i style="left:${p.toFixed(2)}%"></i>`).join('')}
     <svg viewBox="0 0 1000 150" preserveAspectRatio="none" role="img" aria-label="${esc(text)}">${lines.slice().reverse().map((l) => `<path class="${l.cls}" d="${path(l.pts)}"/>`).join('')}</svg></div>
     <div class="days" aria-hidden="true">${named.map(([t, p]) => `<span style="left:${p.toFixed(2)}%">${weekday(t)} ${dayNum(t)}</span>`).join('')}</div></figure>`;
 }
-function spanText(t0, t1) {
+function spanText(t0, t1, limit) {
   const n = (t1 - t0) / DAY, len = n >= 6.9 ? '7 days' : n >= 1.5 ? `${Math.round(n)} days` : plural(Math.max(1, Math.round(n * 24)), 'hour');
-  return Date.now() - t1 > OLD_AFTER + HOUR ? `${len} to ${day(t1)}` : `last ${len}`;
+  return Date.now() - t1 > limit + HOUR ? `${len} to ${day(t1)}` : `last ${len}`;
 }
 
 // ---------- the 7-day card ----------
@@ -590,7 +592,7 @@ function riverCard() {
   const rows = [], pool = inArea();
   const extra = (k, s, text) => {
     if (!s) return;
-    const late = isOld(s.observed_at) && Math.abs(Date.parse(s.observed_at) - Date.parse(g.main.observed_at)) > 30 * 60e3;
+    const late = isOld(s.observed_at, RIVER_OLD_AFTER) && Math.abs(Date.parse(s.observed_at) - Date.parse(g.main.observed_at)) > 30 * 60e3;
     rows.push(rowHtml(k, text, late ? `last read ${when(s.observed_at)}` : ''));
   };
   if (g.flow) extra('Flow', g.flow, `${num(g.flow.value)} ft³/s`);
@@ -604,7 +606,7 @@ function riverCard() {
   return {
     cls: g.cls, eyebrow: g.cls.label, title: g.name, old: g.old,
     big: `${show(g.main.value)} ${unit}`, note: g.old ? `Last read ${stamp(g.main.observed_at)}` : `${g.change} since yesterday`,
-    chart: chart([{ pts: pointsOf(g.main), cls: 'solid' }], ({ low, high, span }) => `${g.isHeight ? 'Water height' : 'Flow'}, ${span}. Low ${show(low)} ${unit}, high ${show(high)} ${unit}`),
+    chart: chart([{ pts: pointsOf(g.main), cls: 'solid' }], ({ low, high, span }) => `${g.isHeight ? 'Water height' : 'Flow'}, ${span}. Low ${show(low)} ${unit}, high ${show(high)} ${unit}`, { limit: RIVER_OLD_AFTER }),
     rows, url: g.url, link: 'USGS station page', pos: `Gauge ${pool.indexOf(g) + 1} of ${pool.length}`,
   };
 }
@@ -667,7 +669,7 @@ function riversBox() {
   const t = tally(gauges), foot = `USGS · ${plural(gauges.length, 'river gauge')}`;
   if (!t.n) return box(title, 'Out of date', para(`<span class="old">Last read ${stamp(gauges.map((g) => g.main.observed_at).sort().at(-1))}.</span> There is no current up or down count.`), foot);
   return box(title, `${t.up} up`, para(`${t.down} down and ${t.same} about the same.`)
-    + (t.old ? para(`${plural(t.old, 'gauge')} left out: ${t.old === 1 ? 'its last reading is' : 'their last readings are'} more than 3 hours old.`) : ''), foot);
+    + (t.old ? para(`${plural(t.old, 'gauge')} left out: ${t.old === 1 ? 'its last reading is' : 'their last readings are'} more than ${RIVER_OLD_AFTER / HOUR} hours old.`) : ''), foot);
 }
 function tideBox() {
   const title = 'Boston Harbor tide', foot = 'NOAA 8443970 · above average low tide';
