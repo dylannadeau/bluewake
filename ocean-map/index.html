@@ -341,6 +341,7 @@ const day = fmtWith({ month: 'short', day: 'numeric' });
 const longDay = fmtWith({ month: 'long', day: 'numeric' });
 const stamp = (t) => (Number.isFinite(ms(t)) ? `${day(t)}, ${clock(t)}` : 'time unknown');
 const when = (t) => (day(t) === day(Date.now()) ? clock(t) : stamp(t));
+const readAt = (t) => `read ${day(t) === day(Date.now()) ? 'at ' : ''}${when(t)}`.replaceAll(' ', '\u00a0'); // stays on one line
 const fullStamp = fmtWith({ weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const nyHour = fmtWith({ hour: '2-digit', hourCycle: 'h23' });
 const weekday = fmtWith({ weekday: 'short' });
@@ -605,7 +606,7 @@ function riverCard() {
   const unit = g.isHeight ? 'ft' : 'ft³/s', show = (v) => minus(g.isHeight ? v.toFixed(2) : num(v));
   return {
     cls: g.cls, eyebrow: g.cls.label, title: g.name, old: g.old,
-    big: `${show(g.main.value)} ${unit}`, note: g.old ? `Last read ${stamp(g.main.observed_at)}` : `${g.change} since yesterday`,
+    big: `${show(g.main.value)} ${unit}`, note: g.old ? `Last read ${stamp(g.main.observed_at)}` : `${g.change} since yesterday, ${readAt(g.main.observed_at)}`,
     chart: chart([{ pts: pointsOf(g.main), cls: 'solid' }], ({ low, high, span }) => `${g.isHeight ? 'Water height' : 'Flow'}, ${span}. Low ${show(low)} ${unit}, high ${show(high)} ${unit}`, { limit: RIVER_OLD_AFTER }),
     rows, url: g.url, link: 'USGS station page', pos: `Gauge ${pool.indexOf(g) + 1} of ${pool.length}`,
   };
