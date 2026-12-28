@@ -1,0 +1,162 @@
+{
+ "gauges": {
+  "USGS-01104501": "Beaver Brook at Linden St, Waltham",
+  "USGS-01104410": "Cambridge Reservoir tributary 1, Lexington",
+  "USGS-01104420": "Cambridge Reservoir tributary 3, Lexington",
+  "USGS-01103500": "Charles River at Dover",
+  "USGS-01104705": "Charles River at First St, Cambridge",
+  "USGS-01103280": "Charles River at Medway",
+  "USGS-01104500": "Charles River at Waltham",
+  "USGS-01104200": "Charles River at Wellesley",
+  "USGS-01104405": "Hobbs Brook at Mill St, Lincoln",
+  "USGS-01104430": "Hobbs Brook below Cambridge Reservoir",
+  "USGS-01104683": "Muddy River at Brookline",
+  "USGS-01104715": "New Charles River Dam, Boston",
+  "USGS-01104480": "Stony Brook Reservoir dam, Waltham",
+  "USGS-01104475": "Stony Brook Reservoir tributary 1, Weston",
+  "USGS-01104460": "Stony Brook at Rt 20, Waltham",
+  "USGS-01104370": "Stony Brook at Viles Street, Weston",
+  "USGS-01104455": "Stony Brook tributary 1, Waltham",
+  "USGS-01103455": "Trout Brook at Dover",
+  "USGS-01102500": "Aberjona River at Winchester",
+  "USGS-01103025": "Alewife Brook near Arlington",
+  "USGS-01103050": "Mystic River at Amelia Earhart Dam",
+  "USGS-01105500": "East Branch Neponset at Canton",
+  "USGS-01104000": "Mother Brook at Dedham",
+  "USGS-011055566": "Neponset River at Milton Village",
+  "USGS-01105000": "Neponset River at Norwood",
+  "USGS-01105554": "Neponset at Greenlodge St, Canton",
+  "USGS-01105583": "Monatiquot River at East Braintree",
+  "USGS-01105600": "Old Swamp River, South Weymouth",
+  "USGS-01105585": "Town Brook at Quincy",
+  "USGS-01105584": "Town Brook diversion tunnel, Quincy",
+  "USGS-01105638": "Weir River at Leavitt St, Hingham",
+  "USGS-01105607": "Whitmans Pond by-pass, East Weymouth",
+  "USGS-01105606": "Whitmans Pond dam, East Weymouth",
+  "USGS-01105608": "Whitmans Pond fish ladder, East Weymouth"
+ },
+ "default_gauge": {
+  "charles": "USGS-01104500",
+  "mystic": "USGS-01102500",
+  "neponset": "USGS-01105000",
+  "south": "USGS-01105583"
+ },
+ "outfalls": {
+  "MWR205A": "Assembly Row",
+  "MWR215": "Head of Fort Point Channel",
+  "MWR203": "Upper Inner Harbor",
+  "MWR205": "Draw Seven Park"
+ },
+ "places": [
+  {
+   "name": "Boston",
+   "lon": -71.06,
+   "lat": 42.35
+  },
+  {
+   "name": "Cambridge",
+   "lon": -71.115,
+   "lat": 42.378
+  },
+  {
+   "name": "Somerville",
+   "lon": -71.1,
+   "lat": 42.39
+  },
+  {
+   "name": "Medford",
+   "lon": -71.11,
+   "lat": 42.42
+  },
+  {
+   "name": "Arlington",
+   "lon": -71.157,
+   "lat": 42.415
+  },
+  {
+   "name": "Winchester",
+   "lon": -71.137,
+   "lat": 42.452
+  },
+  {
+   "name": "Lexington",
+   "lon": -71.225,
+   "lat": 42.447
+  },
+  {
+   "name": "Waltham",
+   "lon": -71.236,
+   "lat": 42.376
+  },
+  {
+   "name": "Weston",
+   "lon": -71.3,
+   "lat": 42.366
+  },
+  {
+   "name": "Wellesley",
+   "lon": -71.29,
+   "lat": 42.3
+  },
+  {
+   "name": "Dover",
+   "lon": -71.28,
+   "lat": 42.246
+  },
+  {
+   "name": "Medway",
+   "lon": -71.4,
+   "lat": 42.14
+  },
+  {
+   "name": "Brookline",
+   "lon": -71.12,
+   "lat": 42.332
+  },
+  {
+   "name": "Dedham",
+   "lon": -71.166,
+   "lat": 42.243
+  },
+  {
+   "name": "Norwood",
+   "lon": -71.2,
+   "lat": 42.19
+  },
+  {
+   "name": "Canton",
+   "lon": -71.145,
+   "lat": 42.158
+  },
+  {
+   "name": "Milton",
+   "lon": -71.066,
+   "lat": 42.25
+  },
+  {
+   "name": "Quincy",
+   "lon": -71.003,
+   "lat": 42.25
+  },
+  {
+   "name": "Braintree",
+   "lon": -71.0,
+   "lat": 42.205
+  },
+  {
+   "name": "Weymouth",
+   "lon": -70.94,
+   "lat": 42.22
+  },
+  {
+   "name": "Hingham",
+   "lon": -70.89,
+   "lat": 42.242
+  },
+  {
+   "name": "Massachusetts Bay",
+   "lon": -70.82,
+   "lat": 42.4
+  }
+ ]
+}

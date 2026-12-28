@@ -2,9 +2,39 @@
 
 A static map of public water data around Boston. Scheduled GitHub Actions run
 the scripts in `scripts/`, which fetch public data and commit small JSON/GeoJSON
-snapshots to `data/`. The page reads only those files.
+snapshots to `data/`. The page (`index.html`) reads only those files and the
+static ones in `assets/` and `fonts/`; it makes no request to any other host.
 
 No framework, no build step, no dependencies: Node 20+ with built-in `fetch`.
+
+## The page
+
+One file, `index.html`: a full-width map with a 7-day card, then the course line
+(All rivers, each river, Harbor & bay), four summary boxes, the gauges river by
+river, and the sewage overflow notices.
+
+- **Map**: inline SVG land with HTML buttons for markers. No map library, no
+  tiles. Buttons, drag, pinch, Ctrl/Cmd + wheel, arrow keys and `+`/`-` move it.
+- **Colour** shows the direction of change over 24 hours only.
+- **Old readings**: a river reading more than 6 hours old, or a tide or buoy reading
+  more than 3 hours old, gets a dashed marker and shows when it was last read. Old
+  gauges are left out of the up/down counts.
+- **Left off the page**: gauges with no 24-hour comparison, and the two gauges
+  on the harbor side of the dams, which follow the tide (`TIDAL_GAUGES`).
+- **Overflow notices**: if a source's state in `data/status.json` is not `ok`, or
+  nothing has updated for a day, the page never says "none" for it.
+- The page re-reads `data/` every 10 minutes while it is open.
+
+| File | What it is |
+|---|---|
+| `assets/coastline.json` | Land rings, `[[[lon, lat], …], …]`, clipped to W -71.65, S 41.95, E -70.3, N 42.65. |
+| `assets/rivers.json` | Centre lines of the Charles, Mystic, Neponset, Monatiquot and Weymouth Back rivers, simplified. |
+| `assets/labels.json` | Plain-English gauge names by USGS site ID, each river's default gauge, outfall short names, town labels. A gauge not listed shows its USGS name. |
+| `fonts/` | Instrument Serif and Instrument Sans, with their OFL licences. |
+
+Coastline and rivers are © OpenStreetMap contributors (ODbL). The river lines came
+from the Overture Maps 2026-12-16.0 release, which republishes OpenStreetMap's
+waterways.
 
 ## Scripts
 
@@ -30,6 +60,14 @@ Files are rewritten only when their data changed (`fetched_at`-style keys are
 ignored in that comparison), so unchanged data produces no commit.
 
 ## Run locally
+
+Preview the page at http://localhost:8000:
+
+```bash
+cd ocean-map && python3 -m http.server 8000
+```
+
+Refresh the data:
 
 ```bash
 cd ocean-map
