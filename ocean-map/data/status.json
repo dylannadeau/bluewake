@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T21:23:12Z",
+  "updated_at": "2026-12-29T21:35:24Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -32,18 +32,18 @@
       "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
       "state": "ok",
       "error": null,
-      "events_in_window": 0,
-      "latest_observed_at": null,
-      "last_changed_at": "2026-12-29T13:59:22Z"
+      "events_in_window": 1,
+      "latest_observed_at": "2026-12-29T01:30:00Z",
+      "last_changed_at": "2026-12-29T21:35:24Z"
     },
     "cso_mwra": {
       "layer": "sewage overflows",
       "label": "MWRA CSO notifications (scraped HTML)",
       "source": "MWRA CSO notifications",
       "source_url": "https://www.mwra.com/node/1127",
-      "state": "ok",
-      "error": null,
-      "events_in_window": 9,
+      "state": "error",
+      "error": "MWRA page has no drupal-settings-json block (layout changed?)",
+      "events_in_window": null,
       "latest_observed_at": "2026-12-29T09:50:00Z",
       "last_changed_at": "2026-12-29T13:59:22Z"
     },
