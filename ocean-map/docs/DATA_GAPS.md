@@ -84,12 +84,12 @@ height (00065) or water temperature (00010) series has an observation in the las
 <!-- BEGIN fetch_tides (generated) -->
 ## Tides (fetch_tides.mjs)
 
-_Checked: 2026-12-31T00:39:25Z_
+_Checked: 2026-12-31T07:21:30Z_
 
 Station NOAA CO-OPS 8443970 (Boston). Products requested: water_level (MLLW),
 predictions (MLLW), water_temperature.
 
-No gaps.
+- **Water temperature**: NOAA CO-OPS said: "No data was found. This product may not be offered at this station at the requested time.". Request: https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&application=boston-ocean-dashboard&station=8443970&units=metric&time_zone=gmt&format=json
 <!-- END fetch_tides -->
 
 <!-- BEGIN fetch_buoys (generated) -->

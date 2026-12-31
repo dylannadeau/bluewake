@@ -51,6 +51,18 @@
       "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&id=USGS-01105556",
       "lat": 42.2612098072719,
       "lon": -71.10949589007
+    },
+    {
+      "owner": "fetch_tides",
+      "id": "coops:8443970:water_temperature",
+      "layer": "tides",
+      "area": "Boston tide station 8443970",
+      "missing": "Water temperature",
+      "reason": "NOAA CO-OPS said: \"No data was found. This product may not be offered at this station at the requested time.\"",
+      "source": "NOAA CO-OPS Tides & Currents",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&application=boston-ocean-dashboard&station=8443970&begin_date=20261229+07%3A21&end_date=20261231+07%3A21&units=metric&time_zone=gmt&format=json",
+      "lat": 42.3539,
+      "lon": -71.0503
     }
   ]
 }
