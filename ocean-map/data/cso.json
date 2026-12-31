@@ -1,8 +1,13 @@
 {
-  "generated_at": "2026-12-31T07:25:20Z",
+  "generated_at": "2026-12-31T15:46:10Z",
   "window_days": 7,
   "note": "Scraped from HTML notice pages. Every field keeps the exact source text; parsed values are filled only when unambiguous. Positions from MWRA's CSO map.",
   "notices": [
+    {
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "text": "Public health officials recommend avoiding contact with water bodies during rainstorms and for 48 hours afterwards, as there may be increased health risks due to bacteria or other pollutants associated with urban stormwater runoff and CSO discharges."
+    },
     {
       "source": "City of Cambridge CSO reporting",
       "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
@@ -23,7 +28,7 @@
       "start": "2026-12-28T20:30:00Z",
       "stop": "2026-12-29T02:55:00Z",
       "observed_at": "2026-12-29T02:55:00Z",
-      "fetched_at": "2026-12-31T00:04:13Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -92,7 +97,7 @@
       "start": "2026-12-28T19:16:00Z",
       "stop": "2026-12-29T03:00:00Z",
       "observed_at": "2026-12-29T03:00:00Z",
-      "fetched_at": "2026-12-31T00:04:13Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -161,7 +166,7 @@
       "start": "2026-12-28T19:05:00Z",
       "stop": "2026-12-29T11:46:00Z",
       "observed_at": "2026-12-29T11:46:00Z",
-      "fetched_at": "2026-12-31T00:04:13Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -230,7 +235,7 @@
       "start": "2026-12-28T18:41:00Z",
       "stop": "2026-12-28T23:12:00Z",
       "observed_at": "2026-12-28T23:12:00Z",
-      "fetched_at": "2026-12-31T00:04:13Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -293,13 +298,13 @@
       "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
       "outfall_id": "CAM401A",
       "outfall_name": "CAM401A: Alewife Brook",
-      "lat": null,
-      "lon": null,
-      "position_source": null,
+      "lat": 42.395648,
+      "lon": -71.143971,
+      "position_source": "MWRA CSO map",
       "start": "2026-12-28T18:30:00Z",
       "stop": "2026-12-29T01:30:00Z",
       "observed_at": "2026-12-29T01:30:00Z",
-      "fetched_at": "2026-12-31T07:25:20Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": null,
       "unit": "million gallons",
       "date_note": null,
@@ -369,7 +374,7 @@
       "start": "2026-12-28T17:41:00Z",
       "stop": "2026-12-29T09:50:00Z",
       "observed_at": "2026-12-29T09:50:00Z",
-      "fetched_at": "2026-12-31T00:04:13Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -438,7 +443,7 @@
       "start": "2026-12-25T04:30:00Z",
       "stop": "2026-12-25T07:00:00Z",
       "observed_at": "2026-12-25T07:00:00Z",
-      "fetched_at": "2026-12-31T00:04:13Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": 1.2,
       "unit": "million gallons",
       "fields": [
@@ -507,7 +512,7 @@
       "start": "2026-12-25T02:14:00Z",
       "stop": "2026-12-25T10:14:00Z",
       "observed_at": "2026-12-25T10:14:00Z",
-      "fetched_at": "2026-12-31T00:04:13Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": 3.29,
       "unit": "million gallons",
       "fields": [
@@ -576,7 +581,7 @@
       "start": "2026-12-24T22:58:00Z",
       "stop": "2026-12-25T08:48:00Z",
       "observed_at": "2026-12-25T08:48:00Z",
-      "fetched_at": "2026-12-31T00:04:13Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": 19.82,
       "unit": "million gallons",
       "fields": [
@@ -645,7 +650,7 @@
       "start": "2026-12-24T19:13:00Z",
       "stop": "2026-12-25T09:36:00Z",
       "observed_at": "2026-12-25T09:36:00Z",
-      "fetched_at": "2026-12-31T00:04:13Z",
+      "fetched_at": "2026-12-31T15:46:10Z",
       "value": 2.79,
       "unit": "million gallons",
       "fields": [
