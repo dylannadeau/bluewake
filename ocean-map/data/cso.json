@@ -1,8 +1,13 @@
 {
-  "generated_at": "2026-12-30T18:05:03Z",
+  "generated_at": "2026-12-31T00:04:13Z",
   "window_days": 7,
   "note": "Scraped from HTML notice pages. Every field keeps the exact source text; parsed values are filled only when unambiguous. Positions from MWRA's CSO map.",
   "notices": [
+    {
+      "source": "MWRA CSO notifications",
+      "source_url": "https://www.mwra.com/node/1127",
+      "text": "Public health officials recommend avoiding contact with water bodies during rainstorms and for 48 hours afterwards, as there may be increased health risks due to bacteria or other pollutants associated with urban stormwater runoff and CSO discharges."
+    },
     {
       "source": "City of Cambridge CSO reporting",
       "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
@@ -23,7 +28,7 @@
       "start": "2026-12-28T20:30:00Z",
       "stop": "2026-12-29T02:55:00Z",
       "observed_at": "2026-12-29T02:55:00Z",
-      "fetched_at": "2026-12-30T02:15:39Z",
+      "fetched_at": "2026-12-31T00:04:13Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -92,7 +97,7 @@
       "start": "2026-12-28T19:16:00Z",
       "stop": "2026-12-29T03:00:00Z",
       "observed_at": "2026-12-29T03:00:00Z",
-      "fetched_at": "2026-12-30T02:15:39Z",
+      "fetched_at": "2026-12-31T00:04:13Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -159,9 +164,9 @@
       "lon": -71.060903,
       "position_source": "MWRA CSO map",
       "start": "2026-12-28T19:05:00Z",
-      "stop": null,
-      "observed_at": "2026-12-28T19:05:00Z",
-      "fetched_at": "2026-12-30T02:15:39Z",
+      "stop": "2026-12-29T11:46:00Z",
+      "observed_at": "2026-12-29T11:46:00Z",
+      "fetched_at": "2026-12-31T00:04:13Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -182,12 +187,12 @@
         },
         {
           "label": "Stop Time",
-          "source_text": "Ongoing",
-          "parsed": null
+          "source_text": "12/29/2026 06:46 AM",
+          "parsed": "2026-12-29T11:46:00Z"
         },
         {
           "label": "Duration",
-          "source_text": "TBD",
+          "source_text": "9 h 41 m",
           "parsed": null
         },
         {
@@ -230,7 +235,7 @@
       "start": "2026-12-28T18:41:00Z",
       "stop": "2026-12-28T23:12:00Z",
       "observed_at": "2026-12-28T23:12:00Z",
-      "fetched_at": "2026-12-30T02:15:39Z",
+      "fetched_at": "2026-12-31T00:04:13Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -293,13 +298,13 @@
       "source_url": "https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting",
       "outfall_id": "CAM401A",
       "outfall_name": "CAM401A: Alewife Brook",
-      "lat": null,
-      "lon": null,
-      "position_source": null,
+      "lat": 42.395648,
+      "lon": -71.143971,
+      "position_source": "MWRA CSO map",
       "start": "2026-12-28T18:30:00Z",
       "stop": "2026-12-29T01:30:00Z",
       "observed_at": "2026-12-29T01:30:00Z",
-      "fetched_at": "2026-12-30T18:05:03Z",
+      "fetched_at": "2026-12-31T00:04:13Z",
       "value": null,
       "unit": "million gallons",
       "date_note": null,
@@ -369,7 +374,7 @@
       "start": "2026-12-28T17:41:00Z",
       "stop": "2026-12-29T09:50:00Z",
       "observed_at": "2026-12-29T09:50:00Z",
-      "fetched_at": "2026-12-30T02:15:39Z",
+      "fetched_at": "2026-12-31T00:04:13Z",
       "value": null,
       "unit": "million gallons",
       "fields": [
@@ -438,8 +443,8 @@
       "start": "2026-12-25T04:30:00Z",
       "stop": "2026-12-25T07:00:00Z",
       "observed_at": "2026-12-25T07:00:00Z",
-      "fetched_at": "2026-12-30T02:15:39Z",
-      "value": null,
+      "fetched_at": "2026-12-31T00:04:13Z",
+      "value": 1.2,
       "unit": "million gallons",
       "fields": [
         {
@@ -479,8 +484,8 @@
         },
         {
           "label": "Volume (million gallons)",
-          "source_text": "TBD Treated",
-          "parsed": null
+          "source_text": "1.2 Treated",
+          "parsed": 1.2
         },
         {
           "label": "Volume 3-Year Average (million gallons)",
@@ -489,13 +494,13 @@
         },
         {
           "label": "Event Rainfall (inches)",
-          "source_text": "TBD",
+          "source_text": "2.45",
           "parsed": null
         }
       ]
     },
     {
-      "id": "mwra:MWR215:2026-12-25T02:24:00Z",
+      "id": "mwra:MWR215:2026-12-25T02:14:00Z",
       "operator": "MWRA",
       "source": "MWRA CSO notifications",
       "source_url": "https://www.mwra.com/node/1127",
@@ -504,11 +509,11 @@
       "lat": 42.342859,
       "lon": -71.060976,
       "position_source": "MWRA CSO map",
-      "start": "2026-12-25T02:24:00Z",
-      "stop": "2026-12-25T10:20:00Z",
-      "observed_at": "2026-12-25T10:20:00Z",
-      "fetched_at": "2026-12-30T02:15:39Z",
-      "value": null,
+      "start": "2026-12-25T02:14:00Z",
+      "stop": "2026-12-25T10:14:00Z",
+      "observed_at": "2026-12-25T10:14:00Z",
+      "fetched_at": "2026-12-31T00:04:13Z",
+      "value": 3.29,
       "unit": "million gallons",
       "fields": [
         {
@@ -523,17 +528,17 @@
         },
         {
           "label": "Start Time",
-          "source_text": "12/24/2026 09:24 PM",
-          "parsed": "2026-12-25T02:24:00Z"
+          "source_text": "12/24/2026 09:14 PM",
+          "parsed": "2026-12-25T02:14:00Z"
         },
         {
           "label": "Stop Time",
-          "source_text": "12/25/2026 05:20 AM",
-          "parsed": "2026-12-25T10:20:00Z"
+          "source_text": "12/25/2026 05:14 AM",
+          "parsed": "2026-12-25T10:14:00Z"
         },
         {
           "label": "Duration",
-          "source_text": "7 h 56 m",
+          "source_text": "8 h 0 m",
           "parsed": null
         },
         {
@@ -548,8 +553,8 @@
         },
         {
           "label": "Volume (million gallons)",
-          "source_text": "TBD Treated",
-          "parsed": null
+          "source_text": "3.29 Treated",
+          "parsed": 3.29
         },
         {
           "label": "Volume 3-Year Average (million gallons)",
@@ -558,13 +563,13 @@
         },
         {
           "label": "Event Rainfall (inches)",
-          "source_text": "TBD",
+          "source_text": "2.45",
           "parsed": null
         }
       ]
     },
     {
-      "id": "mwra:MWR203:2026-12-24T22:55:00Z",
+      "id": "mwra:MWR203:2026-12-24T22:58:00Z",
       "operator": "MWRA",
       "source": "MWRA CSO notifications",
       "source_url": "https://www.mwra.com/node/1127",
@@ -573,11 +578,11 @@
       "lat": 42.368951,
       "lon": -71.060903,
       "position_source": "MWRA CSO map",
-      "start": "2026-12-24T22:55:00Z",
+      "start": "2026-12-24T22:58:00Z",
       "stop": "2026-12-25T08:48:00Z",
       "observed_at": "2026-12-25T08:48:00Z",
-      "fetched_at": "2026-12-30T02:15:39Z",
-      "value": null,
+      "fetched_at": "2026-12-31T00:04:13Z",
+      "value": 19.82,
       "unit": "million gallons",
       "fields": [
         {
@@ -592,8 +597,8 @@
         },
         {
           "label": "Start Time",
-          "source_text": "12/24/2026 05:55 PM",
-          "parsed": "2026-12-24T22:55:00Z"
+          "source_text": "12/24/2026 05:58 PM",
+          "parsed": "2026-12-24T22:58:00Z"
         },
         {
           "label": "Stop Time",
@@ -602,7 +607,7 @@
         },
         {
           "label": "Duration",
-          "source_text": "9 h 53 m",
+          "source_text": "9 h 50 m",
           "parsed": null
         },
         {
@@ -617,8 +622,8 @@
         },
         {
           "label": "Volume (million gallons)",
-          "source_text": "TBD Treated",
-          "parsed": null
+          "source_text": "19.82 Treated",
+          "parsed": 19.82
         },
         {
           "label": "Volume 3-Year Average (million gallons)",
@@ -627,7 +632,7 @@
         },
         {
           "label": "Event Rainfall (inches)",
-          "source_text": "TBD",
+          "source_text": "2.45",
           "parsed": null
         }
       ]
@@ -643,10 +648,10 @@
       "lon": -71.076057,
       "position_source": "MWRA CSO map",
       "start": "2026-12-24T19:13:00Z",
-      "stop": "2026-12-25T09:37:00Z",
-      "observed_at": "2026-12-25T09:37:00Z",
-      "fetched_at": "2026-12-30T02:15:39Z",
-      "value": null,
+      "stop": "2026-12-25T09:36:00Z",
+      "observed_at": "2026-12-25T09:36:00Z",
+      "fetched_at": "2026-12-31T00:04:13Z",
+      "value": 2.79,
       "unit": "million gallons",
       "fields": [
         {
@@ -666,12 +671,12 @@
         },
         {
           "label": "Stop Time",
-          "source_text": "12/25/2026 04:37 AM",
-          "parsed": "2026-12-25T09:37:00Z"
+          "source_text": "12/25/2026 04:36 AM",
+          "parsed": "2026-12-25T09:36:00Z"
         },
         {
           "label": "Duration",
-          "source_text": "14 h 24 m",
+          "source_text": "14 h 23 m",
           "parsed": null
         },
         {
@@ -686,8 +691,8 @@
         },
         {
           "label": "Volume (million gallons)",
-          "source_text": "TBD Treated",
-          "parsed": null
+          "source_text": "2.79 Treated",
+          "parsed": 2.79
         },
         {
           "label": "Volume 3-Year Average (million gallons)",
@@ -696,7 +701,7 @@
         },
         {
           "label": "Event Rainfall (inches)",
-          "source_text": "TBD",
+          "source_text": "2.45",
           "parsed": null
         }
       ]
