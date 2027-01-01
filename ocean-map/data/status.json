@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T10:15:01Z",
+  "updated_at": "2027-01-01T10:15:43Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -34,7 +34,7 @@
       "error": null,
       "events_in_window": 1,
       "latest_observed_at": "2026-12-29T01:30:00Z",
-      "last_changed_at": "2027-01-01T02:10:43Z"
+      "last_changed_at": "2027-01-01T10:15:43Z"
     },
     "cso_mwra": {
       "layer": "sewage overflows",
@@ -43,9 +43,9 @@
       "source_url": "https://www.mwra.com/node/1127",
       "state": "ok",
       "error": null,
-      "events_in_window": 7,
+      "events_in_window": 5,
       "latest_observed_at": "2026-12-29T11:46:00Z",
-      "last_changed_at": "2027-01-01T02:10:43Z"
+      "last_changed_at": "2027-01-01T10:15:43Z"
     },
     "satellite_chlorophyll": {
       "layer": "satellite",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:10:43Z",
+  "generated_at": "2027-01-01T10:15:43Z",
   "window_days": 7,
   "note": "Scraped from HTML notice pages. Every field keeps the exact source text; parsed values are filled only when unambiguous. Positions from MWRA's CSO map.",
   "notices": [
@@ -28,7 +28,7 @@
       "start": "2026-12-28T19:50:00Z",
       "stop": "2026-12-29T11:46:00Z",
       "observed_at": "2026-12-29T11:46:00Z",
-      "fetched_at": "2027-01-01T02:10:43Z",
+      "fetched_at": "2027-01-01T10:15:43Z",
       "value": 51.18,
       "unit": "million gallons",
       "fields": [
@@ -97,7 +97,7 @@
       "start": "2026-12-28T19:46:00Z",
       "stop": "2026-12-29T02:59:00Z",
       "observed_at": "2026-12-29T02:59:00Z",
-      "fetched_at": "2027-01-01T02:10:43Z",
+      "fetched_at": "2027-01-01T10:15:43Z",
       "value": 25.61,
       "unit": "million gallons",
       "fields": [
@@ -166,7 +166,7 @@
       "start": "2026-12-28T19:11:00Z",
       "stop": "2026-12-29T02:57:00Z",
       "observed_at": "2026-12-29T02:57:00Z",
-      "fetched_at": "2027-01-01T02:10:43Z",
+      "fetched_at": "2027-01-01T10:15:43Z",
       "value": 10.71,
       "unit": "million gallons",
       "fields": [
@@ -235,7 +235,7 @@
       "start": "2026-12-28T18:45:00Z",
       "stop": "2026-12-28T23:30:00Z",
       "observed_at": "2026-12-28T23:30:00Z",
-      "fetched_at": "2027-01-01T02:10:43Z",
+      "fetched_at": "2027-01-01T10:15:43Z",
       "value": 5.92,
       "unit": "million gallons",
       "fields": [
@@ -304,7 +304,7 @@
       "start": "2026-12-28T18:30:00Z",
       "stop": "2026-12-29T01:30:00Z",
       "observed_at": "2026-12-29T01:30:00Z",
-      "fetched_at": "2027-01-01T02:10:43Z",
+      "fetched_at": "2027-01-01T10:15:43Z",
       "value": null,
       "unit": "million gallons",
       "date_note": null,
@@ -374,7 +374,7 @@
       "start": "2026-12-28T17:38:00Z",
       "stop": "2026-12-29T09:50:00Z",
       "observed_at": "2026-12-29T09:50:00Z",
-      "fetched_at": "2027-01-01T02:10:43Z",
+      "fetched_at": "2027-01-01T10:15:43Z",
       "value": 13.95,
       "unit": "million gallons",
       "fields": [
@@ -426,144 +426,6 @@
         {
           "label": "Event Rainfall (inches)",
           "source_text": "2.24",
-          "parsed": null
-        }
-      ]
-    },
-    {
-      "id": "mwra:MWR205A:2026-12-25T04:30:00Z",
-      "operator": "MWRA",
-      "source": "MWRA CSO notifications",
-      "source_url": "https://www.mwra.com/node/1127",
-      "outfall_id": "MWR205A",
-      "outfall_name": "MWR205A: Somerville Marginal CSO Treatment Facility Outfall (freshwater discharge)",
-      "lat": 42.398244,
-      "lon": -71.083419,
-      "position_source": "MWRA CSO map",
-      "start": "2026-12-25T04:30:00Z",
-      "stop": "2026-12-25T07:00:00Z",
-      "observed_at": "2026-12-25T07:00:00Z",
-      "fetched_at": "2027-01-01T02:10:43Z",
-      "value": 1.2,
-      "unit": "million gallons",
-      "fields": [
-        {
-          "label": "Map ID",
-          "source_text": "A",
-          "parsed": null
-        },
-        {
-          "label": "CSO Number",
-          "source_text": "MWR205A: Somerville Marginal CSO Treatment Facility Outfall (freshwater discharge)",
-          "parsed": null
-        },
-        {
-          "label": "Start Time",
-          "source_text": "12/24/2026 11:30 PM",
-          "parsed": "2026-12-25T04:30:00Z"
-        },
-        {
-          "label": "Stop Time",
-          "source_text": "12/25/2026 02:00 AM",
-          "parsed": "2026-12-25T07:00:00Z"
-        },
-        {
-          "label": "Duration",
-          "source_text": "2 h 30 m",
-          "parsed": null
-        },
-        {
-          "label": "Outfall Location",
-          "source_text": "Baxter Park/Assembly Row , just downstream of Rte. 28 Bridge",
-          "parsed": null
-        },
-        {
-          "label": "Potentially Affected Area",
-          "source_text": "Everett/Medford/Somerville-Mystic River",
-          "parsed": null
-        },
-        {
-          "label": "Volume (million gallons)",
-          "source_text": "1.2 Treated",
-          "parsed": 1.2
-        },
-        {
-          "label": "Volume 3-Year Average (million gallons)",
-          "source_text": "1.54 Treated",
-          "parsed": null
-        },
-        {
-          "label": "Event Rainfall (inches)",
-          "source_text": "2.45",
-          "parsed": null
-        }
-      ]
-    },
-    {
-      "id": "mwra:MWR215:2026-12-25T02:14:00Z",
-      "operator": "MWRA",
-      "source": "MWRA CSO notifications",
-      "source_url": "https://www.mwra.com/node/1127",
-      "outfall_id": "MWR215",
-      "outfall_name": "MWR215: Union Park CSO Storage and Treatment Facility Outfall",
-      "lat": 42.342859,
-      "lon": -71.060976,
-      "position_source": "MWRA CSO map",
-      "start": "2026-12-25T02:14:00Z",
-      "stop": "2026-12-25T10:14:00Z",
-      "observed_at": "2026-12-25T10:14:00Z",
-      "fetched_at": "2027-01-01T02:10:43Z",
-      "value": 3.29,
-      "unit": "million gallons",
-      "fields": [
-        {
-          "label": "Map ID",
-          "source_text": "E",
-          "parsed": null
-        },
-        {
-          "label": "CSO Number",
-          "source_text": "MWR215: Union Park CSO Storage and Treatment Facility Outfall",
-          "parsed": null
-        },
-        {
-          "label": "Start Time",
-          "source_text": "12/24/2026 09:14 PM",
-          "parsed": "2026-12-25T02:14:00Z"
-        },
-        {
-          "label": "Stop Time",
-          "source_text": "12/25/2026 05:14 AM",
-          "parsed": "2026-12-25T10:14:00Z"
-        },
-        {
-          "label": "Duration",
-          "source_text": "8 h 0 m",
-          "parsed": null
-        },
-        {
-          "label": "Outfall Location",
-          "source_text": "Head of Fort Point Channel, discharges through BOS070. (Public notifications are sent by BWSC)",
-          "parsed": null
-        },
-        {
-          "label": "Potentially Affected Area",
-          "source_text": "Boston-Fort Point Channel",
-          "parsed": null
-        },
-        {
-          "label": "Volume (million gallons)",
-          "source_text": "3.29 Treated",
-          "parsed": 3.29
-        },
-        {
-          "label": "Volume 3-Year Average (million gallons)",
-          "source_text": "2.28 Treated",
-          "parsed": null
-        },
-        {
-          "label": "Event Rainfall (inches)",
-          "source_text": "2.45",
           "parsed": null
         }
       ]
