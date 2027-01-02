@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T23:59:45Z",
+  "updated_at": "2027-01-02T00:07:40Z",
   "sources": {
     "buoys": {
       "layer": "buoys",
@@ -18,12 +18,12 @@
       "label": "NOAA CO-OPS tides (Boston 8443970)",
       "source": "NOAA CO-OPS Tides & Currents",
       "source_url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8443970",
-      "state": "partial",
-      "error": "water_level: HTTP 502 for https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=boston-ocean-dashboard&station=8443970&begin_date=20261230+18%3A30&end_date=20270101+18%3A30&datum=MLLW&units=metric&time_zone=gmt&format=json: <html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1></center> </body> </html>  | predictions: HTTP 502 for https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=boston-ocean-dashboard&station=8443970&begin_date=20261230+18%3A30&end_date=20270101+18%3A30&datum=MLLW&units=metric&time_zone=gmt&format=json: <html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1></center> </body> </html>  | water_temperature: HTTP 504 for https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&application=boston-ocean-dashboard&station=8443970&begin_date=20261230+18%3A30&end_date=20270101+18%3A30&units=metric&time_zon",
+      "state": "ok",
+      "error": null,
       "series": 2,
-      "gaps": 0,
-      "latest_observed_at": "2027-01-01T10:12:00Z",
-      "last_changed_at": "2027-01-01T10:15:01Z"
+      "gaps": 1,
+      "latest_observed_at": "2027-01-02T00:06:00Z",
+      "last_changed_at": "2027-01-02T00:07:40Z"
     },
     "cso_cambridge": {
       "layer": "sewage overflows",
